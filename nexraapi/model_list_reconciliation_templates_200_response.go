@@ -20,7 +20,7 @@ var _ MappedNullable = &ListReconciliationTemplates200Response{}
 
 // ListReconciliationTemplates200Response struct for ListReconciliationTemplates200Response
 type ListReconciliationTemplates200Response struct {
-	Templates            []map[string]interface{} `json:"templates"`
+	Templates            []map[string]*interface{} `json:"templates"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -30,7 +30,7 @@ type _ListReconciliationTemplates200Response ListReconciliationTemplates200Respo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListReconciliationTemplates200Response(templates []map[string]interface{}) *ListReconciliationTemplates200Response {
+func NewListReconciliationTemplates200Response(templates []map[string]*interface{}) *ListReconciliationTemplates200Response {
 	this := ListReconciliationTemplates200Response{}
 	this.Templates = templates
 	return &this
@@ -45,9 +45,9 @@ func NewListReconciliationTemplates200ResponseWithDefaults() *ListReconciliation
 }
 
 // GetTemplates returns the Templates field value
-func (o *ListReconciliationTemplates200Response) GetTemplates() []map[string]interface{} {
+func (o *ListReconciliationTemplates200Response) GetTemplates() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -56,7 +56,7 @@ func (o *ListReconciliationTemplates200Response) GetTemplates() []map[string]int
 
 // GetTemplatesOk returns a tuple with the Templates field value
 // and a boolean to check if the value has been set.
-func (o *ListReconciliationTemplates200Response) GetTemplatesOk() ([]map[string]interface{}, bool) {
+func (o *ListReconciliationTemplates200Response) GetTemplatesOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -64,7 +64,7 @@ func (o *ListReconciliationTemplates200Response) GetTemplatesOk() ([]map[string]
 }
 
 // SetTemplates sets field value
-func (o *ListReconciliationTemplates200Response) SetTemplates(v []map[string]interface{}) {
+func (o *ListReconciliationTemplates200Response) SetTemplates(v []map[string]*interface{}) {
 	o.Templates = v
 }
 

@@ -20,10 +20,10 @@ var _ MappedNullable = &ListRecentlyDeleted200Response{}
 
 // ListRecentlyDeleted200Response struct for ListRecentlyDeleted200Response
 type ListRecentlyDeleted200Response struct {
-	RetentionDays        int32                    `json:"retentionDays"`
-	CanRestore           bool                     `json:"canRestore"`
-	Integrations         []map[string]interface{} `json:"integrations"`
-	Flows                []map[string]interface{} `json:"flows"`
+	RetentionDays        int32                     `json:"retentionDays"`
+	CanRestore           bool                      `json:"canRestore"`
+	Integrations         []map[string]*interface{} `json:"integrations"`
+	Flows                []map[string]*interface{} `json:"flows"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _ListRecentlyDeleted200Response ListRecentlyDeleted200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListRecentlyDeleted200Response(retentionDays int32, canRestore bool, integrations []map[string]interface{}, flows []map[string]interface{}) *ListRecentlyDeleted200Response {
+func NewListRecentlyDeleted200Response(retentionDays int32, canRestore bool, integrations []map[string]*interface{}, flows []map[string]*interface{}) *ListRecentlyDeleted200Response {
 	this := ListRecentlyDeleted200Response{}
 	this.RetentionDays = retentionDays
 	this.CanRestore = canRestore
@@ -99,9 +99,9 @@ func (o *ListRecentlyDeleted200Response) SetCanRestore(v bool) {
 }
 
 // GetIntegrations returns the Integrations field value
-func (o *ListRecentlyDeleted200Response) GetIntegrations() []map[string]interface{} {
+func (o *ListRecentlyDeleted200Response) GetIntegrations() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -110,7 +110,7 @@ func (o *ListRecentlyDeleted200Response) GetIntegrations() []map[string]interfac
 
 // GetIntegrationsOk returns a tuple with the Integrations field value
 // and a boolean to check if the value has been set.
-func (o *ListRecentlyDeleted200Response) GetIntegrationsOk() ([]map[string]interface{}, bool) {
+func (o *ListRecentlyDeleted200Response) GetIntegrationsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -118,14 +118,14 @@ func (o *ListRecentlyDeleted200Response) GetIntegrationsOk() ([]map[string]inter
 }
 
 // SetIntegrations sets field value
-func (o *ListRecentlyDeleted200Response) SetIntegrations(v []map[string]interface{}) {
+func (o *ListRecentlyDeleted200Response) SetIntegrations(v []map[string]*interface{}) {
 	o.Integrations = v
 }
 
 // GetFlows returns the Flows field value
-func (o *ListRecentlyDeleted200Response) GetFlows() []map[string]interface{} {
+func (o *ListRecentlyDeleted200Response) GetFlows() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -134,7 +134,7 @@ func (o *ListRecentlyDeleted200Response) GetFlows() []map[string]interface{} {
 
 // GetFlowsOk returns a tuple with the Flows field value
 // and a boolean to check if the value has been set.
-func (o *ListRecentlyDeleted200Response) GetFlowsOk() ([]map[string]interface{}, bool) {
+func (o *ListRecentlyDeleted200Response) GetFlowsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -142,7 +142,7 @@ func (o *ListRecentlyDeleted200Response) GetFlowsOk() ([]map[string]interface{},
 }
 
 // SetFlows sets field value
-func (o *ListRecentlyDeleted200Response) SetFlows(v []map[string]interface{}) {
+func (o *ListRecentlyDeleted200Response) SetFlows(v []map[string]*interface{}) {
 	o.Flows = v
 }
 

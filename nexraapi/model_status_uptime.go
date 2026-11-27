@@ -27,8 +27,8 @@ type StatusUptime struct {
 	UptimePercent        NullableFloat32            `json:"uptimePercent"`
 	Method               string                     `json:"method"`
 	Targets              []StatusUptimeTargetsInner `json:"targets"`
-	Outages              []map[string]interface{}   `json:"outages"`
-	Incidents            []map[string]interface{}   `json:"incidents"`
+	Outages              []map[string]*interface{}  `json:"outages"`
+	Incidents            []map[string]*interface{}  `json:"incidents"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -38,7 +38,7 @@ type _StatusUptime StatusUptime
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStatusUptime(generatedAt string, windowDays int32, daysMeasured int32, measuredFrom NullableString, uptimePercent NullableFloat32, method string, targets []StatusUptimeTargetsInner, outages []map[string]interface{}, incidents []map[string]interface{}) *StatusUptime {
+func NewStatusUptime(generatedAt string, windowDays int32, daysMeasured int32, measuredFrom NullableString, uptimePercent NullableFloat32, method string, targets []StatusUptimeTargetsInner, outages []map[string]*interface{}, incidents []map[string]*interface{}) *StatusUptime {
 	this := StatusUptime{}
 	this.GeneratedAt = generatedAt
 	this.WindowDays = windowDays
@@ -233,9 +233,9 @@ func (o *StatusUptime) SetTargets(v []StatusUptimeTargetsInner) {
 }
 
 // GetOutages returns the Outages field value
-func (o *StatusUptime) GetOutages() []map[string]interface{} {
+func (o *StatusUptime) GetOutages() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -244,7 +244,7 @@ func (o *StatusUptime) GetOutages() []map[string]interface{} {
 
 // GetOutagesOk returns a tuple with the Outages field value
 // and a boolean to check if the value has been set.
-func (o *StatusUptime) GetOutagesOk() ([]map[string]interface{}, bool) {
+func (o *StatusUptime) GetOutagesOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -252,14 +252,14 @@ func (o *StatusUptime) GetOutagesOk() ([]map[string]interface{}, bool) {
 }
 
 // SetOutages sets field value
-func (o *StatusUptime) SetOutages(v []map[string]interface{}) {
+func (o *StatusUptime) SetOutages(v []map[string]*interface{}) {
 	o.Outages = v
 }
 
 // GetIncidents returns the Incidents field value
-func (o *StatusUptime) GetIncidents() []map[string]interface{} {
+func (o *StatusUptime) GetIncidents() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -268,7 +268,7 @@ func (o *StatusUptime) GetIncidents() []map[string]interface{} {
 
 // GetIncidentsOk returns a tuple with the Incidents field value
 // and a boolean to check if the value has been set.
-func (o *StatusUptime) GetIncidentsOk() ([]map[string]interface{}, bool) {
+func (o *StatusUptime) GetIncidentsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -276,7 +276,7 @@ func (o *StatusUptime) GetIncidentsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetIncidents sets field value
-func (o *StatusUptime) SetIncidents(v []map[string]interface{}) {
+func (o *StatusUptime) SetIncidents(v []map[string]*interface{}) {
 	o.Incidents = v
 }
 

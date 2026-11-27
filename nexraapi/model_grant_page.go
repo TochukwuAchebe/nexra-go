@@ -20,7 +20,7 @@ var _ MappedNullable = &GrantPage{}
 
 // GrantPage struct for GrantPage
 type GrantPage struct {
-	Items []map[string]interface{} `json:"items"`
+	Items []map[string]*interface{} `json:"items"`
 	// Pass as `cursor` to get the next page. `null` on the last page.
 	NextCursor           NullableString `json:"nextCursor"`
 	AdditionalProperties map[string]interface{}
@@ -32,7 +32,7 @@ type _GrantPage GrantPage
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrantPage(items []map[string]interface{}, nextCursor NullableString) *GrantPage {
+func NewGrantPage(items []map[string]*interface{}, nextCursor NullableString) *GrantPage {
 	this := GrantPage{}
 	this.Items = items
 	this.NextCursor = nextCursor
@@ -48,9 +48,9 @@ func NewGrantPageWithDefaults() *GrantPage {
 }
 
 // GetItems returns the Items field value
-func (o *GrantPage) GetItems() []map[string]interface{} {
+func (o *GrantPage) GetItems() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -59,7 +59,7 @@ func (o *GrantPage) GetItems() []map[string]interface{} {
 
 // GetItemsOk returns a tuple with the Items field value
 // and a boolean to check if the value has been set.
-func (o *GrantPage) GetItemsOk() ([]map[string]interface{}, bool) {
+func (o *GrantPage) GetItemsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -67,7 +67,7 @@ func (o *GrantPage) GetItemsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetItems sets field value
-func (o *GrantPage) SetItems(v []map[string]interface{}) {
+func (o *GrantPage) SetItems(v []map[string]*interface{}) {
 	o.Items = v
 }
 

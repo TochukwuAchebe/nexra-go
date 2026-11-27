@@ -20,8 +20,8 @@ var _ MappedNullable = &ResetFlowReadProgress201Response{}
 
 // ResetFlowReadProgress201Response struct for ResetFlowReadProgress201Response
 type ResetFlowReadProgress201Response struct {
-	CorrelationId        string                   `json:"correlationId"`
-	ReadProgress         []map[string]interface{} `json:"readProgress"`
+	CorrelationId        string                    `json:"correlationId"`
+	ReadProgress         []map[string]*interface{} `json:"readProgress"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _ResetFlowReadProgress201Response ResetFlowReadProgress201Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResetFlowReadProgress201Response(correlationId string, readProgress []map[string]interface{}) *ResetFlowReadProgress201Response {
+func NewResetFlowReadProgress201Response(correlationId string, readProgress []map[string]*interface{}) *ResetFlowReadProgress201Response {
 	this := ResetFlowReadProgress201Response{}
 	this.CorrelationId = correlationId
 	this.ReadProgress = readProgress
@@ -71,9 +71,9 @@ func (o *ResetFlowReadProgress201Response) SetCorrelationId(v string) {
 }
 
 // GetReadProgress returns the ReadProgress field value
-func (o *ResetFlowReadProgress201Response) GetReadProgress() []map[string]interface{} {
+func (o *ResetFlowReadProgress201Response) GetReadProgress() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *ResetFlowReadProgress201Response) GetReadProgress() []map[string]interf
 
 // GetReadProgressOk returns a tuple with the ReadProgress field value
 // and a boolean to check if the value has been set.
-func (o *ResetFlowReadProgress201Response) GetReadProgressOk() ([]map[string]interface{}, bool) {
+func (o *ResetFlowReadProgress201Response) GetReadProgressOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *ResetFlowReadProgress201Response) GetReadProgressOk() ([]map[string]int
 }
 
 // SetReadProgress sets field value
-func (o *ResetFlowReadProgress201Response) SetReadProgress(v []map[string]interface{}) {
+func (o *ResetFlowReadProgress201Response) SetReadProgress(v []map[string]*interface{}) {
 	o.ReadProgress = v
 }
 

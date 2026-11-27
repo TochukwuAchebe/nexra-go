@@ -20,9 +20,12 @@ var _ MappedNullable = &AcceptReviewSuggestion201Response{}
 
 // AcceptReviewSuggestion201Response struct for AcceptReviewSuggestion201Response
 type AcceptReviewSuggestion201Response struct {
-	MatchId              string                   `json:"matchId"`
-	Explanation          NullableString           `json:"explanation"`
 	Item                 ReconciliationReviewItem `json:"item"`
+	Version              int32                    `json:"version"`
+	HistoryEventId       NullableString           `json:"historyEventId"`
+	MatchId              NullableString           `json:"matchId"`
+	Explanation          NullableString           `json:"explanation"`
+	Replayed             bool                     `json:"replayed"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,11 +35,14 @@ type _AcceptReviewSuggestion201Response AcceptReviewSuggestion201Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAcceptReviewSuggestion201Response(matchId string, explanation NullableString, item ReconciliationReviewItem) *AcceptReviewSuggestion201Response {
+func NewAcceptReviewSuggestion201Response(item ReconciliationReviewItem, version int32, historyEventId NullableString, matchId NullableString, explanation NullableString, replayed bool) *AcceptReviewSuggestion201Response {
 	this := AcceptReviewSuggestion201Response{}
+	this.Item = item
+	this.Version = version
+	this.HistoryEventId = historyEventId
 	this.MatchId = matchId
 	this.Explanation = explanation
-	this.Item = item
+	this.Replayed = replayed
 	return &this
 }
 
@@ -48,28 +54,104 @@ func NewAcceptReviewSuggestion201ResponseWithDefaults() *AcceptReviewSuggestion2
 	return &this
 }
 
-// GetMatchId returns the MatchId field value
-func (o *AcceptReviewSuggestion201Response) GetMatchId() string {
+// GetItem returns the Item field value
+func (o *AcceptReviewSuggestion201Response) GetItem() ReconciliationReviewItem {
 	if o == nil {
+		var ret ReconciliationReviewItem
+		return ret
+	}
+
+	return o.Item
+}
+
+// GetItemOk returns a tuple with the Item field value
+// and a boolean to check if the value has been set.
+func (o *AcceptReviewSuggestion201Response) GetItemOk() (*ReconciliationReviewItem, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Item, true
+}
+
+// SetItem sets field value
+func (o *AcceptReviewSuggestion201Response) SetItem(v ReconciliationReviewItem) {
+	o.Item = v
+}
+
+// GetVersion returns the Version field value
+func (o *AcceptReviewSuggestion201Response) GetVersion() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Version
+}
+
+// GetVersionOk returns a tuple with the Version field value
+// and a boolean to check if the value has been set.
+func (o *AcceptReviewSuggestion201Response) GetVersionOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Version, true
+}
+
+// SetVersion sets field value
+func (o *AcceptReviewSuggestion201Response) SetVersion(v int32) {
+	o.Version = v
+}
+
+// GetHistoryEventId returns the HistoryEventId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AcceptReviewSuggestion201Response) GetHistoryEventId() string {
+	if o == nil || o.HistoryEventId.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.MatchId
+	return *o.HistoryEventId.Get()
+}
+
+// GetHistoryEventIdOk returns a tuple with the HistoryEventId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AcceptReviewSuggestion201Response) GetHistoryEventIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.HistoryEventId.Get(), o.HistoryEventId.IsSet()
+}
+
+// SetHistoryEventId sets field value
+func (o *AcceptReviewSuggestion201Response) SetHistoryEventId(v string) {
+	o.HistoryEventId.Set(&v)
+}
+
+// GetMatchId returns the MatchId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AcceptReviewSuggestion201Response) GetMatchId() string {
+	if o == nil || o.MatchId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.MatchId.Get()
 }
 
 // GetMatchIdOk returns a tuple with the MatchId field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AcceptReviewSuggestion201Response) GetMatchIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MatchId, true
+	return o.MatchId.Get(), o.MatchId.IsSet()
 }
 
 // SetMatchId sets field value
 func (o *AcceptReviewSuggestion201Response) SetMatchId(v string) {
-	o.MatchId = v
+	o.MatchId.Set(&v)
 }
 
 // GetExplanation returns the Explanation field value
@@ -98,28 +180,28 @@ func (o *AcceptReviewSuggestion201Response) SetExplanation(v string) {
 	o.Explanation.Set(&v)
 }
 
-// GetItem returns the Item field value
-func (o *AcceptReviewSuggestion201Response) GetItem() ReconciliationReviewItem {
+// GetReplayed returns the Replayed field value
+func (o *AcceptReviewSuggestion201Response) GetReplayed() bool {
 	if o == nil {
-		var ret ReconciliationReviewItem
+		var ret bool
 		return ret
 	}
 
-	return o.Item
+	return o.Replayed
 }
 
-// GetItemOk returns a tuple with the Item field value
+// GetReplayedOk returns a tuple with the Replayed field value
 // and a boolean to check if the value has been set.
-func (o *AcceptReviewSuggestion201Response) GetItemOk() (*ReconciliationReviewItem, bool) {
+func (o *AcceptReviewSuggestion201Response) GetReplayedOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Item, true
+	return &o.Replayed, true
 }
 
-// SetItem sets field value
-func (o *AcceptReviewSuggestion201Response) SetItem(v ReconciliationReviewItem) {
-	o.Item = v
+// SetReplayed sets field value
+func (o *AcceptReviewSuggestion201Response) SetReplayed(v bool) {
+	o.Replayed = v
 }
 
 func (o AcceptReviewSuggestion201Response) MarshalJSON() ([]byte, error) {
@@ -132,9 +214,12 @@ func (o AcceptReviewSuggestion201Response) MarshalJSON() ([]byte, error) {
 
 func (o AcceptReviewSuggestion201Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["matchId"] = o.MatchId
-	toSerialize["explanation"] = o.Explanation.Get()
 	toSerialize["item"] = o.Item
+	toSerialize["version"] = o.Version
+	toSerialize["historyEventId"] = o.HistoryEventId.Get()
+	toSerialize["matchId"] = o.MatchId.Get()
+	toSerialize["explanation"] = o.Explanation.Get()
+	toSerialize["replayed"] = o.Replayed
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -148,9 +233,12 @@ func (o *AcceptReviewSuggestion201Response) UnmarshalJSON(data []byte) (err erro
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"item",
+		"version",
+		"historyEventId",
 		"matchId",
 		"explanation",
-		"item",
+		"replayed",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -180,9 +268,12 @@ func (o *AcceptReviewSuggestion201Response) UnmarshalJSON(data []byte) (err erro
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "item")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "historyEventId")
 		delete(additionalProperties, "matchId")
 		delete(additionalProperties, "explanation")
-		delete(additionalProperties, "item")
+		delete(additionalProperties, "replayed")
 		o.AdditionalProperties = additionalProperties
 	}
 

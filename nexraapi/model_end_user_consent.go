@@ -30,7 +30,11 @@ type EndUserConsent struct {
 	Permissions  []string       `json:"permissions"`
 	// Version of the consent wording the end user saw.
 	WordingVersion string `json:"wordingVersion"`
-	Status         string `json:"status"`
+	// Exactly what the end user was shown: wording text, plain permission groups and scopes. Null on older consents.
+	Shown map[string]*interface{} `json:"shown"`
+	// SHA-256 of `shown` as canonical JSON: the hash the page was served, also in the audit log.
+	RecordHash NullableString `json:"recordHash"`
+	Status     string         `json:"status"`
 	// ISO 8601 date and time.
 	AgreedAt NullableTime `json:"agreedAt"`
 	// ISO 8601 date and time.
@@ -51,7 +55,7 @@ type _EndUserConsent EndUserConsent
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEndUserConsent(id string, connectionId NullableString, connectorKey string, appName string, purpose string, purposeKey NullableString, permissions []string, wordingVersion string, status string, agreedAt NullableTime, grantedAt NullableTime, revokedAt NullableTime, revokedBy NullableString, revocationReason NullableString, createdAt time.Time) *EndUserConsent {
+func NewEndUserConsent(id string, connectionId NullableString, connectorKey string, appName string, purpose string, purposeKey NullableString, permissions []string, wordingVersion string, shown map[string]*interface{}, recordHash NullableString, status string, agreedAt NullableTime, grantedAt NullableTime, revokedAt NullableTime, revokedBy NullableString, revocationReason NullableString, createdAt time.Time) *EndUserConsent {
 	this := EndUserConsent{}
 	this.Id = id
 	this.ConnectionId = connectionId
@@ -61,6 +65,8 @@ func NewEndUserConsent(id string, connectionId NullableString, connectorKey stri
 	this.PurposeKey = purposeKey
 	this.Permissions = permissions
 	this.WordingVersion = wordingVersion
+	this.Shown = shown
+	this.RecordHash = recordHash
 	this.Status = status
 	this.AgreedAt = agreedAt
 	this.GrantedAt = grantedAt
@@ -275,6 +281,58 @@ func (o *EndUserConsent) SetWordingVersion(v string) {
 	o.WordingVersion = v
 }
 
+// GetShown returns the Shown field value
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *EndUserConsent) GetShown() map[string]*interface{} {
+	if o == nil {
+		var ret map[string]*interface{}
+		return ret
+	}
+
+	return o.Shown
+}
+
+// GetShownOk returns a tuple with the Shown field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EndUserConsent) GetShownOk() (map[string]*interface{}, bool) {
+	if o == nil || IsNil(o.Shown) {
+		return map[string]*interface{}{}, false
+	}
+	return o.Shown, true
+}
+
+// SetShown sets field value
+func (o *EndUserConsent) SetShown(v map[string]*interface{}) {
+	o.Shown = v
+}
+
+// GetRecordHash returns the RecordHash field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *EndUserConsent) GetRecordHash() string {
+	if o == nil || o.RecordHash.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.RecordHash.Get()
+}
+
+// GetRecordHashOk returns a tuple with the RecordHash field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EndUserConsent) GetRecordHashOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RecordHash.Get(), o.RecordHash.IsSet()
+}
+
+// SetRecordHash sets field value
+func (o *EndUserConsent) SetRecordHash(v string) {
+	o.RecordHash.Set(&v)
+}
+
 // GetStatus returns the Status field value
 func (o *EndUserConsent) GetStatus() string {
 	if o == nil {
@@ -471,6 +529,10 @@ func (o EndUserConsent) ToMap() (map[string]interface{}, error) {
 	toSerialize["purposeKey"] = o.PurposeKey.Get()
 	toSerialize["permissions"] = o.Permissions
 	toSerialize["wordingVersion"] = o.WordingVersion
+	if o.Shown != nil {
+		toSerialize["shown"] = o.Shown
+	}
+	toSerialize["recordHash"] = o.RecordHash.Get()
 	toSerialize["status"] = o.Status
 	toSerialize["agreedAt"] = o.AgreedAt.Get()
 	toSerialize["grantedAt"] = o.GrantedAt.Get()
@@ -499,6 +561,8 @@ func (o *EndUserConsent) UnmarshalJSON(data []byte) (err error) {
 		"purposeKey",
 		"permissions",
 		"wordingVersion",
+		"shown",
+		"recordHash",
 		"status",
 		"agreedAt",
 		"grantedAt",
@@ -543,6 +607,8 @@ func (o *EndUserConsent) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "purposeKey")
 		delete(additionalProperties, "permissions")
 		delete(additionalProperties, "wordingVersion")
+		delete(additionalProperties, "shown")
+		delete(additionalProperties, "recordHash")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "agreedAt")
 		delete(additionalProperties, "grantedAt")

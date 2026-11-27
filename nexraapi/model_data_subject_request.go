@@ -35,8 +35,8 @@ type DataSubjectRequest struct {
 	// ISO 8601 date and time.
 	CreatedAt time.Time `json:"createdAt"`
 	// What was done, as counts and hashes. Never personal data.
-	Evidence             map[string]interface{} `json:"evidence"`
-	EvidenceHash         NullableString         `json:"evidenceHash"`
+	Evidence             map[string]*interface{} `json:"evidence"`
+	EvidenceHash         NullableString          `json:"evidenceHash"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -46,7 +46,7 @@ type _DataSubjectRequest DataSubjectRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDataSubjectRequest(id string, endUserId string, kind string, status string, reason NullableString, requestedByType string, decidedAt NullableTime, completedAt NullableTime, createdAt time.Time, evidence map[string]interface{}, evidenceHash NullableString) *DataSubjectRequest {
+func NewDataSubjectRequest(id string, endUserId string, kind string, status string, reason NullableString, requestedByType string, decidedAt NullableTime, completedAt NullableTime, createdAt time.Time, evidence map[string]*interface{}, evidenceHash NullableString) *DataSubjectRequest {
 	this := DataSubjectRequest{}
 	this.Id = id
 	this.EndUserId = endUserId
@@ -293,10 +293,10 @@ func (o *DataSubjectRequest) SetCreatedAt(v time.Time) {
 }
 
 // GetEvidence returns the Evidence field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *DataSubjectRequest) GetEvidence() map[string]interface{} {
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *DataSubjectRequest) GetEvidence() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -306,15 +306,15 @@ func (o *DataSubjectRequest) GetEvidence() map[string]interface{} {
 // GetEvidenceOk returns a tuple with the Evidence field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *DataSubjectRequest) GetEvidenceOk() (map[string]interface{}, bool) {
+func (o *DataSubjectRequest) GetEvidenceOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Evidence) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Evidence, true
 }
 
 // SetEvidence sets field value
-func (o *DataSubjectRequest) SetEvidence(v map[string]interface{}) {
+func (o *DataSubjectRequest) SetEvidence(v map[string]*interface{}) {
 	o.Evidence = v
 }
 

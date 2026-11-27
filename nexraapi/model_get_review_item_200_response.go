@@ -21,7 +21,7 @@ var _ MappedNullable = &GetReviewItem200Response{}
 // GetReviewItem200Response struct for GetReviewItem200Response
 type GetReviewItem200Response struct {
 	Item                 ReconciliationReviewItem `json:"item"`
-	Actions              map[string]interface{}   `json:"actions"`
+	Actions              map[string]*interface{}  `json:"actions"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetReviewItem200Response GetReviewItem200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetReviewItem200Response(item ReconciliationReviewItem, actions map[string]interface{}) *GetReviewItem200Response {
+func NewGetReviewItem200Response(item ReconciliationReviewItem, actions map[string]*interface{}) *GetReviewItem200Response {
 	this := GetReviewItem200Response{}
 	this.Item = item
 	this.Actions = actions
@@ -71,9 +71,9 @@ func (o *GetReviewItem200Response) SetItem(v ReconciliationReviewItem) {
 }
 
 // GetActions returns the Actions field value
-func (o *GetReviewItem200Response) GetActions() map[string]interface{} {
+func (o *GetReviewItem200Response) GetActions() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -82,15 +82,15 @@ func (o *GetReviewItem200Response) GetActions() map[string]interface{} {
 
 // GetActionsOk returns a tuple with the Actions field value
 // and a boolean to check if the value has been set.
-func (o *GetReviewItem200Response) GetActionsOk() (map[string]interface{}, bool) {
+func (o *GetReviewItem200Response) GetActionsOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Actions, true
 }
 
 // SetActions sets field value
-func (o *GetReviewItem200Response) SetActions(v map[string]interface{}) {
+func (o *GetReviewItem200Response) SetActions(v map[string]*interface{}) {
 	o.Actions = v
 }
 

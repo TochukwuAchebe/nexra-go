@@ -226,7 +226,7 @@ func (r ApiDisableConnectionRequest) Execute() (*Connection, *http.Response, err
 DisableConnection Turn a connection off
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiDisableConnectionRequest
 */
 func (a *ConnectionsAPIService) DisableConnection(ctx context.Context, connectionId string) ApiDisableConnectionRequest {
@@ -407,7 +407,7 @@ func (r ApiGetConnectionRequest) Execute() (*Connection, *http.Response, error) 
 GetConnection Get a connection
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiGetConnectionRequest
 */
 func (a *ConnectionsAPIService) GetConnection(ctx context.Context, connectionId string) ApiGetConnectionRequest {
@@ -580,7 +580,7 @@ type ApiGetConnectionCapabilitiesRequest struct {
 	connectionId string
 }
 
-func (r ApiGetConnectionCapabilitiesRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiGetConnectionCapabilitiesRequest) Execute() (map[string]*interface{}, *http.Response, error) {
 	return r.ApiService.GetConnectionCapabilitiesExecute(r)
 }
 
@@ -590,7 +590,7 @@ GetConnectionCapabilities List what a connection can do
 The provider operations this connection can read and write.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiGetConnectionCapabilitiesRequest
 */
 func (a *ConnectionsAPIService) GetConnectionCapabilities(ctx context.Context, connectionId string) ApiGetConnectionCapabilitiesRequest {
@@ -603,13 +603,13 @@ func (a *ConnectionsAPIService) GetConnectionCapabilities(ctx context.Context, c
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *ConnectionsAPIService) GetConnectionCapabilitiesExecute(r ApiGetConnectionCapabilitiesRequest) (map[string]interface{}, *http.Response, error) {
+//	@return map[string]*interface{}
+func (a *ConnectionsAPIService) GetConnectionCapabilitiesExecute(r ApiGetConnectionCapabilitiesRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ConnectionsAPIService.GetConnectionCapabilities")
@@ -763,7 +763,7 @@ type ApiGetConnectionHealthRequest struct {
 	connectionId string
 }
 
-func (r ApiGetConnectionHealthRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiGetConnectionHealthRequest) Execute() (map[string]*interface{}, *http.Response, error) {
 	return r.ApiService.GetConnectionHealthExecute(r)
 }
 
@@ -771,7 +771,7 @@ func (r ApiGetConnectionHealthRequest) Execute() (map[string]interface{}, *http.
 GetConnectionHealth Get connection health
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiGetConnectionHealthRequest
 */
 func (a *ConnectionsAPIService) GetConnectionHealth(ctx context.Context, connectionId string) ApiGetConnectionHealthRequest {
@@ -784,13 +784,13 @@ func (a *ConnectionsAPIService) GetConnectionHealth(ctx context.Context, connect
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *ConnectionsAPIService) GetConnectionHealthExecute(r ApiGetConnectionHealthRequest) (map[string]interface{}, *http.Response, error) {
+//	@return map[string]*interface{}
+func (a *ConnectionsAPIService) GetConnectionHealthExecute(r ApiGetConnectionHealthRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ConnectionsAPIService.GetConnectionHealth")
@@ -954,7 +954,7 @@ GetLiveCheck Get a live connection's latest check
 Live connections only.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiGetLiveCheckRequest
 */
 func (a *ConnectionsAPIService) GetLiveCheck(ctx context.Context, connectionId string) ApiGetLiveCheckRequest {
@@ -1316,7 +1316,7 @@ RunLiveCheck Check a live connection now
 Confirms the live credential still reaches the right account. Live connections only.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiRunLiveCheckRequest
 */
 func (a *ConnectionsAPIService) RunLiveCheck(ctx context.Context, connectionId string) ApiRunLiveCheckRequest {
@@ -1505,7 +1505,7 @@ TestConnection Test a connection
 Calls the provider with the stored credential. A failure answers 400 with the reason in plain words.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiTestConnectionRequest
 */
 func (a *ConnectionsAPIService) TestConnection(ctx context.Context, connectionId string) ApiTestConnectionRequest {
@@ -1696,7 +1696,7 @@ UpdateConnection Update a connection
 Changing settings puts the connection back to draft until it is tested again.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiUpdateConnectionRequest
 */
 func (a *ConnectionsAPIService) UpdateConnection(ctx context.Context, connectionId string) ApiUpdateConnectionRequest {

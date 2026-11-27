@@ -23,7 +23,7 @@ type ProMcpRequestRequest struct {
 	Jsonrpc              string                  `json:"jsonrpc"`
 	Id                   *ProMcpRequestRequestId `json:"id,omitempty"`
 	Method               string                  `json:"method"`
-	Params               map[string]interface{}  `json:"params,omitempty"`
+	Params               map[string]*interface{} `json:"params,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -129,9 +129,9 @@ func (o *ProMcpRequestRequest) SetMethod(v string) {
 }
 
 // GetParams returns the Params field value if set, zero value otherwise.
-func (o *ProMcpRequestRequest) GetParams() map[string]interface{} {
+func (o *ProMcpRequestRequest) GetParams() map[string]*interface{} {
 	if o == nil || IsNil(o.Params) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.Params
@@ -139,9 +139,9 @@ func (o *ProMcpRequestRequest) GetParams() map[string]interface{} {
 
 // GetParamsOk returns a tuple with the Params field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ProMcpRequestRequest) GetParamsOk() (map[string]interface{}, bool) {
+func (o *ProMcpRequestRequest) GetParamsOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Params) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Params, true
 }
@@ -155,8 +155,8 @@ func (o *ProMcpRequestRequest) HasParams() bool {
 	return false
 }
 
-// SetParams gets a reference to the given map[string]interface{} and assigns it to the Params field.
-func (o *ProMcpRequestRequest) SetParams(v map[string]interface{}) {
+// SetParams gets a reference to the given map[string]*interface{} and assigns it to the Params field.
+func (o *ProMcpRequestRequest) SetParams(v map[string]*interface{}) {
 	o.Params = v
 }
 

@@ -44,7 +44,7 @@ CreateEndUserLink Create a link for an end user
 A short-lived, single-use, signed link to send your customer. `connect` opens a page that explains your purpose in plain words, records their agreement and then sends them to the app's own sign-in page; `manage` lets them see and withdraw what they connected. Links last 30 minutes unless you choose 5 to 120.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param endUserId
+	@param endUserId The end user id.
 	@return ApiCreateEndUserLinkRequest
 */
 func (a *EndUsersAPIService) CreateEndUserLink(ctx context.Context, endUserId string) ApiCreateEndUserLinkRequest {
@@ -230,7 +230,7 @@ func (r ApiGetDataRequestRequest) Execute() (*DataSubjectRequest, *http.Response
 GetDataRequest Get an access or erasure request
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param requestId
+	@param requestId The request id.
 	@return ApiGetDataRequestRequest
 */
 func (a *EndUsersAPIService) GetDataRequest(ctx context.Context, requestId string) ApiGetDataRequestRequest {
@@ -403,7 +403,7 @@ type ApiGetDataRequestExportRequest struct {
 	requestId  string
 }
 
-func (r ApiGetDataRequestExportRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiGetDataRequestExportRequest) Execute() (map[string]*interface{}, *http.Response, error) {
 	return r.ApiService.GetDataRequestExportExecute(r)
 }
 
@@ -413,7 +413,7 @@ GetDataRequestExport Download an access export again
 Generated again now. Not available once the end user has been erased.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param requestId
+	@param requestId The request id.
 	@return ApiGetDataRequestExportRequest
 */
 func (a *EndUsersAPIService) GetDataRequestExport(ctx context.Context, requestId string) ApiGetDataRequestExportRequest {
@@ -426,13 +426,13 @@ func (a *EndUsersAPIService) GetDataRequestExport(ctx context.Context, requestId
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *EndUsersAPIService) GetDataRequestExportExecute(r ApiGetDataRequestExportRequest) (map[string]interface{}, *http.Response, error) {
+//	@return map[string]*interface{}
+func (a *EndUsersAPIService) GetDataRequestExportExecute(r ApiGetDataRequestExportRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EndUsersAPIService.GetDataRequestExport")
@@ -596,7 +596,7 @@ GetEndUser Get an end user
 The customer with their connections, consent history, links, data requests and recent runs.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param endUserId
+	@param endUserId The end user id.
 	@return ApiGetEndUserRequest
 */
 func (a *EndUsersAPIService) GetEndUser(ctx context.Context, endUserId string) ApiGetEndUserRequest {
@@ -770,11 +770,13 @@ type ApiListDataRequestsRequest struct {
 	kind       *string
 }
 
+// For example &#x60;pending_approval&#x60; or &#x60;completed&#x60;.
 func (r ApiListDataRequestsRequest) Status(status string) ApiListDataRequestsRequest {
 	r.status = &status
 	return r
 }
 
+// &#x60;access&#x60; or &#x60;erasure&#x60;.
 func (r ApiListDataRequestsRequest) Kind(kind string) ApiListDataRequestsRequest {
 	r.kind = &kind
 	return r
@@ -1147,26 +1149,31 @@ type ApiListEndUsersRequest struct {
 	offset       *int32
 }
 
+// &#x60;active&#x60; (default), &#x60;erased&#x60; or &#x60;all&#x60;.
 func (r ApiListEndUsersRequest) Status(status string) ApiListEndUsersRequest {
 	r.status = &status
 	return r
 }
 
+// Only customers with a current connection to this app, for example &#x60;xero&#x60;.
 func (r ApiListEndUsersRequest) ConnectorKey(connectorKey string) ApiListEndUsersRequest {
 	r.connectorKey = &connectorKey
 	return r
 }
 
+// Search your id, name or email.
 func (r ApiListEndUsersRequest) Q(q string) ApiListEndUsersRequest {
 	r.q = &q
 	return r
 }
 
+// How many to return: 1 to 100, default 50.
 func (r ApiListEndUsersRequest) Limit(limit int32) ApiListEndUsersRequest {
 	r.limit = &limit
 	return r
 }
 
+// How many to skip.
 func (r ApiListEndUsersRequest) Offset(offset int32) ApiListEndUsersRequest {
 	r.offset = &offset
 	return r
@@ -1362,14 +1369,14 @@ func (a *EndUsersAPIService) ListEndUsersExecute(r ApiListEndUsersRequest) (*Lis
 }
 
 type ApiRequestEndUserAccessRequest struct {
-	ctx                         context.Context
-	ApiService                  *EndUsersAPIService
-	endUserId                   string
-	requestEndUserAccessRequest *RequestEndUserAccessRequest
+	ctx                     context.Context
+	ApiService              *EndUsersAPIService
+	endUserId               string
+	switchFlowToTestRequest *SwitchFlowToTestRequest
 }
 
-func (r ApiRequestEndUserAccessRequest) RequestEndUserAccessRequest(requestEndUserAccessRequest RequestEndUserAccessRequest) ApiRequestEndUserAccessRequest {
-	r.requestEndUserAccessRequest = &requestEndUserAccessRequest
+func (r ApiRequestEndUserAccessRequest) SwitchFlowToTestRequest(switchFlowToTestRequest SwitchFlowToTestRequest) ApiRequestEndUserAccessRequest {
+	r.switchFlowToTestRequest = &switchFlowToTestRequest
 	return r
 }
 
@@ -1383,7 +1390,7 @@ RequestEndUserAccess Export what is held about an end user
 Records an access request and returns the export: connections, consent records, links and run metadata. Sign-in secrets are never included.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param endUserId
+	@param endUserId The end user id.
 	@return ApiRequestEndUserAccessRequest
 */
 func (a *EndUsersAPIService) RequestEndUserAccess(ctx context.Context, endUserId string) ApiRequestEndUserAccessRequest {
@@ -1435,7 +1442,7 @@ func (a *EndUsersAPIService) RequestEndUserAccessExecute(r ApiRequestEndUserAcce
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestEndUserAccessRequest
+	localVarPostBody = r.switchFlowToTestRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1553,14 +1560,14 @@ func (a *EndUsersAPIService) RequestEndUserAccessExecute(r ApiRequestEndUserAcce
 }
 
 type ApiRequestEndUserErasureRequest struct {
-	ctx                         context.Context
-	ApiService                  *EndUsersAPIService
-	endUserId                   string
-	requestEndUserAccessRequest *RequestEndUserAccessRequest
+	ctx                     context.Context
+	ApiService              *EndUsersAPIService
+	endUserId               string
+	switchFlowToTestRequest *SwitchFlowToTestRequest
 }
 
-func (r ApiRequestEndUserErasureRequest) RequestEndUserAccessRequest(requestEndUserAccessRequest RequestEndUserAccessRequest) ApiRequestEndUserErasureRequest {
-	r.requestEndUserAccessRequest = &requestEndUserAccessRequest
+func (r ApiRequestEndUserErasureRequest) SwitchFlowToTestRequest(switchFlowToTestRequest SwitchFlowToTestRequest) ApiRequestEndUserErasureRequest {
+	r.switchFlowToTestRequest = &switchFlowToTestRequest
 	return r
 }
 
@@ -1574,7 +1581,7 @@ RequestEndUserErasure Ask to erase an end user
 Records an erasure request. Nothing is erased until a workspace owner or admin approves it in the console; then stored access is deleted, personal data is cleared from run records and a minimal record of the erasure is kept.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param endUserId
+	@param endUserId The end user id.
 	@return ApiRequestEndUserErasureRequest
 */
 func (a *EndUsersAPIService) RequestEndUserErasure(ctx context.Context, endUserId string) ApiRequestEndUserErasureRequest {
@@ -1626,7 +1633,7 @@ func (a *EndUsersAPIService) RequestEndUserErasureExecute(r ApiRequestEndUserEra
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestEndUserAccessRequest
+	localVarPostBody = r.switchFlowToTestRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1756,7 +1763,7 @@ func (r ApiRevokeEndUserConnectionRequest) RevokeEndUserConnectionRequest(revoke
 	return r
 }
 
-func (r ApiRevokeEndUserConnectionRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiRevokeEndUserConnectionRequest) Execute() (map[string]*interface{}, *http.Response, error) {
 	return r.ApiService.RevokeEndUserConnectionExecute(r)
 }
 
@@ -1766,8 +1773,8 @@ RevokeEndUserConnection Withdraw an end user's connection
 Deletes the stored access, turns the connection off and marks its consent revoked (the consent record is kept). Set `onBehalfOfEndUser` when your customer asked for it.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param endUserId
-	@param connectionId
+	@param endUserId The end user id.
+	@param connectionId The connection id.
 	@return ApiRevokeEndUserConnectionRequest
 */
 func (a *EndUsersAPIService) RevokeEndUserConnection(ctx context.Context, endUserId string, connectionId string) ApiRevokeEndUserConnectionRequest {
@@ -1781,13 +1788,13 @@ func (a *EndUsersAPIService) RevokeEndUserConnection(ctx context.Context, endUse
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *EndUsersAPIService) RevokeEndUserConnectionExecute(r ApiRevokeEndUserConnectionRequest) (map[string]interface{}, *http.Response, error) {
+//	@return map[string]*interface{}
+func (a *EndUsersAPIService) RevokeEndUserConnectionExecute(r ApiRevokeEndUserConnectionRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EndUsersAPIService.RevokeEndUserConnection")

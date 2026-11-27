@@ -20,8 +20,8 @@ var _ MappedNullable = &GetReconciliationOptions200Response{}
 
 // GetReconciliationOptions200Response struct for GetReconciliationOptions200Response
 type GetReconciliationOptions200Response struct {
-	Environment          string                   `json:"environment"`
-	Apps                 []map[string]interface{} `json:"apps"`
+	Environment          string                    `json:"environment"`
+	Apps                 []map[string]*interface{} `json:"apps"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetReconciliationOptions200Response GetReconciliationOptions200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetReconciliationOptions200Response(environment string, apps []map[string]interface{}) *GetReconciliationOptions200Response {
+func NewGetReconciliationOptions200Response(environment string, apps []map[string]*interface{}) *GetReconciliationOptions200Response {
 	this := GetReconciliationOptions200Response{}
 	this.Environment = environment
 	this.Apps = apps
@@ -71,9 +71,9 @@ func (o *GetReconciliationOptions200Response) SetEnvironment(v string) {
 }
 
 // GetApps returns the Apps field value
-func (o *GetReconciliationOptions200Response) GetApps() []map[string]interface{} {
+func (o *GetReconciliationOptions200Response) GetApps() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetReconciliationOptions200Response) GetApps() []map[string]interface{}
 
 // GetAppsOk returns a tuple with the Apps field value
 // and a boolean to check if the value has been set.
-func (o *GetReconciliationOptions200Response) GetAppsOk() ([]map[string]interface{}, bool) {
+func (o *GetReconciliationOptions200Response) GetAppsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetReconciliationOptions200Response) GetAppsOk() ([]map[string]interfac
 }
 
 // SetApps sets field value
-func (o *GetReconciliationOptions200Response) SetApps(v []map[string]interface{}) {
+func (o *GetReconciliationOptions200Response) SetApps(v []map[string]*interface{}) {
 	o.Apps = v
 }
 

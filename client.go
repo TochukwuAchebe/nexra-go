@@ -20,7 +20,7 @@ import (
 )
 
 // Version is this SDK's version.
-const Version = "1.0.0"
+const Version = "1.1.0"
 
 // APIVersion is the dated version of the Nexra API this SDK was built from.
 const APIVersion = "2026-10-01"

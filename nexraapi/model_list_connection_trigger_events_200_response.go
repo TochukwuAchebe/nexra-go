@@ -20,10 +20,10 @@ var _ MappedNullable = &ListConnectionTriggerEvents200Response{}
 
 // ListConnectionTriggerEvents200Response struct for ListConnectionTriggerEvents200Response
 type ListConnectionTriggerEvents200Response struct {
-	ConnectionId         string                   `json:"connectionId"`
-	Provider             string                   `json:"provider"`
-	Available            bool                     `json:"available"`
-	Events               []map[string]interface{} `json:"events"`
+	ConnectionId         string                    `json:"connectionId"`
+	Provider             string                    `json:"provider"`
+	Available            bool                      `json:"available"`
+	Events               []map[string]*interface{} `json:"events"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _ListConnectionTriggerEvents200Response ListConnectionTriggerEvents200Respo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListConnectionTriggerEvents200Response(connectionId string, provider string, available bool, events []map[string]interface{}) *ListConnectionTriggerEvents200Response {
+func NewListConnectionTriggerEvents200Response(connectionId string, provider string, available bool, events []map[string]*interface{}) *ListConnectionTriggerEvents200Response {
 	this := ListConnectionTriggerEvents200Response{}
 	this.ConnectionId = connectionId
 	this.Provider = provider
@@ -123,9 +123,9 @@ func (o *ListConnectionTriggerEvents200Response) SetAvailable(v bool) {
 }
 
 // GetEvents returns the Events field value
-func (o *ListConnectionTriggerEvents200Response) GetEvents() []map[string]interface{} {
+func (o *ListConnectionTriggerEvents200Response) GetEvents() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -134,7 +134,7 @@ func (o *ListConnectionTriggerEvents200Response) GetEvents() []map[string]interf
 
 // GetEventsOk returns a tuple with the Events field value
 // and a boolean to check if the value has been set.
-func (o *ListConnectionTriggerEvents200Response) GetEventsOk() ([]map[string]interface{}, bool) {
+func (o *ListConnectionTriggerEvents200Response) GetEventsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -142,7 +142,7 @@ func (o *ListConnectionTriggerEvents200Response) GetEventsOk() ([]map[string]int
 }
 
 // SetEvents sets field value
-func (o *ListConnectionTriggerEvents200Response) SetEvents(v []map[string]interface{}) {
+func (o *ListConnectionTriggerEvents200Response) SetEvents(v []map[string]*interface{}) {
 	o.Events = v
 }
 

@@ -219,11 +219,13 @@ type ApiExportEvidenceRequest struct {
 	to         *string
 }
 
+// ISO date or time.
 func (r ApiExportEvidenceRequest) From(from string) ApiExportEvidenceRequest {
 	r.from = &from
 	return r
 }
 
+// ISO date or time.
 func (r ApiExportEvidenceRequest) To(to string) ApiExportEvidenceRequest {
 	r.to = &to
 	return r
@@ -415,7 +417,7 @@ type ApiGetActionTimelineRequest struct {
 	actionId   string
 }
 
-func (r ApiGetActionTimelineRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiGetActionTimelineRequest) Execute() (map[string]*interface{}, *http.Response, error) {
 	return r.ApiService.GetActionTimelineExecute(r)
 }
 
@@ -423,7 +425,7 @@ func (r ApiGetActionTimelineRequest) Execute() (map[string]interface{}, *http.Re
 GetActionTimeline Get one action's timeline
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param actionId
+	@param actionId The action id.
 	@return ApiGetActionTimelineRequest
 */
 func (a *GovernanceAPIService) GetActionTimeline(ctx context.Context, actionId string) ApiGetActionTimelineRequest {
@@ -436,13 +438,13 @@ func (a *GovernanceAPIService) GetActionTimeline(ctx context.Context, actionId s
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *GovernanceAPIService) GetActionTimelineExecute(r ApiGetActionTimelineRequest) (map[string]interface{}, *http.Response, error) {
+//	@return map[string]*interface{}
+func (a *GovernanceAPIService) GetActionTimelineExecute(r ApiGetActionTimelineRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GovernanceAPIService.GetActionTimeline")
@@ -964,31 +966,37 @@ type ApiListEvidenceRequest struct {
 	cursor       *string
 }
 
+// For example &#x60;decision&#x60; or &#x60;result&#x60;.
 func (r ApiListEvidenceRequest) EventType(eventType string) ApiListEvidenceRequest {
 	r.eventType = &eventType
 	return r
 }
 
+// Only this action.
 func (r ApiListEvidenceRequest) ActionId(actionId string) ApiListEvidenceRequest {
 	r.actionId = &actionId
 	return r
 }
 
+// Only this connection.
 func (r ApiListEvidenceRequest) ConnectionId(connectionId string) ApiListEvidenceRequest {
 	r.connectionId = &connectionId
 	return r
 }
 
+// ISO date or time.
 func (r ApiListEvidenceRequest) From(from string) ApiListEvidenceRequest {
 	r.from = &from
 	return r
 }
 
+// ISO date or time.
 func (r ApiListEvidenceRequest) To(to string) ApiListEvidenceRequest {
 	r.to = &to
 	return r
 }
 
+// &#x60;nextCursor&#x60; from the previous page.
 func (r ApiListEvidenceRequest) Cursor(cursor string) ApiListEvidenceRequest {
 	r.cursor = &cursor
 	return r
@@ -1197,31 +1205,37 @@ type ApiListGrantsRequest struct {
 	cursor        *string
 }
 
+// &#x60;active&#x60;, &#x60;expired&#x60; or &#x60;revoked&#x60;.
 func (r ApiListGrantsRequest) Status(status string) ApiListGrantsRequest {
 	r.status = &status
 	return r
 }
 
+// Only this kind of principal.
 func (r ApiListGrantsRequest) PrincipalType(principalType string) ApiListGrantsRequest {
 	r.principalType = &principalType
 	return r
 }
 
+// Only this principal.
 func (r ApiListGrantsRequest) PrincipalId(principalId string) ApiListGrantsRequest {
 	r.principalId = &principalId
 	return r
 }
 
+// Only this connection.
 func (r ApiListGrantsRequest) ConnectionId(connectionId string) ApiListGrantsRequest {
 	r.connectionId = &connectionId
 	return r
 }
 
+// Up to 500.
 func (r ApiListGrantsRequest) Limit(limit int32) ApiListGrantsRequest {
 	r.limit = &limit
 	return r
 }
 
+// &#x60;nextCursor&#x60; from the previous page.
 func (r ApiListGrantsRequest) Cursor(cursor string) ApiListGrantsRequest {
 	r.cursor = &cursor
 	return r
@@ -1425,16 +1439,19 @@ type ApiListPoliciesRequest struct {
 	cursor       *string
 }
 
+// Only this connection.
 func (r ApiListPoliciesRequest) ConnectionId(connectionId string) ApiListPoliciesRequest {
 	r.connectionId = &connectionId
 	return r
 }
 
+// Up to 500.
 func (r ApiListPoliciesRequest) Limit(limit int32) ApiListPoliciesRequest {
 	r.limit = &limit
 	return r
 }
 
+// &#x60;nextCursor&#x60; from the previous page.
 func (r ApiListPoliciesRequest) Cursor(cursor string) ApiListPoliciesRequest {
 	r.cursor = &cursor
 	return r
@@ -1630,21 +1647,25 @@ type ApiListPrincipalsRequest struct {
 	cursor     *string
 }
 
+// &#x60;flow&#x60;, &#x60;mcp_credential&#x60; or &#x60;api_credential&#x60;.
 func (r ApiListPrincipalsRequest) Type_(type_ string) ApiListPrincipalsRequest {
 	r.type_ = &type_
 	return r
 }
 
+// Text to look for.
 func (r ApiListPrincipalsRequest) Q(q string) ApiListPrincipalsRequest {
 	r.q = &q
 	return r
 }
 
+// Up to 500. Default 200.
 func (r ApiListPrincipalsRequest) Limit(limit int32) ApiListPrincipalsRequest {
 	r.limit = &limit
 	return r
 }
 
+// &#x60;nextCursor&#x60; from the previous page.
 func (r ApiListPrincipalsRequest) Cursor(cursor string) ApiListPrincipalsRequest {
 	r.cursor = &cursor
 	return r

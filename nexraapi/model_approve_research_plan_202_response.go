@@ -42,9 +42,10 @@ type ApproveResearchPlan202Response struct {
 	// ISO 8601 date and time.
 	CompletedAt time.Time `json:"completedAt"`
 	// ISO 8601 date and time.
-	ExpiresAt time.Time             `json:"expiresAt"`
-	Output    NullableResearchBrief `json:"output,omitempty"`
-	OpenUrl   string                `json:"openUrl"`
+	ExpiresAt time.Time `json:"expiresAt"`
+	// The validated brief, once the run has finished.
+	Output  *ResearchBrief `json:"output,omitempty"`
+	OpenUrl string         `json:"openUrl"`
 	// Opens the brief in Nexra to save it (the person approves there).
 	SaveUrl              string `json:"saveUrl"`
 	PollAfterSeconds     int32  `json:"pollAfterSeconds"`
@@ -498,47 +499,36 @@ func (o *ApproveResearchPlan202Response) SetExpiresAt(v time.Time) {
 	o.ExpiresAt = v
 }
 
-// GetOutput returns the Output field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetOutput returns the Output field value if set, zero value otherwise.
 func (o *ApproveResearchPlan202Response) GetOutput() ResearchBrief {
-	if o == nil || IsNil(o.Output.Get()) {
+	if o == nil || IsNil(o.Output) {
 		var ret ResearchBrief
 		return ret
 	}
-	return *o.Output.Get()
+	return *o.Output
 }
 
 // GetOutputOk returns a tuple with the Output field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApproveResearchPlan202Response) GetOutputOk() (*ResearchBrief, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Output) {
 		return nil, false
 	}
-	return o.Output.Get(), o.Output.IsSet()
+	return o.Output, true
 }
 
 // HasOutput returns a boolean if a field has been set.
 func (o *ApproveResearchPlan202Response) HasOutput() bool {
-	if o != nil && o.Output.IsSet() {
+	if o != nil && !IsNil(o.Output) {
 		return true
 	}
 
 	return false
 }
 
-// SetOutput gets a reference to the given NullableResearchBrief and assigns it to the Output field.
+// SetOutput gets a reference to the given ResearchBrief and assigns it to the Output field.
 func (o *ApproveResearchPlan202Response) SetOutput(v ResearchBrief) {
-	o.Output.Set(&v)
-}
-
-// SetOutputNil sets the value for Output to be an explicit nil
-func (o *ApproveResearchPlan202Response) SetOutputNil() {
-	o.Output.Set(nil)
-}
-
-// UnsetOutput ensures that no value is present for Output, not even an explicit nil
-func (o *ApproveResearchPlan202Response) UnsetOutput() {
-	o.Output.Unset()
+	o.Output = &v
 }
 
 // GetOpenUrl returns the OpenUrl field value
@@ -640,8 +630,8 @@ func (o ApproveResearchPlan202Response) ToMap() (map[string]interface{}, error) 
 	toSerialize["startedAt"] = o.StartedAt
 	toSerialize["completedAt"] = o.CompletedAt
 	toSerialize["expiresAt"] = o.ExpiresAt
-	if o.Output.IsSet() {
-		toSerialize["output"] = o.Output.Get()
+	if !IsNil(o.Output) {
+		toSerialize["output"] = o.Output
 	}
 	toSerialize["openUrl"] = o.OpenUrl
 	toSerialize["saveUrl"] = o.SaveUrl

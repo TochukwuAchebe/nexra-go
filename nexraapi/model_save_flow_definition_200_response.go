@@ -20,10 +20,10 @@ var _ MappedNullable = &SaveFlowDefinition200Response{}
 
 // SaveFlowDefinition200Response struct for SaveFlowDefinition200Response
 type SaveFlowDefinition200Response struct {
-	FlowId               string                 `json:"flowId"`
-	VersionId            string                 `json:"versionId"`
-	Saved                bool                   `json:"saved"`
-	Validation           map[string]interface{} `json:"validation"`
+	FlowId               string                  `json:"flowId"`
+	VersionId            string                  `json:"versionId"`
+	Saved                bool                    `json:"saved"`
+	Validation           map[string]*interface{} `json:"validation"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _SaveFlowDefinition200Response SaveFlowDefinition200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSaveFlowDefinition200Response(flowId string, versionId string, saved bool, validation map[string]interface{}) *SaveFlowDefinition200Response {
+func NewSaveFlowDefinition200Response(flowId string, versionId string, saved bool, validation map[string]*interface{}) *SaveFlowDefinition200Response {
 	this := SaveFlowDefinition200Response{}
 	this.FlowId = flowId
 	this.VersionId = versionId
@@ -123,9 +123,9 @@ func (o *SaveFlowDefinition200Response) SetSaved(v bool) {
 }
 
 // GetValidation returns the Validation field value
-func (o *SaveFlowDefinition200Response) GetValidation() map[string]interface{} {
+func (o *SaveFlowDefinition200Response) GetValidation() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -134,15 +134,15 @@ func (o *SaveFlowDefinition200Response) GetValidation() map[string]interface{} {
 
 // GetValidationOk returns a tuple with the Validation field value
 // and a boolean to check if the value has been set.
-func (o *SaveFlowDefinition200Response) GetValidationOk() (map[string]interface{}, bool) {
+func (o *SaveFlowDefinition200Response) GetValidationOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Validation, true
 }
 
 // SetValidation sets field value
-func (o *SaveFlowDefinition200Response) SetValidation(v map[string]interface{}) {
+func (o *SaveFlowDefinition200Response) SetValidation(v map[string]*interface{}) {
 	o.Validation = v
 }
 

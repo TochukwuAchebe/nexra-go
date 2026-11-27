@@ -36,7 +36,7 @@ func (r ApiCheckPollTriggerNowRequest) Execute() (*PollTrigger, *http.Response, 
 CheckPollTriggerNow Check now
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param pollTriggerId
+	@param pollTriggerId The poll trigger id.
 	@return ApiCheckPollTriggerNowRequest
 */
 func (a *TriggersAPIService) CheckPollTriggerNow(ctx context.Context, pollTriggerId string) ApiCheckPollTriggerNowRequest {
@@ -225,7 +225,7 @@ CreatePollTrigger Create a polling trigger
 Checks the provider on a timetable and starts a run for new or changed records.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiCreatePollTriggerRequest
 */
 func (a *TriggersAPIService) CreatePollTrigger(ctx context.Context, flowId string) ApiCreatePollTriggerRequest {
@@ -419,7 +419,7 @@ CreateTrigger Create a webhook trigger
 Gives the flow a URL that starts a run when a signed request arrives. Without `connectionId` it is a signed trigger: by default Nexra makes a signing secret (`nexra_v1`) and returns it once. With `connectionId` and `events` it listens to that provider's events. Provider-issued signing secrets are added in the console.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiCreateTriggerRequest
 */
 func (a *TriggersAPIService) CreateTrigger(ctx context.Context, flowId string) ApiCreateTriggerRequest {
@@ -597,7 +597,7 @@ type ApiDeletePollTriggerRequest struct {
 	pollTriggerId string
 }
 
-func (r ApiDeletePollTriggerRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiDeletePollTriggerRequest) Execute() (map[string]*interface{}, *http.Response, error) {
 	return r.ApiService.DeletePollTriggerExecute(r)
 }
 
@@ -605,7 +605,7 @@ func (r ApiDeletePollTriggerRequest) Execute() (map[string]interface{}, *http.Re
 DeletePollTrigger Delete a polling trigger
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param pollTriggerId
+	@param pollTriggerId The poll trigger id.
 	@return ApiDeletePollTriggerRequest
 */
 func (a *TriggersAPIService) DeletePollTrigger(ctx context.Context, pollTriggerId string) ApiDeletePollTriggerRequest {
@@ -618,13 +618,13 @@ func (a *TriggersAPIService) DeletePollTrigger(ctx context.Context, pollTriggerI
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *TriggersAPIService) DeletePollTriggerExecute(r ApiDeletePollTriggerRequest) (map[string]interface{}, *http.Response, error) {
+//	@return map[string]*interface{}
+func (a *TriggersAPIService) DeletePollTriggerExecute(r ApiDeletePollTriggerRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodDelete
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TriggersAPIService.DeletePollTrigger")
@@ -778,7 +778,7 @@ type ApiDeleteTriggerRequest struct {
 	triggerId  string
 }
 
-func (r ApiDeleteTriggerRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiDeleteTriggerRequest) Execute() (map[string]*interface{}, *http.Response, error) {
 	return r.ApiService.DeleteTriggerExecute(r)
 }
 
@@ -786,7 +786,7 @@ func (r ApiDeleteTriggerRequest) Execute() (map[string]interface{}, *http.Respon
 DeleteTrigger Delete a trigger
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param triggerId
+	@param triggerId The trigger id.
 	@return ApiDeleteTriggerRequest
 */
 func (a *TriggersAPIService) DeleteTrigger(ctx context.Context, triggerId string) ApiDeleteTriggerRequest {
@@ -799,13 +799,13 @@ func (a *TriggersAPIService) DeleteTrigger(ctx context.Context, triggerId string
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *TriggersAPIService) DeleteTriggerExecute(r ApiDeleteTriggerRequest) (map[string]interface{}, *http.Response, error) {
+//	@return map[string]*interface{}
+func (a *TriggersAPIService) DeleteTriggerExecute(r ApiDeleteTriggerRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodDelete
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TriggersAPIService.DeleteTrigger")
@@ -959,21 +959,23 @@ type ApiDeliverTriggerEventRequest struct {
 	publicId        string
 	xNexraEventId   *string
 	xNexraTimestamp *string
-	body            *map[string]interface{}
+	requestBody     *map[string]*interface{}
 }
 
+// Unique per event: 8 to 128 of &#x60;A-Z a-z 0-9 . _ : -&#x60;.
 func (r ApiDeliverTriggerEventRequest) XNexraEventId(xNexraEventId string) ApiDeliverTriggerEventRequest {
 	r.xNexraEventId = &xNexraEventId
 	return r
 }
 
+// Unix seconds when you signed.
 func (r ApiDeliverTriggerEventRequest) XNexraTimestamp(xNexraTimestamp string) ApiDeliverTriggerEventRequest {
 	r.xNexraTimestamp = &xNexraTimestamp
 	return r
 }
 
-func (r ApiDeliverTriggerEventRequest) Body(body map[string]interface{}) ApiDeliverTriggerEventRequest {
-	r.body = &body
+func (r ApiDeliverTriggerEventRequest) RequestBody(requestBody map[string]*interface{}) ApiDeliverTriggerEventRequest {
+	r.requestBody = &requestBody
 	return r
 }
 
@@ -987,7 +989,7 @@ DeliverTriggerEvent Send an event to a webhook trigger
 Public URL for senders. Sign the raw body: `X-Nexra-Signature: v1=<hex HMAC-SHA256>` over `v1:<timestamp>:<eventId>:<raw body>`, keyed with the trigger's secret. Each event id is used once; a repeat with the same body answers 200 with `duplicate: true`. Refusals answer `{ accepted: false, code }`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param publicId
+	@param publicId The trigger's public id from its `url`.
 	@return ApiDeliverTriggerEventRequest
 */
 func (a *TriggersAPIService) DeliverTriggerEvent(ctx context.Context, publicId string) ApiDeliverTriggerEventRequest {
@@ -1023,8 +1025,8 @@ func (a *TriggersAPIService) DeliverTriggerEventExecute(r ApiDeliverTriggerEvent
 	if r.xNexraTimestamp == nil {
 		return nil, reportError("xNexraTimestamp is required and must be specified")
 	}
-	if r.body == nil {
-		return nil, reportError("body is required and must be specified")
+	if r.requestBody == nil {
+		return nil, reportError("requestBody is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1047,7 +1049,7 @@ func (a *TriggersAPIService) DeliverTriggerEventExecute(r ApiDeliverTriggerEvent
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Nexra-Event-Id", r.xNexraEventId, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Nexra-Timestamp", r.xNexraTimestamp, "simple", "")
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.requestBody
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1169,7 +1171,7 @@ func (r ApiDisableTriggerRequest) Execute() (*Trigger, *http.Response, error) {
 DisableTrigger Turn a trigger off
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param triggerId
+	@param triggerId The trigger id.
 	@return ApiDisableTriggerRequest
 */
 func (a *TriggersAPIService) DisableTrigger(ctx context.Context, triggerId string) ApiDisableTriggerRequest {
@@ -1350,7 +1352,7 @@ func (r ApiGetPollTriggerRequest) Execute() (*PollTrigger, *http.Response, error
 GetPollTrigger Get a polling trigger
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param pollTriggerId
+	@param pollTriggerId The poll trigger id.
 	@return ApiGetPollTriggerRequest
 */
 func (a *TriggersAPIService) GetPollTrigger(ctx context.Context, pollTriggerId string) ApiGetPollTriggerRequest {
@@ -1531,7 +1533,7 @@ func (r ApiGetTriggerRequest) Execute() (*Trigger, *http.Response, error) {
 GetTrigger Get a webhook trigger
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param triggerId
+	@param triggerId The trigger id.
 	@return ApiGetTriggerRequest
 */
 func (a *TriggersAPIService) GetTrigger(ctx context.Context, triggerId string) ApiGetTriggerRequest {
@@ -1712,7 +1714,7 @@ func (r ApiListConnectionRecordEventsRequest) Execute() (*ListConnectionTriggerE
 ListConnectionRecordEvents List a connection's pollable events
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiListConnectionRecordEventsRequest
 */
 func (a *TriggersAPIService) ListConnectionRecordEvents(ctx context.Context, connectionId string) ApiListConnectionRecordEventsRequest {
@@ -1893,7 +1895,7 @@ func (r ApiListConnectionTriggerEventsRequest) Execute() (*ListConnectionTrigger
 ListConnectionTriggerEvents List a connection's webhook events
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiListConnectionTriggerEventsRequest
 */
 func (a *TriggersAPIService) ListConnectionTriggerEvents(ctx context.Context, connectionId string) ApiListConnectionTriggerEventsRequest {
@@ -2074,7 +2076,7 @@ func (r ApiListFlowInputsRequest) Execute() ([]FlowInput, *http.Response, error)
 ListFlowInputs List a flow's uploaded files
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiListFlowInputsRequest
 */
 func (a *TriggersAPIService) ListFlowInputs(ctx context.Context, flowId string) ApiListFlowInputsRequest {
@@ -2255,7 +2257,7 @@ func (r ApiListPollTriggersRequest) Execute() ([]PollTrigger, *http.Response, er
 ListPollTriggers List a flow's polling triggers
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiListPollTriggersRequest
 */
 func (a *TriggersAPIService) ListPollTriggers(ctx context.Context, flowId string) ApiListPollTriggersRequest {
@@ -2615,7 +2617,7 @@ ListTriggerDeliveries List a trigger's deliveries
 The latest 100 requests the trigger received, accepted or refused.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param triggerId
+	@param triggerId The trigger id.
 	@return ApiListTriggerDeliveriesRequest
 */
 func (a *TriggersAPIService) ListTriggerDeliveries(ctx context.Context, triggerId string) ApiListTriggerDeliveriesRequest {
@@ -2796,7 +2798,7 @@ func (r ApiListTriggersRequest) Execute() ([]Trigger, *http.Response, error) {
 ListTriggers List a flow's webhook triggers
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiListTriggersRequest
 */
 func (a *TriggersAPIService) ListTriggers(ctx context.Context, flowId string) ApiListTriggersRequest {
@@ -2977,7 +2979,7 @@ func (r ApiPausePollTriggerRequest) Execute() (*PollTrigger, *http.Response, err
 PausePollTrigger Pause a polling trigger
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param pollTriggerId
+	@param pollTriggerId The poll trigger id.
 	@return ApiPausePollTriggerRequest
 */
 func (a *TriggersAPIService) PausePollTrigger(ctx context.Context, pollTriggerId string) ApiPausePollTriggerRequest {
@@ -3160,7 +3162,7 @@ RegisterTrigger Register a trigger with the provider
 For triggers with automatic setup: asks the provider to start sending events.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param triggerId
+	@param triggerId The trigger id.
 	@return ApiRegisterTriggerRequest
 */
 func (a *TriggersAPIService) RegisterTrigger(ctx context.Context, triggerId string) ApiRegisterTriggerRequest {
@@ -3341,7 +3343,7 @@ func (r ApiResumePollTriggerRequest) Execute() (*PollTrigger, *http.Response, er
 ResumePollTrigger Resume a polling trigger
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param pollTriggerId
+	@param pollTriggerId The poll trigger id.
 	@return ApiResumePollTriggerRequest
 */
 func (a *TriggersAPIService) ResumePollTrigger(ctx context.Context, pollTriggerId string) ApiResumePollTriggerRequest {
@@ -3530,7 +3532,7 @@ RotateTriggerSecret Rotate a trigger's signing secret
 Makes a new signing secret, returned once. The old one keeps working for `graceMinutes`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param triggerId
+	@param triggerId The trigger id.
 	@return ApiRotateTriggerSecretRequest
 */
 func (a *TriggersAPIService) RotateTriggerSecret(ctx context.Context, triggerId string) ApiRotateTriggerSecretRequest {
@@ -3719,7 +3721,7 @@ func (r ApiUpdatePollTriggerRequest) Execute() (*PollTrigger, *http.Response, er
 UpdatePollTrigger Change how often a polling trigger checks
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param pollTriggerId
+	@param pollTriggerId The poll trigger id.
 	@return ApiUpdatePollTriggerRequest
 */
 func (a *TriggersAPIService) UpdatePollTrigger(ctx context.Context, pollTriggerId string) ApiUpdatePollTriggerRequest {
@@ -3905,11 +3907,13 @@ func (r ApiUploadFlowInputRequest) Body(body interface{}) ApiUploadFlowInputRequ
 	return r
 }
 
+// The original file name, for display.
 func (r ApiUploadFlowInputRequest) FileName(fileName string) ApiUploadFlowInputRequest {
 	r.fileName = &fileName
 	return r
 }
 
+// &#x60;sandbox&#x60; is Test mode; &#x60;production&#x60; is live.
 func (r ApiUploadFlowInputRequest) Environment(environment string) ApiUploadFlowInputRequest {
 	r.environment = &environment
 	return r
@@ -3925,7 +3929,7 @@ UploadFlowInput Upload a file for a flow
 Send the raw file as the request body with `Content-Type: text/csv` or `application/json`. Then start a run with the returned `inputId`. Records that do not match the flow's input answer 422.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiUploadFlowInputRequest
 */
 func (a *TriggersAPIService) UploadFlowInput(ctx context.Context, flowId string) ApiUploadFlowInputRequest {

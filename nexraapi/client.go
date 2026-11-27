@@ -48,7 +48,13 @@ type APIClient struct {
 
 	// API Services
 
+	AgentEvalsAPI *AgentEvalsAPIService
+
+	AgentsAPI *AgentsAPIService
+
 	ApprovalsAPI *ApprovalsAPIService
+
+	CareOperationsAPI *CareOperationsAPIService
 
 	CatalogueAPI *CatalogueAPIService
 
@@ -105,7 +111,10 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.common.client = c
 
 	// API Services
+	c.AgentEvalsAPI = (*AgentEvalsAPIService)(&c.common)
+	c.AgentsAPI = (*AgentsAPIService)(&c.common)
 	c.ApprovalsAPI = (*ApprovalsAPIService)(&c.common)
+	c.CareOperationsAPI = (*CareOperationsAPIService)(&c.common)
 	c.CatalogueAPI = (*CatalogueAPIService)(&c.common)
 	c.CompanyDataAPI = (*CompanyDataAPIService)(&c.common)
 	c.ConnectionsAPI = (*ConnectionsAPIService)(&c.common)

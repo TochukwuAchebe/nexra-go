@@ -19,7 +19,7 @@ import (
 // checks if the ResearchBrief type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ResearchBrief{}
 
-// ResearchBrief The validated brief, once the run has finished.
+// ResearchBrief struct for ResearchBrief
 type ResearchBrief struct {
 	Title string `json:"title"`
 	// ISO 8601 date and time.

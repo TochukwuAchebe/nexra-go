@@ -44,7 +44,7 @@ ApproveResearchPlan Approve and run a plan
 Starts the approved plan as a background run. Optional edits: which reads stay on, and which candidate each ambiguous name is.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param runId
+	@param runId The run id.
 	@return ApiApproveResearchPlanRequest
 */
 func (a *ResearchAPIService) ApproveResearchPlan(ctx context.Context, runId string) ApiApproveResearchPlanRequest {
@@ -238,7 +238,7 @@ CheckResearchClaims Check text against a brief's facts
 Every number in the text must match a fact or calculation cited in the same sentence.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param runId
+	@param runId The run id.
 	@return ApiCheckResearchClaimsRequest
 */
 func (a *ResearchAPIService) CheckResearchClaims(ctx context.Context, runId string) ApiCheckResearchClaimsRequest {
@@ -614,7 +614,7 @@ func (r ApiDisconnectResearchAssistantRequest) Execute() (*DisconnectResearchAss
 DisconnectResearchAssistant Disconnect an AI assistant
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param grantId
+	@param grantId The grant id.
 	@return ApiDisconnectResearchAssistantRequest
 */
 func (a *ResearchAPIService) DisconnectResearchAssistant(ctx context.Context, grantId string) ApiDisconnectResearchAssistantRequest {
@@ -797,7 +797,7 @@ GetResearch Get research
 Status and progress while it runs (poll every few seconds); the validated brief once it has finished.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param runId
+	@param runId The run id.
 	@return ApiGetResearchRequest
 */
 func (a *ResearchAPIService) GetResearch(ctx context.Context, runId string) ApiGetResearchRequest {
@@ -978,7 +978,7 @@ func (r ApiGetResearchPlanRequest) Execute() (*GetResearchPlan200Response, *http
 GetResearchPlan Get a research plan
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param runId
+	@param runId The run id.
 	@return ApiGetResearchPlanRequest
 */
 func (a *ResearchAPIService) GetResearchPlan(ctx context.Context, runId string) ApiGetResearchPlanRequest {
@@ -1330,16 +1330,19 @@ type ApiListResearchRequest struct {
 	status     *string
 }
 
+// 1 to 50, default 20.
 func (r ApiListResearchRequest) Limit(limit int32) ApiListResearchRequest {
 	r.limit = &limit
 	return r
 }
 
+// The &#x60;nextCursor&#x60; from the previous page.
 func (r ApiListResearchRequest) Cursor(cursor string) ApiListResearchRequest {
 	r.cursor = &cursor
 	return r
 }
 
+// Only this status, for example &#x60;completed&#x60;.
 func (r ApiListResearchRequest) Status(status string) ApiListResearchRequest {
 	r.status = &status
 	return r
@@ -1902,7 +1905,7 @@ StopResearch Stop research
 A run that hasn't started is cancelled at once and uses no steps. A running one stops before its next read and uses only the share of reads that happened.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param runId
+	@param runId The run id.
 	@return ApiStopResearchRequest
 */
 func (a *ResearchAPIService) StopResearch(ctx context.Context, runId string) ApiStopResearchRequest {

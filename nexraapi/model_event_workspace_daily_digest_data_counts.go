@@ -20,20 +20,21 @@ var _ MappedNullable = &EventWorkspaceDailyDigestDataCounts{}
 
 // EventWorkspaceDailyDigestDataCounts struct for EventWorkspaceDailyDigestDataCounts
 type EventWorkspaceDailyDigestDataCounts struct {
-	RunsCompleted               int32 `json:"runsCompleted"`
-	RunsFailed                  int32 `json:"runsFailed"`
-	RunsPartlyCompleted         int32 `json:"runsPartlyCompleted"`
-	ConnectionsNeedingAttention int32 `json:"connectionsNeedingAttention"`
-	ApprovalsWaiting            int32 `json:"approvalsWaiting"`
-	ReconciliationItemsToReview int32 `json:"reconciliationItemsToReview"`
-	RecordsNeedingAttention     int32 `json:"recordsNeedingAttention"`
-	FlowsPausedOrSuspended      int32 `json:"flowsPausedOrSuspended"`
-	FlowsPublished              int32 `json:"flowsPublished"`
-	ConnectionsAdded            int32 `json:"connectionsAdded"`
-	ObligationsDueSoon          int32 `json:"obligationsDueSoon"`
-	ObligationsOverdue          int32 `json:"obligationsOverdue"`
-	PensionExceptions           int32 `json:"pensionExceptions"`
-	PensionCasesInReview        int32 `json:"pensionCasesInReview"`
+	RunsCompleted               int32  `json:"runsCompleted"`
+	RunsFailed                  int32  `json:"runsFailed"`
+	RunsPartlyCompleted         int32  `json:"runsPartlyCompleted"`
+	ConnectionsNeedingAttention int32  `json:"connectionsNeedingAttention"`
+	ApprovalsWaiting            int32  `json:"approvalsWaiting"`
+	ReconciliationItemsToReview int32  `json:"reconciliationItemsToReview"`
+	RecordsNeedingAttention     int32  `json:"recordsNeedingAttention"`
+	FlowsPausedOrSuspended      int32  `json:"flowsPausedOrSuspended"`
+	FlowsPublished              int32  `json:"flowsPublished"`
+	ConnectionsAdded            int32  `json:"connectionsAdded"`
+	ObligationsDueSoon          int32  `json:"obligationsDueSoon"`
+	ObligationsOverdue          int32  `json:"obligationsOverdue"`
+	PensionExceptions           int32  `json:"pensionExceptions"`
+	PensionCasesInReview        int32  `json:"pensionCasesInReview"`
+	IssuesClearedAutomatically  *int32 `json:"issuesClearedAutomatically,omitempty"`
 	AdditionalProperties        map[string]interface{}
 }
 
@@ -406,6 +407,38 @@ func (o *EventWorkspaceDailyDigestDataCounts) SetPensionCasesInReview(v int32) {
 	o.PensionCasesInReview = v
 }
 
+// GetIssuesClearedAutomatically returns the IssuesClearedAutomatically field value if set, zero value otherwise.
+func (o *EventWorkspaceDailyDigestDataCounts) GetIssuesClearedAutomatically() int32 {
+	if o == nil || IsNil(o.IssuesClearedAutomatically) {
+		var ret int32
+		return ret
+	}
+	return *o.IssuesClearedAutomatically
+}
+
+// GetIssuesClearedAutomaticallyOk returns a tuple with the IssuesClearedAutomatically field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EventWorkspaceDailyDigestDataCounts) GetIssuesClearedAutomaticallyOk() (*int32, bool) {
+	if o == nil || IsNil(o.IssuesClearedAutomatically) {
+		return nil, false
+	}
+	return o.IssuesClearedAutomatically, true
+}
+
+// HasIssuesClearedAutomatically returns a boolean if a field has been set.
+func (o *EventWorkspaceDailyDigestDataCounts) HasIssuesClearedAutomatically() bool {
+	if o != nil && !IsNil(o.IssuesClearedAutomatically) {
+		return true
+	}
+
+	return false
+}
+
+// SetIssuesClearedAutomatically gets a reference to the given int32 and assigns it to the IssuesClearedAutomatically field.
+func (o *EventWorkspaceDailyDigestDataCounts) SetIssuesClearedAutomatically(v int32) {
+	o.IssuesClearedAutomatically = &v
+}
+
 func (o EventWorkspaceDailyDigestDataCounts) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -430,6 +463,9 @@ func (o EventWorkspaceDailyDigestDataCounts) ToMap() (map[string]interface{}, er
 	toSerialize["obligationsOverdue"] = o.ObligationsOverdue
 	toSerialize["pensionExceptions"] = o.PensionExceptions
 	toSerialize["pensionCasesInReview"] = o.PensionCasesInReview
+	if !IsNil(o.IssuesClearedAutomatically) {
+		toSerialize["issuesClearedAutomatically"] = o.IssuesClearedAutomatically
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -500,6 +536,7 @@ func (o *EventWorkspaceDailyDigestDataCounts) UnmarshalJSON(data []byte) (err er
 		delete(additionalProperties, "obligationsOverdue")
 		delete(additionalProperties, "pensionExceptions")
 		delete(additionalProperties, "pensionCasesInReview")
+		delete(additionalProperties, "issuesClearedAutomatically")
 		o.AdditionalProperties = additionalProperties
 	}
 

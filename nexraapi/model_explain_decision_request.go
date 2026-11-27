@@ -20,11 +20,11 @@ var _ MappedNullable = &ExplainDecisionRequest{}
 
 // ExplainDecisionRequest struct for ExplainDecisionRequest
 type ExplainDecisionRequest struct {
-	ConnectionId         string                 `json:"connectionId"`
-	OperationKey         string                 `json:"operationKey"`
-	Input                map[string]interface{} `json:"input,omitempty"`
-	PrincipalType        *string                `json:"principalType,omitempty"`
-	PrincipalId          *string                `json:"principalId,omitempty"`
+	ConnectionId         string                  `json:"connectionId"`
+	OperationKey         string                  `json:"operationKey"`
+	Input                map[string]*interface{} `json:"input,omitempty"`
+	PrincipalType        *string                 `json:"principalType,omitempty"`
+	PrincipalId          *string                 `json:"principalId,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -98,9 +98,9 @@ func (o *ExplainDecisionRequest) SetOperationKey(v string) {
 }
 
 // GetInput returns the Input field value if set, zero value otherwise.
-func (o *ExplainDecisionRequest) GetInput() map[string]interface{} {
+func (o *ExplainDecisionRequest) GetInput() map[string]*interface{} {
 	if o == nil || IsNil(o.Input) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.Input
@@ -108,9 +108,9 @@ func (o *ExplainDecisionRequest) GetInput() map[string]interface{} {
 
 // GetInputOk returns a tuple with the Input field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ExplainDecisionRequest) GetInputOk() (map[string]interface{}, bool) {
+func (o *ExplainDecisionRequest) GetInputOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Input) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Input, true
 }
@@ -124,8 +124,8 @@ func (o *ExplainDecisionRequest) HasInput() bool {
 	return false
 }
 
-// SetInput gets a reference to the given map[string]interface{} and assigns it to the Input field.
-func (o *ExplainDecisionRequest) SetInput(v map[string]interface{}) {
+// SetInput gets a reference to the given map[string]*interface{} and assigns it to the Input field.
+func (o *ExplainDecisionRequest) SetInput(v map[string]*interface{}) {
 	o.Input = v
 }
 

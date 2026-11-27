@@ -42,9 +42,10 @@ type ResearchRun struct {
 	// ISO 8601 date and time.
 	CompletedAt NullableTime `json:"completedAt"`
 	// ISO 8601 date and time.
-	ExpiresAt time.Time             `json:"expiresAt"`
-	Output    NullableResearchBrief `json:"output,omitempty"`
-	OpenUrl   NullableString        `json:"openUrl"`
+	ExpiresAt time.Time `json:"expiresAt"`
+	// The validated brief, once the run has finished.
+	Output  NullableResearchBrief `json:"output,omitempty"`
+	OpenUrl NullableString        `json:"openUrl"`
 	// Opens the brief in Nexra to save it (the person approves there).
 	SaveUrl              NullableString `json:"saveUrl"`
 	AdditionalProperties map[string]interface{}

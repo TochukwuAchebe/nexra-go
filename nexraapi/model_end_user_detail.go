@@ -31,12 +31,12 @@ type EndUserDetail struct {
 	// ISO 8601 date and time.
 	CreatedAt time.Time `json:"createdAt"`
 	// ISO 8601 date and time.
-	ErasedAt             time.Time                `json:"erasedAt"`
-	Connections          []EndUserConnection      `json:"connections"`
-	Consents             []EndUserConsent         `json:"consents"`
-	Links                []map[string]interface{} `json:"links"`
-	DataRequests         []map[string]interface{} `json:"dataRequests"`
-	Runs                 []map[string]interface{} `json:"runs"`
+	ErasedAt             time.Time                 `json:"erasedAt"`
+	Connections          []EndUserConnection       `json:"connections"`
+	Consents             []EndUserConsent          `json:"consents"`
+	Links                []map[string]*interface{} `json:"links"`
+	DataRequests         []map[string]*interface{} `json:"dataRequests"`
+	Runs                 []map[string]*interface{} `json:"runs"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -46,7 +46,7 @@ type _EndUserDetail EndUserDetail
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEndUserDetail(id string, externalUserId string, displayName string, email string, projectId string, status string, createdAt time.Time, erasedAt time.Time, connections []EndUserConnection, consents []EndUserConsent, links []map[string]interface{}, dataRequests []map[string]interface{}, runs []map[string]interface{}) *EndUserDetail {
+func NewEndUserDetail(id string, externalUserId string, displayName string, email string, projectId string, status string, createdAt time.Time, erasedAt time.Time, connections []EndUserConnection, consents []EndUserConsent, links []map[string]*interface{}, dataRequests []map[string]*interface{}, runs []map[string]*interface{}) *EndUserDetail {
 	this := EndUserDetail{}
 	this.Id = id
 	this.ExternalUserId = externalUserId
@@ -313,9 +313,9 @@ func (o *EndUserDetail) SetConsents(v []EndUserConsent) {
 }
 
 // GetLinks returns the Links field value
-func (o *EndUserDetail) GetLinks() []map[string]interface{} {
+func (o *EndUserDetail) GetLinks() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -324,7 +324,7 @@ func (o *EndUserDetail) GetLinks() []map[string]interface{} {
 
 // GetLinksOk returns a tuple with the Links field value
 // and a boolean to check if the value has been set.
-func (o *EndUserDetail) GetLinksOk() ([]map[string]interface{}, bool) {
+func (o *EndUserDetail) GetLinksOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -332,14 +332,14 @@ func (o *EndUserDetail) GetLinksOk() ([]map[string]interface{}, bool) {
 }
 
 // SetLinks sets field value
-func (o *EndUserDetail) SetLinks(v []map[string]interface{}) {
+func (o *EndUserDetail) SetLinks(v []map[string]*interface{}) {
 	o.Links = v
 }
 
 // GetDataRequests returns the DataRequests field value
-func (o *EndUserDetail) GetDataRequests() []map[string]interface{} {
+func (o *EndUserDetail) GetDataRequests() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -348,7 +348,7 @@ func (o *EndUserDetail) GetDataRequests() []map[string]interface{} {
 
 // GetDataRequestsOk returns a tuple with the DataRequests field value
 // and a boolean to check if the value has been set.
-func (o *EndUserDetail) GetDataRequestsOk() ([]map[string]interface{}, bool) {
+func (o *EndUserDetail) GetDataRequestsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -356,14 +356,14 @@ func (o *EndUserDetail) GetDataRequestsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetDataRequests sets field value
-func (o *EndUserDetail) SetDataRequests(v []map[string]interface{}) {
+func (o *EndUserDetail) SetDataRequests(v []map[string]*interface{}) {
 	o.DataRequests = v
 }
 
 // GetRuns returns the Runs field value
-func (o *EndUserDetail) GetRuns() []map[string]interface{} {
+func (o *EndUserDetail) GetRuns() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -372,7 +372,7 @@ func (o *EndUserDetail) GetRuns() []map[string]interface{} {
 
 // GetRunsOk returns a tuple with the Runs field value
 // and a boolean to check if the value has been set.
-func (o *EndUserDetail) GetRunsOk() ([]map[string]interface{}, bool) {
+func (o *EndUserDetail) GetRunsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -380,7 +380,7 @@ func (o *EndUserDetail) GetRunsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetRuns sets field value
-func (o *EndUserDetail) SetRuns(v []map[string]interface{}) {
+func (o *EndUserDetail) SetRuns(v []map[string]*interface{}) {
 	o.Runs = v
 }
 

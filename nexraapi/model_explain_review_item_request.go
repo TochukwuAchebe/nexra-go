@@ -12,6 +12,7 @@ package nexraapi
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the ExplainReviewItemRequest type satisfies the MappedNullable interface at compile time
@@ -19,9 +20,13 @@ var _ MappedNullable = &ExplainReviewItemRequest{}
 
 // ExplainReviewItemRequest struct for ExplainReviewItemRequest
 type ExplainReviewItemRequest struct {
-	Category *string `json:"category,omitempty"`
-	// Required (3 or more characters) when the category is `other`.
-	Note                 *string `json:"note,omitempty"`
+	// Why, in a few words. Kept in the item's history.
+	Reason string `json:"reason"`
+	// `preset` when the reason is one of the item's `reasonPresets`, word for word; `custom` for your own words.
+	ReasonSource string `json:"reasonSource"`
+	// The item `version` you were looking at. A different current version is refused with 409 `reconciliation_item_changed`.
+	ExpectedVersion      int32   `json:"expectedVersion"`
+	Category             *string `json:"category,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,8 +36,11 @@ type _ExplainReviewItemRequest ExplainReviewItemRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewExplainReviewItemRequest() *ExplainReviewItemRequest {
+func NewExplainReviewItemRequest(reason string, reasonSource string, expectedVersion int32) *ExplainReviewItemRequest {
 	this := ExplainReviewItemRequest{}
+	this.Reason = reason
+	this.ReasonSource = reasonSource
+	this.ExpectedVersion = expectedVersion
 	return &this
 }
 
@@ -42,6 +50,78 @@ func NewExplainReviewItemRequest() *ExplainReviewItemRequest {
 func NewExplainReviewItemRequestWithDefaults() *ExplainReviewItemRequest {
 	this := ExplainReviewItemRequest{}
 	return &this
+}
+
+// GetReason returns the Reason field value
+func (o *ExplainReviewItemRequest) GetReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value
+// and a boolean to check if the value has been set.
+func (o *ExplainReviewItemRequest) GetReasonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Reason, true
+}
+
+// SetReason sets field value
+func (o *ExplainReviewItemRequest) SetReason(v string) {
+	o.Reason = v
+}
+
+// GetReasonSource returns the ReasonSource field value
+func (o *ExplainReviewItemRequest) GetReasonSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ReasonSource
+}
+
+// GetReasonSourceOk returns a tuple with the ReasonSource field value
+// and a boolean to check if the value has been set.
+func (o *ExplainReviewItemRequest) GetReasonSourceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ReasonSource, true
+}
+
+// SetReasonSource sets field value
+func (o *ExplainReviewItemRequest) SetReasonSource(v string) {
+	o.ReasonSource = v
+}
+
+// GetExpectedVersion returns the ExpectedVersion field value
+func (o *ExplainReviewItemRequest) GetExpectedVersion() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.ExpectedVersion
+}
+
+// GetExpectedVersionOk returns a tuple with the ExpectedVersion field value
+// and a boolean to check if the value has been set.
+func (o *ExplainReviewItemRequest) GetExpectedVersionOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ExpectedVersion, true
+}
+
+// SetExpectedVersion sets field value
+func (o *ExplainReviewItemRequest) SetExpectedVersion(v int32) {
+	o.ExpectedVersion = v
 }
 
 // GetCategory returns the Category field value if set, zero value otherwise.
@@ -76,38 +156,6 @@ func (o *ExplainReviewItemRequest) SetCategory(v string) {
 	o.Category = &v
 }
 
-// GetNote returns the Note field value if set, zero value otherwise.
-func (o *ExplainReviewItemRequest) GetNote() string {
-	if o == nil || IsNil(o.Note) {
-		var ret string
-		return ret
-	}
-	return *o.Note
-}
-
-// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ExplainReviewItemRequest) GetNoteOk() (*string, bool) {
-	if o == nil || IsNil(o.Note) {
-		return nil, false
-	}
-	return o.Note, true
-}
-
-// HasNote returns a boolean if a field has been set.
-func (o *ExplainReviewItemRequest) HasNote() bool {
-	if o != nil && !IsNil(o.Note) {
-		return true
-	}
-
-	return false
-}
-
-// SetNote gets a reference to the given string and assigns it to the Note field.
-func (o *ExplainReviewItemRequest) SetNote(v string) {
-	o.Note = &v
-}
-
 func (o ExplainReviewItemRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -118,11 +166,11 @@ func (o ExplainReviewItemRequest) MarshalJSON() ([]byte, error) {
 
 func (o ExplainReviewItemRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["reason"] = o.Reason
+	toSerialize["reasonSource"] = o.ReasonSource
+	toSerialize["expectedVersion"] = o.ExpectedVersion
 	if !IsNil(o.Category) {
 		toSerialize["category"] = o.Category
-	}
-	if !IsNil(o.Note) {
-		toSerialize["note"] = o.Note
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -133,6 +181,29 @@ func (o ExplainReviewItemRequest) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *ExplainReviewItemRequest) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"reason",
+		"reasonSource",
+		"expectedVersion",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varExplainReviewItemRequest := _ExplainReviewItemRequest{}
 
 	err = json.Unmarshal(data, &varExplainReviewItemRequest)
@@ -146,8 +217,10 @@ func (o *ExplainReviewItemRequest) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "reasonSource")
+		delete(additionalProperties, "expectedVersion")
 		delete(additionalProperties, "category")
-		delete(additionalProperties, "note")
 		o.AdditionalProperties = additionalProperties
 	}
 

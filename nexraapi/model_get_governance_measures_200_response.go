@@ -20,9 +20,9 @@ var _ MappedNullable = &GetGovernanceMeasures200Response{}
 
 // GetGovernanceMeasures200Response struct for GetGovernanceMeasures200Response
 type GetGovernanceMeasures200Response struct {
-	Window               string                 `json:"window"`
-	Writes               map[string]interface{} `json:"writes"`
-	Approvals            map[string]interface{} `json:"approvals"`
+	Window               string                  `json:"window"`
+	Writes               map[string]*interface{} `json:"writes"`
+	Approvals            map[string]*interface{} `json:"approvals"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _GetGovernanceMeasures200Response GetGovernanceMeasures200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetGovernanceMeasures200Response(window string, writes map[string]interface{}, approvals map[string]interface{}) *GetGovernanceMeasures200Response {
+func NewGetGovernanceMeasures200Response(window string, writes map[string]*interface{}, approvals map[string]*interface{}) *GetGovernanceMeasures200Response {
 	this := GetGovernanceMeasures200Response{}
 	this.Window = window
 	this.Writes = writes
@@ -73,9 +73,9 @@ func (o *GetGovernanceMeasures200Response) SetWindow(v string) {
 }
 
 // GetWrites returns the Writes field value
-func (o *GetGovernanceMeasures200Response) GetWrites() map[string]interface{} {
+func (o *GetGovernanceMeasures200Response) GetWrites() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -84,22 +84,22 @@ func (o *GetGovernanceMeasures200Response) GetWrites() map[string]interface{} {
 
 // GetWritesOk returns a tuple with the Writes field value
 // and a boolean to check if the value has been set.
-func (o *GetGovernanceMeasures200Response) GetWritesOk() (map[string]interface{}, bool) {
+func (o *GetGovernanceMeasures200Response) GetWritesOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Writes, true
 }
 
 // SetWrites sets field value
-func (o *GetGovernanceMeasures200Response) SetWrites(v map[string]interface{}) {
+func (o *GetGovernanceMeasures200Response) SetWrites(v map[string]*interface{}) {
 	o.Writes = v
 }
 
 // GetApprovals returns the Approvals field value
-func (o *GetGovernanceMeasures200Response) GetApprovals() map[string]interface{} {
+func (o *GetGovernanceMeasures200Response) GetApprovals() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -108,15 +108,15 @@ func (o *GetGovernanceMeasures200Response) GetApprovals() map[string]interface{}
 
 // GetApprovalsOk returns a tuple with the Approvals field value
 // and a boolean to check if the value has been set.
-func (o *GetGovernanceMeasures200Response) GetApprovalsOk() (map[string]interface{}, bool) {
+func (o *GetGovernanceMeasures200Response) GetApprovalsOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Approvals, true
 }
 
 // SetApprovals sets field value
-func (o *GetGovernanceMeasures200Response) SetApprovals(v map[string]interface{}) {
+func (o *GetGovernanceMeasures200Response) SetApprovals(v map[string]*interface{}) {
 	o.Approvals = v
 }
 

@@ -42,7 +42,7 @@ func (r ApiDeleteFlowRequest) Execute() (*DeletedItem, *http.Response, error) {
 DeleteFlow Delete a flow
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiDeleteFlowRequest
 */
 func (a *LifecycleAPIService) DeleteFlow(ctx context.Context, flowId string) ApiDeleteFlowRequest {
@@ -233,7 +233,7 @@ DeleteIntegration Delete an integration
 Moves the integration to Recently deleted. It can be restored until `purgeAfter`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param integrationId
+	@param integrationId The integration id.
 	@return ApiDeleteIntegrationRequest
 */
 func (a *LifecycleAPIService) DeleteIntegration(ctx context.Context, integrationId string) ApiDeleteIntegrationRequest {
@@ -416,7 +416,7 @@ func (r ApiGetConnectionLifecycleRequest) Execute() (*ConnectionLifecycle, *http
 GetConnectionLifecycle Get a connection's suspension state
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiGetConnectionLifecycleRequest
 */
 func (a *LifecycleAPIService) GetConnectionLifecycle(ctx context.Context, connectionId string) ApiGetConnectionLifecycleRequest {
@@ -780,7 +780,7 @@ func (r ApiLiftConnectionSuspensionRequest) Execute() (*ConnectionLifecycle, *ht
 LiftConnectionSuspension Lift a connection's suspension
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiLiftConnectionSuspensionRequest
 */
 func (a *LifecycleAPIService) LiftConnectionSuspension(ctx context.Context, connectionId string) ApiLiftConnectionSuspensionRequest {
@@ -972,7 +972,7 @@ func (r ApiLiftIntegrationSuspensionRequest) Execute() (*Integration, *http.Resp
 LiftIntegrationSuspension Lift an integration's suspension
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param integrationId
+	@param integrationId The integration id.
 	@return ApiLiftIntegrationSuspensionRequest
 */
 func (a *LifecycleAPIService) LiftIntegrationSuspension(ctx context.Context, integrationId string) ApiLiftIntegrationSuspensionRequest {
@@ -1337,7 +1337,7 @@ func (r ApiPauseFlowRequest) Execute() (*Flow, *http.Response, error) {
 PauseFlow Pause a flow
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiPauseFlowRequest
 */
 func (a *LifecycleAPIService) PauseFlow(ctx context.Context, flowId string) ApiPauseFlowRequest {
@@ -1520,7 +1520,7 @@ PauseIntegration Pause an integration
 Stops new runs of every flow in the integration until it is resumed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param integrationId
+	@param integrationId The integration id.
 	@return ApiPauseIntegrationRequest
 */
 func (a *LifecycleAPIService) PauseIntegration(ctx context.Context, integrationId string) ApiPauseIntegrationRequest {
@@ -1701,7 +1701,7 @@ func (r ApiRestoreFlowRequest) Execute() (*Flow, *http.Response, error) {
 RestoreFlow Restore a deleted flow
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiRestoreFlowRequest
 */
 func (a *LifecycleAPIService) RestoreFlow(ctx context.Context, flowId string) ApiRestoreFlowRequest {
@@ -1882,7 +1882,7 @@ func (r ApiRestoreIntegrationRequest) Execute() (*Integration, *http.Response, e
 RestoreIntegration Restore a deleted integration
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param integrationId
+	@param integrationId The integration id.
 	@return ApiRestoreIntegrationRequest
 */
 func (a *LifecycleAPIService) RestoreIntegration(ctx context.Context, integrationId string) ApiRestoreIntegrationRequest {
@@ -2063,7 +2063,7 @@ func (r ApiResumeFlowRequest) Execute() (*Flow, *http.Response, error) {
 ResumeFlow Resume a flow
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiResumeFlowRequest
 */
 func (a *LifecycleAPIService) ResumeFlow(ctx context.Context, flowId string) ApiResumeFlowRequest {
@@ -2244,7 +2244,7 @@ func (r ApiResumeIntegrationRequest) Execute() (*Integration, *http.Response, er
 ResumeIntegration Resume an integration
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param integrationId
+	@param integrationId The integration id.
 	@return ApiResumeIntegrationRequest
 */
 func (a *LifecycleAPIService) ResumeIntegration(ctx context.Context, integrationId string) ApiResumeIntegrationRequest {
@@ -2433,7 +2433,7 @@ SuspendConnection Suspend a connection
 Stops every flow from using this connection until the suspension is lifted.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId
+	@param connectionId The connection id.
 	@return ApiSuspendConnectionRequest
 */
 func (a *LifecycleAPIService) SuspendConnection(ctx context.Context, connectionId string) ApiSuspendConnectionRequest {
@@ -2627,7 +2627,7 @@ SuspendIntegration Suspend an integration
 A stronger stop than pausing, for incidents. Lifting it needs the integration's name typed to confirm.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param integrationId
+	@param integrationId The integration id.
 	@return ApiSuspendIntegrationRequest
 */
 func (a *LifecycleAPIService) SuspendIntegration(ctx context.Context, integrationId string) ApiSuspendIntegrationRequest {

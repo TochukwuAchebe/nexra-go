@@ -21,7 +21,7 @@ var _ MappedNullable = &SaveFlowDefinitionRequest{}
 // SaveFlowDefinitionRequest struct for SaveFlowDefinitionRequest
 type SaveFlowDefinitionRequest struct {
 	// A flow definition. `trigger.kind` is `manual`, `schedule` or `webhook`.
-	Definition           map[string]interface{} `json:"definition"`
+	Definition           map[string]*interface{} `json:"definition"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _SaveFlowDefinitionRequest SaveFlowDefinitionRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSaveFlowDefinitionRequest(definition map[string]interface{}) *SaveFlowDefinitionRequest {
+func NewSaveFlowDefinitionRequest(definition map[string]*interface{}) *SaveFlowDefinitionRequest {
 	this := SaveFlowDefinitionRequest{}
 	this.Definition = definition
 	return &this
@@ -46,9 +46,9 @@ func NewSaveFlowDefinitionRequestWithDefaults() *SaveFlowDefinitionRequest {
 }
 
 // GetDefinition returns the Definition field value
-func (o *SaveFlowDefinitionRequest) GetDefinition() map[string]interface{} {
+func (o *SaveFlowDefinitionRequest) GetDefinition() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -57,15 +57,15 @@ func (o *SaveFlowDefinitionRequest) GetDefinition() map[string]interface{} {
 
 // GetDefinitionOk returns a tuple with the Definition field value
 // and a boolean to check if the value has been set.
-func (o *SaveFlowDefinitionRequest) GetDefinitionOk() (map[string]interface{}, bool) {
+func (o *SaveFlowDefinitionRequest) GetDefinitionOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Definition, true
 }
 
 // SetDefinition sets field value
-func (o *SaveFlowDefinitionRequest) SetDefinition(v map[string]interface{}) {
+func (o *SaveFlowDefinitionRequest) SetDefinition(v map[string]*interface{}) {
 	o.Definition = v
 }
 

@@ -20,7 +20,7 @@ var _ MappedNullable = &ListEndUserLinkApps200Response{}
 
 // ListEndUserLinkApps200Response struct for ListEndUserLinkApps200Response
 type ListEndUserLinkApps200Response struct {
-	Apps                 []map[string]interface{} `json:"apps"`
+	Apps                 []map[string]*interface{} `json:"apps"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -30,7 +30,7 @@ type _ListEndUserLinkApps200Response ListEndUserLinkApps200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListEndUserLinkApps200Response(apps []map[string]interface{}) *ListEndUserLinkApps200Response {
+func NewListEndUserLinkApps200Response(apps []map[string]*interface{}) *ListEndUserLinkApps200Response {
 	this := ListEndUserLinkApps200Response{}
 	this.Apps = apps
 	return &this
@@ -45,9 +45,9 @@ func NewListEndUserLinkApps200ResponseWithDefaults() *ListEndUserLinkApps200Resp
 }
 
 // GetApps returns the Apps field value
-func (o *ListEndUserLinkApps200Response) GetApps() []map[string]interface{} {
+func (o *ListEndUserLinkApps200Response) GetApps() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -56,7 +56,7 @@ func (o *ListEndUserLinkApps200Response) GetApps() []map[string]interface{} {
 
 // GetAppsOk returns a tuple with the Apps field value
 // and a boolean to check if the value has been set.
-func (o *ListEndUserLinkApps200Response) GetAppsOk() ([]map[string]interface{}, bool) {
+func (o *ListEndUserLinkApps200Response) GetAppsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -64,7 +64,7 @@ func (o *ListEndUserLinkApps200Response) GetAppsOk() ([]map[string]interface{}, 
 }
 
 // SetApps sets field value
-func (o *ListEndUserLinkApps200Response) SetApps(v []map[string]interface{}) {
+func (o *ListEndUserLinkApps200Response) SetApps(v []map[string]*interface{}) {
 	o.Apps = v
 }
 

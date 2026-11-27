@@ -20,7 +20,7 @@ var _ MappedNullable = &ListStatements200Response{}
 
 // ListStatements200Response struct for ListStatements200Response
 type ListStatements200Response struct {
-	Statements           []map[string]interface{} `json:"statements"`
+	Statements           []map[string]*interface{} `json:"statements"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -30,7 +30,7 @@ type _ListStatements200Response ListStatements200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListStatements200Response(statements []map[string]interface{}) *ListStatements200Response {
+func NewListStatements200Response(statements []map[string]*interface{}) *ListStatements200Response {
 	this := ListStatements200Response{}
 	this.Statements = statements
 	return &this
@@ -45,9 +45,9 @@ func NewListStatements200ResponseWithDefaults() *ListStatements200Response {
 }
 
 // GetStatements returns the Statements field value
-func (o *ListStatements200Response) GetStatements() []map[string]interface{} {
+func (o *ListStatements200Response) GetStatements() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -56,7 +56,7 @@ func (o *ListStatements200Response) GetStatements() []map[string]interface{} {
 
 // GetStatementsOk returns a tuple with the Statements field value
 // and a boolean to check if the value has been set.
-func (o *ListStatements200Response) GetStatementsOk() ([]map[string]interface{}, bool) {
+func (o *ListStatements200Response) GetStatementsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -64,7 +64,7 @@ func (o *ListStatements200Response) GetStatementsOk() ([]map[string]interface{},
 }
 
 // SetStatements sets field value
-func (o *ListStatements200Response) SetStatements(v []map[string]interface{}) {
+func (o *ListStatements200Response) SetStatements(v []map[string]*interface{}) {
 	o.Statements = v
 }
 

@@ -23,7 +23,7 @@ type ResearchBriefComparison struct {
 	Title                string                                            `json:"title"`
 	Subject              string                                            `json:"subject"`
 	Criteria             []ListTriggerCatalogue200ResponseInnerEventsInner `json:"criteria"`
-	Rows                 []map[string]interface{}                          `json:"rows"`
+	Rows                 []map[string]*interface{}                         `json:"rows"`
 	Notes                []string                                          `json:"notes"`
 	AdditionalProperties map[string]interface{}
 }
@@ -34,7 +34,7 @@ type _ResearchBriefComparison ResearchBriefComparison
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResearchBriefComparison(title string, subject string, criteria []ListTriggerCatalogue200ResponseInnerEventsInner, rows []map[string]interface{}, notes []string) *ResearchBriefComparison {
+func NewResearchBriefComparison(title string, subject string, criteria []ListTriggerCatalogue200ResponseInnerEventsInner, rows []map[string]*interface{}, notes []string) *ResearchBriefComparison {
 	this := ResearchBriefComparison{}
 	this.Title = title
 	this.Subject = subject
@@ -125,9 +125,9 @@ func (o *ResearchBriefComparison) SetCriteria(v []ListTriggerCatalogue200Respons
 }
 
 // GetRows returns the Rows field value
-func (o *ResearchBriefComparison) GetRows() []map[string]interface{} {
+func (o *ResearchBriefComparison) GetRows() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -136,7 +136,7 @@ func (o *ResearchBriefComparison) GetRows() []map[string]interface{} {
 
 // GetRowsOk returns a tuple with the Rows field value
 // and a boolean to check if the value has been set.
-func (o *ResearchBriefComparison) GetRowsOk() ([]map[string]interface{}, bool) {
+func (o *ResearchBriefComparison) GetRowsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -144,7 +144,7 @@ func (o *ResearchBriefComparison) GetRowsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetRows sets field value
-func (o *ResearchBriefComparison) SetRows(v []map[string]interface{}) {
+func (o *ResearchBriefComparison) SetRows(v []map[string]*interface{}) {
 	o.Rows = v
 }
 

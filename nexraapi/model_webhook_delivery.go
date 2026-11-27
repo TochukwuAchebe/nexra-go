@@ -35,9 +35,9 @@ type WebhookDelivery struct {
 	// ISO 8601 date and time.
 	NextAttemptAt NullableTime `json:"nextAttemptAt"`
 	// ISO 8601 date and time.
-	CompletedAt          NullableTime             `json:"completedAt"`
-	StatusCode           NullableInt32            `json:"statusCode"`
-	Attempts             []map[string]interface{} `json:"attempts"`
+	CompletedAt          NullableTime              `json:"completedAt"`
+	StatusCode           NullableInt32             `json:"statusCode"`
+	Attempts             []map[string]*interface{} `json:"attempts"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -47,7 +47,7 @@ type _WebhookDelivery WebhookDelivery
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWebhookDelivery(id string, endpointId string, eventId string, eventType string, eventLabel string, mode string, status string, statusLabel string, canResend bool, attempt int32, maxAttempts int32, nextAttemptAt NullableTime, completedAt NullableTime, statusCode NullableInt32, attempts []map[string]interface{}) *WebhookDelivery {
+func NewWebhookDelivery(id string, endpointId string, eventId string, eventType string, eventLabel string, mode string, status string, statusLabel string, canResend bool, attempt int32, maxAttempts int32, nextAttemptAt NullableTime, completedAt NullableTime, statusCode NullableInt32, attempts []map[string]*interface{}) *WebhookDelivery {
 	this := WebhookDelivery{}
 	this.Id = id
 	this.EndpointId = endpointId
@@ -418,9 +418,9 @@ func (o *WebhookDelivery) SetStatusCode(v int32) {
 }
 
 // GetAttempts returns the Attempts field value
-func (o *WebhookDelivery) GetAttempts() []map[string]interface{} {
+func (o *WebhookDelivery) GetAttempts() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -429,7 +429,7 @@ func (o *WebhookDelivery) GetAttempts() []map[string]interface{} {
 
 // GetAttemptsOk returns a tuple with the Attempts field value
 // and a boolean to check if the value has been set.
-func (o *WebhookDelivery) GetAttemptsOk() ([]map[string]interface{}, bool) {
+func (o *WebhookDelivery) GetAttemptsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -437,7 +437,7 @@ func (o *WebhookDelivery) GetAttemptsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetAttempts sets field value
-func (o *WebhookDelivery) SetAttempts(v []map[string]interface{}) {
+func (o *WebhookDelivery) SetAttempts(v []map[string]*interface{}) {
 	o.Attempts = v
 }
 

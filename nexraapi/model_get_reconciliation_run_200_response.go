@@ -20,9 +20,9 @@ var _ MappedNullable = &GetReconciliationRun200Response{}
 
 // GetReconciliationRun200Response struct for GetReconciliationRun200Response
 type GetReconciliationRun200Response struct {
-	Run                  ReconciliationRun        `json:"run"`
-	Total                int32                    `json:"total"`
-	Lines                []map[string]interface{} `json:"lines"`
+	Run                  ReconciliationRun         `json:"run"`
+	Total                int32                     `json:"total"`
+	Lines                []map[string]*interface{} `json:"lines"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _GetReconciliationRun200Response GetReconciliationRun200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetReconciliationRun200Response(run ReconciliationRun, total int32, lines []map[string]interface{}) *GetReconciliationRun200Response {
+func NewGetReconciliationRun200Response(run ReconciliationRun, total int32, lines []map[string]*interface{}) *GetReconciliationRun200Response {
 	this := GetReconciliationRun200Response{}
 	this.Run = run
 	this.Total = total
@@ -97,9 +97,9 @@ func (o *GetReconciliationRun200Response) SetTotal(v int32) {
 }
 
 // GetLines returns the Lines field value
-func (o *GetReconciliationRun200Response) GetLines() []map[string]interface{} {
+func (o *GetReconciliationRun200Response) GetLines() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -108,7 +108,7 @@ func (o *GetReconciliationRun200Response) GetLines() []map[string]interface{} {
 
 // GetLinesOk returns a tuple with the Lines field value
 // and a boolean to check if the value has been set.
-func (o *GetReconciliationRun200Response) GetLinesOk() ([]map[string]interface{}, bool) {
+func (o *GetReconciliationRun200Response) GetLinesOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -116,7 +116,7 @@ func (o *GetReconciliationRun200Response) GetLinesOk() ([]map[string]interface{}
 }
 
 // SetLines sets field value
-func (o *GetReconciliationRun200Response) SetLines(v []map[string]interface{}) {
+func (o *GetReconciliationRun200Response) SetLines(v []map[string]*interface{}) {
 	o.Lines = v
 }
 

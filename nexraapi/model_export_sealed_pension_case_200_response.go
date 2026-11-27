@@ -20,7 +20,7 @@ var _ MappedNullable = &ExportSealedPensionCase200Response{}
 
 // ExportSealedPensionCase200Response struct for ExportSealedPensionCase200Response
 type ExportSealedPensionCase200Response struct {
-	Body                 map[string]interface{}                 `json:"body"`
+	Body                 map[string]*interface{}                `json:"body"`
 	Seal                 ExportSealedPensionCase200ResponseSeal `json:"seal"`
 	AdditionalProperties map[string]interface{}
 }
@@ -31,7 +31,7 @@ type _ExportSealedPensionCase200Response ExportSealedPensionCase200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewExportSealedPensionCase200Response(body map[string]interface{}, seal ExportSealedPensionCase200ResponseSeal) *ExportSealedPensionCase200Response {
+func NewExportSealedPensionCase200Response(body map[string]*interface{}, seal ExportSealedPensionCase200ResponseSeal) *ExportSealedPensionCase200Response {
 	this := ExportSealedPensionCase200Response{}
 	this.Body = body
 	this.Seal = seal
@@ -47,9 +47,9 @@ func NewExportSealedPensionCase200ResponseWithDefaults() *ExportSealedPensionCas
 }
 
 // GetBody returns the Body field value
-func (o *ExportSealedPensionCase200Response) GetBody() map[string]interface{} {
+func (o *ExportSealedPensionCase200Response) GetBody() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -58,15 +58,15 @@ func (o *ExportSealedPensionCase200Response) GetBody() map[string]interface{} {
 
 // GetBodyOk returns a tuple with the Body field value
 // and a boolean to check if the value has been set.
-func (o *ExportSealedPensionCase200Response) GetBodyOk() (map[string]interface{}, bool) {
+func (o *ExportSealedPensionCase200Response) GetBodyOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Body, true
 }
 
 // SetBody sets field value
-func (o *ExportSealedPensionCase200Response) SetBody(v map[string]interface{}) {
+func (o *ExportSealedPensionCase200Response) SetBody(v map[string]*interface{}) {
 	o.Body = v
 }
 

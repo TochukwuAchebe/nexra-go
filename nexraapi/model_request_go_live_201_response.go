@@ -24,7 +24,7 @@ type RequestGoLive201Response struct {
 	SourceVersionId      string                           `json:"sourceVersionId"`
 	ProductionVersionId  string                           `json:"productionVersionId"`
 	Revision             RequestGoLive201ResponseRevision `json:"revision"`
-	Approval             map[string]interface{}           `json:"approval"`
+	Approval             map[string]*interface{}          `json:"approval"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -34,7 +34,7 @@ type _RequestGoLive201Response RequestGoLive201Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRequestGoLive201Response(flowId string, sourceVersionId string, productionVersionId string, revision RequestGoLive201ResponseRevision, approval map[string]interface{}) *RequestGoLive201Response {
+func NewRequestGoLive201Response(flowId string, sourceVersionId string, productionVersionId string, revision RequestGoLive201ResponseRevision, approval map[string]*interface{}) *RequestGoLive201Response {
 	this := RequestGoLive201Response{}
 	this.FlowId = flowId
 	this.SourceVersionId = sourceVersionId
@@ -149,9 +149,9 @@ func (o *RequestGoLive201Response) SetRevision(v RequestGoLive201ResponseRevisio
 }
 
 // GetApproval returns the Approval field value
-func (o *RequestGoLive201Response) GetApproval() map[string]interface{} {
+func (o *RequestGoLive201Response) GetApproval() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -160,15 +160,15 @@ func (o *RequestGoLive201Response) GetApproval() map[string]interface{} {
 
 // GetApprovalOk returns a tuple with the Approval field value
 // and a boolean to check if the value has been set.
-func (o *RequestGoLive201Response) GetApprovalOk() (map[string]interface{}, bool) {
+func (o *RequestGoLive201Response) GetApprovalOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Approval, true
 }
 
 // SetApproval sets field value
-func (o *RequestGoLive201Response) SetApproval(v map[string]interface{}) {
+func (o *RequestGoLive201Response) SetApproval(v map[string]*interface{}) {
 	o.Approval = v
 }
 

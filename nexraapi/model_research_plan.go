@@ -20,14 +20,14 @@ var _ MappedNullable = &ResearchPlan{}
 
 // ResearchPlan struct for ResearchPlan
 type ResearchPlan struct {
-	Restated             string                   `json:"restated"`
-	Kind                 string                   `json:"kind"`
-	Depth                string                   `json:"depth"`
-	Subjects             []map[string]interface{} `json:"subjects"`
-	Reads                []ResearchPlanReadsInner `json:"reads"`
-	Estimate             ResearchPlanEstimate     `json:"estimate"`
-	Warnings             []string                 `json:"warnings"`
-	Promises             []string                 `json:"promises"`
+	Restated             string                    `json:"restated"`
+	Kind                 string                    `json:"kind"`
+	Depth                string                    `json:"depth"`
+	Subjects             []map[string]*interface{} `json:"subjects"`
+	Reads                []ResearchPlanReadsInner  `json:"reads"`
+	Estimate             ResearchPlanEstimate      `json:"estimate"`
+	Warnings             []string                  `json:"warnings"`
+	Promises             []string                  `json:"promises"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _ResearchPlan ResearchPlan
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResearchPlan(restated string, kind string, depth string, subjects []map[string]interface{}, reads []ResearchPlanReadsInner, estimate ResearchPlanEstimate, warnings []string, promises []string) *ResearchPlan {
+func NewResearchPlan(restated string, kind string, depth string, subjects []map[string]*interface{}, reads []ResearchPlanReadsInner, estimate ResearchPlanEstimate, warnings []string, promises []string) *ResearchPlan {
 	this := ResearchPlan{}
 	this.Restated = restated
 	this.Kind = kind
@@ -131,9 +131,9 @@ func (o *ResearchPlan) SetDepth(v string) {
 }
 
 // GetSubjects returns the Subjects field value
-func (o *ResearchPlan) GetSubjects() []map[string]interface{} {
+func (o *ResearchPlan) GetSubjects() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -142,7 +142,7 @@ func (o *ResearchPlan) GetSubjects() []map[string]interface{} {
 
 // GetSubjectsOk returns a tuple with the Subjects field value
 // and a boolean to check if the value has been set.
-func (o *ResearchPlan) GetSubjectsOk() ([]map[string]interface{}, bool) {
+func (o *ResearchPlan) GetSubjectsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -150,7 +150,7 @@ func (o *ResearchPlan) GetSubjectsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetSubjects sets field value
-func (o *ResearchPlan) SetSubjects(v []map[string]interface{}) {
+func (o *ResearchPlan) SetSubjects(v []map[string]*interface{}) {
 	o.Subjects = v
 }
 

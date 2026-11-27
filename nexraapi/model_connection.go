@@ -32,7 +32,7 @@ type Connection struct {
 	AuthenticationType NullableString `json:"authenticationType"`
 	ProviderBaseUrl    NullableString `json:"providerBaseUrl"`
 	// Non-secret settings for the connector. Never holds credentials.
-	Configuration   map[string]interface{}            `json:"configuration"`
+	Configuration   map[string]*interface{}           `json:"configuration"`
 	SecretReference NullableConnectionSecretReference `json:"secretReference"`
 	// ISO 8601 date and time.
 	CredentialExpiresAt NullableTime `json:"credentialExpiresAt"`
@@ -58,7 +58,7 @@ type _Connection Connection
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewConnection(id string, projectId string, name string, slug string, environment string, status string, healthStatus string, authenticationType NullableString, providerBaseUrl NullableString, configuration map[string]interface{}, secretReference NullableConnectionSecretReference, credentialExpiresAt NullableTime, lastTestedAt NullableTime, lastSuccessAt NullableTime, lastFailureAt NullableTime, suspendedAt NullableTime, createdAt time.Time, updatedAt time.Time) *Connection {
+func NewConnection(id string, projectId string, name string, slug string, environment string, status string, healthStatus string, authenticationType NullableString, providerBaseUrl NullableString, configuration map[string]*interface{}, secretReference NullableConnectionSecretReference, credentialExpiresAt NullableTime, lastTestedAt NullableTime, lastSuccessAt NullableTime, lastFailureAt NullableTime, suspendedAt NullableTime, createdAt time.Time, updatedAt time.Time) *Connection {
 	this := Connection{}
 	this.Id = id
 	this.ProjectId = projectId
@@ -310,10 +310,10 @@ func (o *Connection) SetProviderBaseUrl(v string) {
 }
 
 // GetConfiguration returns the Configuration field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *Connection) GetConfiguration() map[string]interface{} {
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *Connection) GetConfiguration() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -323,15 +323,15 @@ func (o *Connection) GetConfiguration() map[string]interface{} {
 // GetConfigurationOk returns a tuple with the Configuration field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Connection) GetConfigurationOk() (map[string]interface{}, bool) {
+func (o *Connection) GetConfigurationOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Configuration) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Configuration, true
 }
 
 // SetConfiguration sets field value
-func (o *Connection) SetConfiguration(v map[string]interface{}) {
+func (o *Connection) SetConfiguration(v map[string]*interface{}) {
 	o.Configuration = v
 }
 

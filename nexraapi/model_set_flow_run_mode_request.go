@@ -13,92 +13,95 @@ package nexraapi
 import (
 	"encoding/json"
 	"fmt"
-	"time"
 )
 
-// checks if the ExecutionDetailAllOfProcessing type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ExecutionDetailAllOfProcessing{}
+// checks if the SetFlowRunModeRequest type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &SetFlowRunModeRequest{}
 
-// ExecutionDetailAllOfProcessing struct for ExecutionDetailAllOfProcessing
-type ExecutionDetailAllOfProcessing struct {
-	State string `json:"state"`
-	// ISO 8601 date and time.
-	ClaimedAt            NullableTime `json:"claimedAt"`
+// SetFlowRunModeRequest struct for SetFlowRunModeRequest
+type SetFlowRunModeRequest struct {
+	RunMode              string  `json:"runMode"`
+	Reason               *string `json:"reason,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _ExecutionDetailAllOfProcessing ExecutionDetailAllOfProcessing
+type _SetFlowRunModeRequest SetFlowRunModeRequest
 
-// NewExecutionDetailAllOfProcessing instantiates a new ExecutionDetailAllOfProcessing object
+// NewSetFlowRunModeRequest instantiates a new SetFlowRunModeRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewExecutionDetailAllOfProcessing(state string, claimedAt NullableTime) *ExecutionDetailAllOfProcessing {
-	this := ExecutionDetailAllOfProcessing{}
-	this.State = state
-	this.ClaimedAt = claimedAt
+func NewSetFlowRunModeRequest(runMode string) *SetFlowRunModeRequest {
+	this := SetFlowRunModeRequest{}
+	this.RunMode = runMode
 	return &this
 }
 
-// NewExecutionDetailAllOfProcessingWithDefaults instantiates a new ExecutionDetailAllOfProcessing object
+// NewSetFlowRunModeRequestWithDefaults instantiates a new SetFlowRunModeRequest object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewExecutionDetailAllOfProcessingWithDefaults() *ExecutionDetailAllOfProcessing {
-	this := ExecutionDetailAllOfProcessing{}
+func NewSetFlowRunModeRequestWithDefaults() *SetFlowRunModeRequest {
+	this := SetFlowRunModeRequest{}
 	return &this
 }
 
-// GetState returns the State field value
-func (o *ExecutionDetailAllOfProcessing) GetState() string {
+// GetRunMode returns the RunMode field value
+func (o *SetFlowRunModeRequest) GetRunMode() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.State
+	return o.RunMode
 }
 
-// GetStateOk returns a tuple with the State field value
+// GetRunModeOk returns a tuple with the RunMode field value
 // and a boolean to check if the value has been set.
-func (o *ExecutionDetailAllOfProcessing) GetStateOk() (*string, bool) {
+func (o *SetFlowRunModeRequest) GetRunModeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.State, true
+	return &o.RunMode, true
 }
 
-// SetState sets field value
-func (o *ExecutionDetailAllOfProcessing) SetState(v string) {
-	o.State = v
+// SetRunMode sets field value
+func (o *SetFlowRunModeRequest) SetRunMode(v string) {
+	o.RunMode = v
 }
 
-// GetClaimedAt returns the ClaimedAt field value
-// If the value is explicit nil, the zero value for time.Time will be returned
-func (o *ExecutionDetailAllOfProcessing) GetClaimedAt() time.Time {
-	if o == nil || o.ClaimedAt.Get() == nil {
-		var ret time.Time
+// GetReason returns the Reason field value if set, zero value otherwise.
+func (o *SetFlowRunModeRequest) GetReason() string {
+	if o == nil || IsNil(o.Reason) {
+		var ret string
 		return ret
 	}
-
-	return *o.ClaimedAt.Get()
+	return *o.Reason
 }
 
-// GetClaimedAtOk returns a tuple with the ClaimedAt field value
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ExecutionDetailAllOfProcessing) GetClaimedAtOk() (*time.Time, bool) {
-	if o == nil {
+func (o *SetFlowRunModeRequest) GetReasonOk() (*string, bool) {
+	if o == nil || IsNil(o.Reason) {
 		return nil, false
 	}
-	return o.ClaimedAt.Get(), o.ClaimedAt.IsSet()
+	return o.Reason, true
 }
 
-// SetClaimedAt sets field value
-func (o *ExecutionDetailAllOfProcessing) SetClaimedAt(v time.Time) {
-	o.ClaimedAt.Set(&v)
+// HasReason returns a boolean if a field has been set.
+func (o *SetFlowRunModeRequest) HasReason() bool {
+	if o != nil && !IsNil(o.Reason) {
+		return true
+	}
+
+	return false
 }
 
-func (o ExecutionDetailAllOfProcessing) MarshalJSON() ([]byte, error) {
+// SetReason gets a reference to the given string and assigns it to the Reason field.
+func (o *SetFlowRunModeRequest) SetReason(v string) {
+	o.Reason = &v
+}
+
+func (o SetFlowRunModeRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -106,10 +109,12 @@ func (o ExecutionDetailAllOfProcessing) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o ExecutionDetailAllOfProcessing) ToMap() (map[string]interface{}, error) {
+func (o SetFlowRunModeRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["state"] = o.State
-	toSerialize["claimedAt"] = o.ClaimedAt.Get()
+	toSerialize["runMode"] = o.RunMode
+	if !IsNil(o.Reason) {
+		toSerialize["reason"] = o.Reason
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -118,13 +123,12 @@ func (o ExecutionDetailAllOfProcessing) ToMap() (map[string]interface{}, error) 
 	return toSerialize, nil
 }
 
-func (o *ExecutionDetailAllOfProcessing) UnmarshalJSON(data []byte) (err error) {
+func (o *SetFlowRunModeRequest) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"state",
-		"claimedAt",
+		"runMode",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -141,59 +145,59 @@ func (o *ExecutionDetailAllOfProcessing) UnmarshalJSON(data []byte) (err error) 
 		}
 	}
 
-	varExecutionDetailAllOfProcessing := _ExecutionDetailAllOfProcessing{}
+	varSetFlowRunModeRequest := _SetFlowRunModeRequest{}
 
-	err = json.Unmarshal(data, &varExecutionDetailAllOfProcessing)
+	err = json.Unmarshal(data, &varSetFlowRunModeRequest)
 
 	if err != nil {
 		return err
 	}
 
-	*o = ExecutionDetailAllOfProcessing(varExecutionDetailAllOfProcessing)
+	*o = SetFlowRunModeRequest(varSetFlowRunModeRequest)
 
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "state")
-		delete(additionalProperties, "claimedAt")
+		delete(additionalProperties, "runMode")
+		delete(additionalProperties, "reason")
 		o.AdditionalProperties = additionalProperties
 	}
 
 	return err
 }
 
-type NullableExecutionDetailAllOfProcessing struct {
-	value *ExecutionDetailAllOfProcessing
+type NullableSetFlowRunModeRequest struct {
+	value *SetFlowRunModeRequest
 	isSet bool
 }
 
-func (v NullableExecutionDetailAllOfProcessing) Get() *ExecutionDetailAllOfProcessing {
+func (v NullableSetFlowRunModeRequest) Get() *SetFlowRunModeRequest {
 	return v.value
 }
 
-func (v *NullableExecutionDetailAllOfProcessing) Set(val *ExecutionDetailAllOfProcessing) {
+func (v *NullableSetFlowRunModeRequest) Set(val *SetFlowRunModeRequest) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableExecutionDetailAllOfProcessing) IsSet() bool {
+func (v NullableSetFlowRunModeRequest) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableExecutionDetailAllOfProcessing) Unset() {
+func (v *NullableSetFlowRunModeRequest) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableExecutionDetailAllOfProcessing(val *ExecutionDetailAllOfProcessing) *NullableExecutionDetailAllOfProcessing {
-	return &NullableExecutionDetailAllOfProcessing{value: val, isSet: true}
+func NewNullableSetFlowRunModeRequest(val *SetFlowRunModeRequest) *NullableSetFlowRunModeRequest {
+	return &NullableSetFlowRunModeRequest{value: val, isSet: true}
 }
 
-func (v NullableExecutionDetailAllOfProcessing) MarshalJSON() ([]byte, error) {
+func (v NullableSetFlowRunModeRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableExecutionDetailAllOfProcessing) UnmarshalJSON(src []byte) error {
+func (v *NullableSetFlowRunModeRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

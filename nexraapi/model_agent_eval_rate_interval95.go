@@ -15,60 +15,86 @@ import (
 	"fmt"
 )
 
-// checks if the ExplainReviewItem201Response type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ExplainReviewItem201Response{}
+// checks if the AgentEvalRateInterval95 type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &AgentEvalRateInterval95{}
 
-// ExplainReviewItem201Response struct for ExplainReviewItem201Response
-type ExplainReviewItem201Response struct {
-	Item                 ReconciliationReviewItem `json:"item"`
+// AgentEvalRateInterval95 struct for AgentEvalRateInterval95
+type AgentEvalRateInterval95 struct {
+	Low                  float32 `json:"low"`
+	High                 float32 `json:"high"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _ExplainReviewItem201Response ExplainReviewItem201Response
+type _AgentEvalRateInterval95 AgentEvalRateInterval95
 
-// NewExplainReviewItem201Response instantiates a new ExplainReviewItem201Response object
+// NewAgentEvalRateInterval95 instantiates a new AgentEvalRateInterval95 object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewExplainReviewItem201Response(item ReconciliationReviewItem) *ExplainReviewItem201Response {
-	this := ExplainReviewItem201Response{}
-	this.Item = item
+func NewAgentEvalRateInterval95(low float32, high float32) *AgentEvalRateInterval95 {
+	this := AgentEvalRateInterval95{}
+	this.Low = low
+	this.High = high
 	return &this
 }
 
-// NewExplainReviewItem201ResponseWithDefaults instantiates a new ExplainReviewItem201Response object
+// NewAgentEvalRateInterval95WithDefaults instantiates a new AgentEvalRateInterval95 object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewExplainReviewItem201ResponseWithDefaults() *ExplainReviewItem201Response {
-	this := ExplainReviewItem201Response{}
+func NewAgentEvalRateInterval95WithDefaults() *AgentEvalRateInterval95 {
+	this := AgentEvalRateInterval95{}
 	return &this
 }
 
-// GetItem returns the Item field value
-func (o *ExplainReviewItem201Response) GetItem() ReconciliationReviewItem {
+// GetLow returns the Low field value
+func (o *AgentEvalRateInterval95) GetLow() float32 {
 	if o == nil {
-		var ret ReconciliationReviewItem
+		var ret float32
 		return ret
 	}
 
-	return o.Item
+	return o.Low
 }
 
-// GetItemOk returns a tuple with the Item field value
+// GetLowOk returns a tuple with the Low field value
 // and a boolean to check if the value has been set.
-func (o *ExplainReviewItem201Response) GetItemOk() (*ReconciliationReviewItem, bool) {
+func (o *AgentEvalRateInterval95) GetLowOk() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Item, true
+	return &o.Low, true
 }
 
-// SetItem sets field value
-func (o *ExplainReviewItem201Response) SetItem(v ReconciliationReviewItem) {
-	o.Item = v
+// SetLow sets field value
+func (o *AgentEvalRateInterval95) SetLow(v float32) {
+	o.Low = v
 }
 
-func (o ExplainReviewItem201Response) MarshalJSON() ([]byte, error) {
+// GetHigh returns the High field value
+func (o *AgentEvalRateInterval95) GetHigh() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.High
+}
+
+// GetHighOk returns a tuple with the High field value
+// and a boolean to check if the value has been set.
+func (o *AgentEvalRateInterval95) GetHighOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.High, true
+}
+
+// SetHigh sets field value
+func (o *AgentEvalRateInterval95) SetHigh(v float32) {
+	o.High = v
+}
+
+func (o AgentEvalRateInterval95) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -76,9 +102,10 @@ func (o ExplainReviewItem201Response) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o ExplainReviewItem201Response) ToMap() (map[string]interface{}, error) {
+func (o AgentEvalRateInterval95) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["item"] = o.Item
+	toSerialize["low"] = o.Low
+	toSerialize["high"] = o.High
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -87,12 +114,13 @@ func (o ExplainReviewItem201Response) ToMap() (map[string]interface{}, error) {
 	return toSerialize, nil
 }
 
-func (o *ExplainReviewItem201Response) UnmarshalJSON(data []byte) (err error) {
+func (o *AgentEvalRateInterval95) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"item",
+		"low",
+		"high",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -109,58 +137,59 @@ func (o *ExplainReviewItem201Response) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varExplainReviewItem201Response := _ExplainReviewItem201Response{}
+	varAgentEvalRateInterval95 := _AgentEvalRateInterval95{}
 
-	err = json.Unmarshal(data, &varExplainReviewItem201Response)
+	err = json.Unmarshal(data, &varAgentEvalRateInterval95)
 
 	if err != nil {
 		return err
 	}
 
-	*o = ExplainReviewItem201Response(varExplainReviewItem201Response)
+	*o = AgentEvalRateInterval95(varAgentEvalRateInterval95)
 
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "item")
+		delete(additionalProperties, "low")
+		delete(additionalProperties, "high")
 		o.AdditionalProperties = additionalProperties
 	}
 
 	return err
 }
 
-type NullableExplainReviewItem201Response struct {
-	value *ExplainReviewItem201Response
+type NullableAgentEvalRateInterval95 struct {
+	value *AgentEvalRateInterval95
 	isSet bool
 }
 
-func (v NullableExplainReviewItem201Response) Get() *ExplainReviewItem201Response {
+func (v NullableAgentEvalRateInterval95) Get() *AgentEvalRateInterval95 {
 	return v.value
 }
 
-func (v *NullableExplainReviewItem201Response) Set(val *ExplainReviewItem201Response) {
+func (v *NullableAgentEvalRateInterval95) Set(val *AgentEvalRateInterval95) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableExplainReviewItem201Response) IsSet() bool {
+func (v NullableAgentEvalRateInterval95) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableExplainReviewItem201Response) Unset() {
+func (v *NullableAgentEvalRateInterval95) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableExplainReviewItem201Response(val *ExplainReviewItem201Response) *NullableExplainReviewItem201Response {
-	return &NullableExplainReviewItem201Response{value: val, isSet: true}
+func NewNullableAgentEvalRateInterval95(val *AgentEvalRateInterval95) *NullableAgentEvalRateInterval95 {
+	return &NullableAgentEvalRateInterval95{value: val, isSet: true}
 }
 
-func (v NullableExplainReviewItem201Response) MarshalJSON() ([]byte, error) {
+func (v NullableAgentEvalRateInterval95) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableExplainReviewItem201Response) UnmarshalJSON(src []byte) error {
+func (v *NullableAgentEvalRateInterval95) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -42,7 +42,7 @@ func (r ApiCreateScheduleRequest) Execute() (*Schedule, *http.Response, error) {
 CreateSchedule Create a schedule
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiCreateScheduleRequest
 */
 func (a *SchedulesAPIService) CreateSchedule(ctx context.Context, flowId string) ApiCreateScheduleRequest {
@@ -220,7 +220,7 @@ type ApiDeleteScheduleRequest struct {
 	scheduleId string
 }
 
-func (r ApiDeleteScheduleRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiDeleteScheduleRequest) Execute() (map[string]*interface{}, *http.Response, error) {
 	return r.ApiService.DeleteScheduleExecute(r)
 }
 
@@ -228,7 +228,7 @@ func (r ApiDeleteScheduleRequest) Execute() (map[string]interface{}, *http.Respo
 DeleteSchedule Delete a schedule
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scheduleId
+	@param scheduleId The schedule id.
 	@return ApiDeleteScheduleRequest
 */
 func (a *SchedulesAPIService) DeleteSchedule(ctx context.Context, scheduleId string) ApiDeleteScheduleRequest {
@@ -241,13 +241,13 @@ func (a *SchedulesAPIService) DeleteSchedule(ctx context.Context, scheduleId str
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *SchedulesAPIService) DeleteScheduleExecute(r ApiDeleteScheduleRequest) (map[string]interface{}, *http.Response, error) {
+//	@return map[string]*interface{}
+func (a *SchedulesAPIService) DeleteScheduleExecute(r ApiDeleteScheduleRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodDelete
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SchedulesAPIService.DeleteSchedule")
@@ -409,7 +409,7 @@ func (r ApiListSchedulesRequest) Execute() ([]Schedule, *http.Response, error) {
 ListSchedules List a flow's schedules
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param flowId
+	@param flowId The flow id.
 	@return ApiListSchedulesRequest
 */
 func (a *SchedulesAPIService) ListSchedules(ctx context.Context, flowId string) ApiListSchedulesRequest {
@@ -590,7 +590,7 @@ func (r ApiPauseScheduleRequest) Execute() (*Schedule, *http.Response, error) {
 PauseSchedule Pause a schedule
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scheduleId
+	@param scheduleId The schedule id.
 	@return ApiPauseScheduleRequest
 */
 func (a *SchedulesAPIService) PauseSchedule(ctx context.Context, scheduleId string) ApiPauseScheduleRequest {
@@ -771,7 +771,7 @@ func (r ApiResumeScheduleRequest) Execute() (*Schedule, *http.Response, error) {
 ResumeSchedule Resume a schedule
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scheduleId
+	@param scheduleId The schedule id.
 	@return ApiResumeScheduleRequest
 */
 func (a *SchedulesAPIService) ResumeSchedule(ctx context.Context, scheduleId string) ApiResumeScheduleRequest {
@@ -958,7 +958,7 @@ func (r ApiUpdateScheduleRequest) Execute() (*Schedule, *http.Response, error) {
 UpdateSchedule Update a schedule
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scheduleId
+	@param scheduleId The schedule id.
 	@return ApiUpdateScheduleRequest
 */
 func (a *SchedulesAPIService) UpdateSchedule(ctx context.Context, scheduleId string) ApiUpdateScheduleRequest {

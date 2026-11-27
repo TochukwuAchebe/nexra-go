@@ -51,7 +51,9 @@ type Execution struct {
 	// ISO 8601 date and time.
 	UpdatedAt time.Time `json:"updatedAt"`
 	// True when this answer is the run first started with the same idempotency key.
-	Replayed             *bool `json:"replayed,omitempty"`
+	Replayed             *bool                         `json:"replayed,omitempty"`
+	SelfClearing         NullableExecutionSelfClearing `json:"selfClearing,omitempty"`
+	Usage                NullableExecutionUsage        `json:"usage,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -684,6 +686,92 @@ func (o *Execution) SetReplayed(v bool) {
 	o.Replayed = &v
 }
 
+// GetSelfClearing returns the SelfClearing field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Execution) GetSelfClearing() ExecutionSelfClearing {
+	if o == nil || IsNil(o.SelfClearing.Get()) {
+		var ret ExecutionSelfClearing
+		return ret
+	}
+	return *o.SelfClearing.Get()
+}
+
+// GetSelfClearingOk returns a tuple with the SelfClearing field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Execution) GetSelfClearingOk() (*ExecutionSelfClearing, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SelfClearing.Get(), o.SelfClearing.IsSet()
+}
+
+// HasSelfClearing returns a boolean if a field has been set.
+func (o *Execution) HasSelfClearing() bool {
+	if o != nil && o.SelfClearing.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSelfClearing gets a reference to the given NullableExecutionSelfClearing and assigns it to the SelfClearing field.
+func (o *Execution) SetSelfClearing(v ExecutionSelfClearing) {
+	o.SelfClearing.Set(&v)
+}
+
+// SetSelfClearingNil sets the value for SelfClearing to be an explicit nil
+func (o *Execution) SetSelfClearingNil() {
+	o.SelfClearing.Set(nil)
+}
+
+// UnsetSelfClearing ensures that no value is present for SelfClearing, not even an explicit nil
+func (o *Execution) UnsetSelfClearing() {
+	o.SelfClearing.Unset()
+}
+
+// GetUsage returns the Usage field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Execution) GetUsage() ExecutionUsage {
+	if o == nil || IsNil(o.Usage.Get()) {
+		var ret ExecutionUsage
+		return ret
+	}
+	return *o.Usage.Get()
+}
+
+// GetUsageOk returns a tuple with the Usage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Execution) GetUsageOk() (*ExecutionUsage, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Usage.Get(), o.Usage.IsSet()
+}
+
+// HasUsage returns a boolean if a field has been set.
+func (o *Execution) HasUsage() bool {
+	if o != nil && o.Usage.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUsage gets a reference to the given NullableExecutionUsage and assigns it to the Usage field.
+func (o *Execution) SetUsage(v ExecutionUsage) {
+	o.Usage.Set(&v)
+}
+
+// SetUsageNil sets the value for Usage to be an explicit nil
+func (o *Execution) SetUsageNil() {
+	o.Usage.Set(nil)
+}
+
+// UnsetUsage ensures that no value is present for Usage, not even an explicit nil
+func (o *Execution) UnsetUsage() {
+	o.Usage.Unset()
+}
+
 func (o Execution) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -720,6 +808,12 @@ func (o Execution) ToMap() (map[string]interface{}, error) {
 	toSerialize["updatedAt"] = o.UpdatedAt
 	if !IsNil(o.Replayed) {
 		toSerialize["replayed"] = o.Replayed
+	}
+	if o.SelfClearing.IsSet() {
+		toSerialize["selfClearing"] = o.SelfClearing.Get()
+	}
+	if o.Usage.IsSet() {
+		toSerialize["usage"] = o.Usage.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -807,6 +901,8 @@ func (o *Execution) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "updatedAt")
 		delete(additionalProperties, "replayed")
+		delete(additionalProperties, "selfClearing")
+		delete(additionalProperties, "usage")
 		o.AdditionalProperties = additionalProperties
 	}
 

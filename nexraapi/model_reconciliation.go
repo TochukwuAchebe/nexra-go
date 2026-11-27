@@ -25,13 +25,13 @@ type Reconciliation struct {
 	Name        string         `json:"name"`
 	Description NullableString `json:"description"`
 	// `sandbox` is Test mode; `production` is live.
-	Environment   string                 `json:"environment"`
-	Status        string                 `json:"status"`
-	Schedule      map[string]interface{} `json:"schedule"`
-	LookbackDays  int32                  `json:"lookbackDays"`
-	Health        NullableString         `json:"health"`
-	OpenItemCount int32                  `json:"openItemCount"`
-	LastRunId     NullableString         `json:"lastRunId"`
+	Environment   string                  `json:"environment"`
+	Status        string                  `json:"status"`
+	Schedule      map[string]*interface{} `json:"schedule"`
+	LookbackDays  int32                   `json:"lookbackDays"`
+	Health        NullableString          `json:"health"`
+	OpenItemCount int32                   `json:"openItemCount"`
+	LastRunId     NullableString          `json:"lastRunId"`
 	// ISO 8601 date and time.
 	LastRunAt     NullableTime   `json:"lastRunAt"`
 	LastRunStatus NullableString `json:"lastRunStatus"`
@@ -48,7 +48,7 @@ type _Reconciliation Reconciliation
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewReconciliation(id string, name string, description NullableString, environment string, status string, schedule map[string]interface{}, lookbackDays int32, health NullableString, openItemCount int32, lastRunId NullableString, lastRunAt NullableTime, lastRunStatus NullableString, createdAt time.Time, updatedAt time.Time) *Reconciliation {
+func NewReconciliation(id string, name string, description NullableString, environment string, status string, schedule map[string]*interface{}, lookbackDays int32, health NullableString, openItemCount int32, lastRunId NullableString, lastRunAt NullableTime, lastRunStatus NullableString, createdAt time.Time, updatedAt time.Time) *Reconciliation {
 	this := Reconciliation{}
 	this.Id = id
 	this.Name = name
@@ -198,10 +198,10 @@ func (o *Reconciliation) SetStatus(v string) {
 }
 
 // GetSchedule returns the Schedule field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *Reconciliation) GetSchedule() map[string]interface{} {
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *Reconciliation) GetSchedule() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -211,15 +211,15 @@ func (o *Reconciliation) GetSchedule() map[string]interface{} {
 // GetScheduleOk returns a tuple with the Schedule field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Reconciliation) GetScheduleOk() (map[string]interface{}, bool) {
+func (o *Reconciliation) GetScheduleOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Schedule) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Schedule, true
 }
 
 // SetSchedule sets field value
-func (o *Reconciliation) SetSchedule(v map[string]interface{}) {
+func (o *Reconciliation) SetSchedule(v map[string]*interface{}) {
 	o.Schedule = v
 }
 

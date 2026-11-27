@@ -20,9 +20,9 @@ var _ MappedNullable = &ListPensionPacks200Response{}
 
 // ListPensionPacks200Response struct for ListPensionPacks200Response
 type ListPensionPacks200Response struct {
-	Packs                []map[string]interface{} `json:"packs"`
-	Timelines            map[string]interface{}   `json:"timelines"`
-	Identity             map[string]interface{}   `json:"identity"`
+	Packs                []map[string]*interface{} `json:"packs"`
+	Timelines            map[string]*interface{}   `json:"timelines"`
+	Identity             map[string]*interface{}   `json:"identity"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _ListPensionPacks200Response ListPensionPacks200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListPensionPacks200Response(packs []map[string]interface{}, timelines map[string]interface{}, identity map[string]interface{}) *ListPensionPacks200Response {
+func NewListPensionPacks200Response(packs []map[string]*interface{}, timelines map[string]*interface{}, identity map[string]*interface{}) *ListPensionPacks200Response {
 	this := ListPensionPacks200Response{}
 	this.Packs = packs
 	this.Timelines = timelines
@@ -49,9 +49,9 @@ func NewListPensionPacks200ResponseWithDefaults() *ListPensionPacks200Response {
 }
 
 // GetPacks returns the Packs field value
-func (o *ListPensionPacks200Response) GetPacks() []map[string]interface{} {
+func (o *ListPensionPacks200Response) GetPacks() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *ListPensionPacks200Response) GetPacks() []map[string]interface{} {
 
 // GetPacksOk returns a tuple with the Packs field value
 // and a boolean to check if the value has been set.
-func (o *ListPensionPacks200Response) GetPacksOk() ([]map[string]interface{}, bool) {
+func (o *ListPensionPacks200Response) GetPacksOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *ListPensionPacks200Response) GetPacksOk() ([]map[string]interface{}, bo
 }
 
 // SetPacks sets field value
-func (o *ListPensionPacks200Response) SetPacks(v []map[string]interface{}) {
+func (o *ListPensionPacks200Response) SetPacks(v []map[string]*interface{}) {
 	o.Packs = v
 }
 
 // GetTimelines returns the Timelines field value
-func (o *ListPensionPacks200Response) GetTimelines() map[string]interface{} {
+func (o *ListPensionPacks200Response) GetTimelines() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -84,22 +84,22 @@ func (o *ListPensionPacks200Response) GetTimelines() map[string]interface{} {
 
 // GetTimelinesOk returns a tuple with the Timelines field value
 // and a boolean to check if the value has been set.
-func (o *ListPensionPacks200Response) GetTimelinesOk() (map[string]interface{}, bool) {
+func (o *ListPensionPacks200Response) GetTimelinesOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Timelines, true
 }
 
 // SetTimelines sets field value
-func (o *ListPensionPacks200Response) SetTimelines(v map[string]interface{}) {
+func (o *ListPensionPacks200Response) SetTimelines(v map[string]*interface{}) {
 	o.Timelines = v
 }
 
 // GetIdentity returns the Identity field value
-func (o *ListPensionPacks200Response) GetIdentity() map[string]interface{} {
+func (o *ListPensionPacks200Response) GetIdentity() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -108,15 +108,15 @@ func (o *ListPensionPacks200Response) GetIdentity() map[string]interface{} {
 
 // GetIdentityOk returns a tuple with the Identity field value
 // and a boolean to check if the value has been set.
-func (o *ListPensionPacks200Response) GetIdentityOk() (map[string]interface{}, bool) {
+func (o *ListPensionPacks200Response) GetIdentityOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Identity, true
 }
 
 // SetIdentity sets field value
-func (o *ListPensionPacks200Response) SetIdentity(v map[string]interface{}) {
+func (o *ListPensionPacks200Response) SetIdentity(v map[string]*interface{}) {
 	o.Identity = v
 }
 

@@ -23,8 +23,8 @@ type LeadershipSummary struct {
 	Visible              bool                        `json:"visible"`
 	Group                LeadershipSummaryGroup      `json:"group"`
 	Attendance           LeadershipSummaryAttendance `json:"attendance"`
-	Cash                 map[string]interface{}      `json:"cash"`
-	MoneyMoved           map[string]interface{}      `json:"moneyMoved"`
+	Cash                 map[string]*interface{}     `json:"cash"`
+	MoneyMoved           map[string]*interface{}     `json:"moneyMoved"`
 	CalculatedAt         string                      `json:"calculatedAt"`
 	ReadOnly             bool                        `json:"readOnly"`
 	Logged               bool                        `json:"logged"`
@@ -38,7 +38,7 @@ type _LeadershipSummary LeadershipSummary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLeadershipSummary(visible bool, group LeadershipSummaryGroup, attendance LeadershipSummaryAttendance, cash map[string]interface{}, moneyMoved map[string]interface{}, calculatedAt string, readOnly bool, logged bool, namesIncluded bool) *LeadershipSummary {
+func NewLeadershipSummary(visible bool, group LeadershipSummaryGroup, attendance LeadershipSummaryAttendance, cash map[string]*interface{}, moneyMoved map[string]*interface{}, calculatedAt string, readOnly bool, logged bool, namesIncluded bool) *LeadershipSummary {
 	this := LeadershipSummary{}
 	this.Visible = visible
 	this.Group = group
@@ -133,10 +133,10 @@ func (o *LeadershipSummary) SetAttendance(v LeadershipSummaryAttendance) {
 }
 
 // GetCash returns the Cash field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *LeadershipSummary) GetCash() map[string]interface{} {
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *LeadershipSummary) GetCash() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -146,22 +146,22 @@ func (o *LeadershipSummary) GetCash() map[string]interface{} {
 // GetCashOk returns a tuple with the Cash field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *LeadershipSummary) GetCashOk() (map[string]interface{}, bool) {
+func (o *LeadershipSummary) GetCashOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Cash) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Cash, true
 }
 
 // SetCash sets field value
-func (o *LeadershipSummary) SetCash(v map[string]interface{}) {
+func (o *LeadershipSummary) SetCash(v map[string]*interface{}) {
 	o.Cash = v
 }
 
 // GetMoneyMoved returns the MoneyMoved field value
-func (o *LeadershipSummary) GetMoneyMoved() map[string]interface{} {
+func (o *LeadershipSummary) GetMoneyMoved() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -170,15 +170,15 @@ func (o *LeadershipSummary) GetMoneyMoved() map[string]interface{} {
 
 // GetMoneyMovedOk returns a tuple with the MoneyMoved field value
 // and a boolean to check if the value has been set.
-func (o *LeadershipSummary) GetMoneyMovedOk() (map[string]interface{}, bool) {
+func (o *LeadershipSummary) GetMoneyMovedOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.MoneyMoved, true
 }
 
 // SetMoneyMoved sets field value
-func (o *LeadershipSummary) SetMoneyMoved(v map[string]interface{}) {
+func (o *LeadershipSummary) SetMoneyMoved(v map[string]*interface{}) {
 	o.MoneyMoved = v
 }
 

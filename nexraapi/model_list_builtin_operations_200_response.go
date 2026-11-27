@@ -20,7 +20,7 @@ var _ MappedNullable = &ListBuiltinOperations200Response{}
 
 // ListBuiltinOperations200Response struct for ListBuiltinOperations200Response
 type ListBuiltinOperations200Response struct {
-	Operations           []map[string]interface{} `json:"operations"`
+	Operations           []map[string]*interface{} `json:"operations"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -30,7 +30,7 @@ type _ListBuiltinOperations200Response ListBuiltinOperations200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListBuiltinOperations200Response(operations []map[string]interface{}) *ListBuiltinOperations200Response {
+func NewListBuiltinOperations200Response(operations []map[string]*interface{}) *ListBuiltinOperations200Response {
 	this := ListBuiltinOperations200Response{}
 	this.Operations = operations
 	return &this
@@ -45,9 +45,9 @@ func NewListBuiltinOperations200ResponseWithDefaults() *ListBuiltinOperations200
 }
 
 // GetOperations returns the Operations field value
-func (o *ListBuiltinOperations200Response) GetOperations() []map[string]interface{} {
+func (o *ListBuiltinOperations200Response) GetOperations() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -56,7 +56,7 @@ func (o *ListBuiltinOperations200Response) GetOperations() []map[string]interfac
 
 // GetOperationsOk returns a tuple with the Operations field value
 // and a boolean to check if the value has been set.
-func (o *ListBuiltinOperations200Response) GetOperationsOk() ([]map[string]interface{}, bool) {
+func (o *ListBuiltinOperations200Response) GetOperationsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -64,7 +64,7 @@ func (o *ListBuiltinOperations200Response) GetOperationsOk() ([]map[string]inter
 }
 
 // SetOperations sets field value
-func (o *ListBuiltinOperations200Response) SetOperations(v []map[string]interface{}) {
+func (o *ListBuiltinOperations200Response) SetOperations(v []map[string]*interface{}) {
 	o.Operations = v
 }
 

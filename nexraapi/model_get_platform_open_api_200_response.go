@@ -20,8 +20,8 @@ var _ MappedNullable = &GetPlatformOpenApi200Response{}
 
 // GetPlatformOpenApi200Response struct for GetPlatformOpenApi200Response
 type GetPlatformOpenApi200Response struct {
-	Openapi              string                 `json:"openapi"`
-	Info                 map[string]interface{} `json:"info"`
+	Openapi              string                  `json:"openapi"`
+	Info                 map[string]*interface{} `json:"info"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetPlatformOpenApi200Response GetPlatformOpenApi200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetPlatformOpenApi200Response(openapi string, info map[string]interface{}) *GetPlatformOpenApi200Response {
+func NewGetPlatformOpenApi200Response(openapi string, info map[string]*interface{}) *GetPlatformOpenApi200Response {
 	this := GetPlatformOpenApi200Response{}
 	this.Openapi = openapi
 	this.Info = info
@@ -71,9 +71,9 @@ func (o *GetPlatformOpenApi200Response) SetOpenapi(v string) {
 }
 
 // GetInfo returns the Info field value
-func (o *GetPlatformOpenApi200Response) GetInfo() map[string]interface{} {
+func (o *GetPlatformOpenApi200Response) GetInfo() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -82,15 +82,15 @@ func (o *GetPlatformOpenApi200Response) GetInfo() map[string]interface{} {
 
 // GetInfoOk returns a tuple with the Info field value
 // and a boolean to check if the value has been set.
-func (o *GetPlatformOpenApi200Response) GetInfoOk() (map[string]interface{}, bool) {
+func (o *GetPlatformOpenApi200Response) GetInfoOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Info, true
 }
 
 // SetInfo sets field value
-func (o *GetPlatformOpenApi200Response) SetInfo(v map[string]interface{}) {
+func (o *GetPlatformOpenApi200Response) SetInfo(v map[string]*interface{}) {
 	o.Info = v
 }
 

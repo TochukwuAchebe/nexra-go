@@ -20,8 +20,10 @@ var _ MappedNullable = &ListReviewItems200Response{}
 
 // ListReviewItems200Response struct for ListReviewItems200Response
 type ListReviewItems200Response struct {
-	Total                int32                      `json:"total"`
-	Items                []ReconciliationReviewItem `json:"items"`
+	Total                int32                                         `json:"total"`
+	Items                []ReconciliationReviewItem                    `json:"items"`
+	Counts               ListReviewItems200ResponseCounts              `json:"counts"`
+	TopPriority          NullableListReviewItems200ResponseTopPriority `json:"topPriority"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,10 +33,12 @@ type _ListReviewItems200Response ListReviewItems200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListReviewItems200Response(total int32, items []ReconciliationReviewItem) *ListReviewItems200Response {
+func NewListReviewItems200Response(total int32, items []ReconciliationReviewItem, counts ListReviewItems200ResponseCounts, topPriority NullableListReviewItems200ResponseTopPriority) *ListReviewItems200Response {
 	this := ListReviewItems200Response{}
 	this.Total = total
 	this.Items = items
+	this.Counts = counts
+	this.TopPriority = topPriority
 	return &this
 }
 
@@ -94,6 +98,56 @@ func (o *ListReviewItems200Response) SetItems(v []ReconciliationReviewItem) {
 	o.Items = v
 }
 
+// GetCounts returns the Counts field value
+func (o *ListReviewItems200Response) GetCounts() ListReviewItems200ResponseCounts {
+	if o == nil {
+		var ret ListReviewItems200ResponseCounts
+		return ret
+	}
+
+	return o.Counts
+}
+
+// GetCountsOk returns a tuple with the Counts field value
+// and a boolean to check if the value has been set.
+func (o *ListReviewItems200Response) GetCountsOk() (*ListReviewItems200ResponseCounts, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Counts, true
+}
+
+// SetCounts sets field value
+func (o *ListReviewItems200Response) SetCounts(v ListReviewItems200ResponseCounts) {
+	o.Counts = v
+}
+
+// GetTopPriority returns the TopPriority field value
+// If the value is explicit nil, the zero value for ListReviewItems200ResponseTopPriority will be returned
+func (o *ListReviewItems200Response) GetTopPriority() ListReviewItems200ResponseTopPriority {
+	if o == nil || o.TopPriority.Get() == nil {
+		var ret ListReviewItems200ResponseTopPriority
+		return ret
+	}
+
+	return *o.TopPriority.Get()
+}
+
+// GetTopPriorityOk returns a tuple with the TopPriority field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListReviewItems200Response) GetTopPriorityOk() (*ListReviewItems200ResponseTopPriority, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TopPriority.Get(), o.TopPriority.IsSet()
+}
+
+// SetTopPriority sets field value
+func (o *ListReviewItems200Response) SetTopPriority(v ListReviewItems200ResponseTopPriority) {
+	o.TopPriority.Set(&v)
+}
+
 func (o ListReviewItems200Response) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -106,6 +160,8 @@ func (o ListReviewItems200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["total"] = o.Total
 	toSerialize["items"] = o.Items
+	toSerialize["counts"] = o.Counts
+	toSerialize["topPriority"] = o.TopPriority.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -121,6 +177,8 @@ func (o *ListReviewItems200Response) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"total",
 		"items",
+		"counts",
+		"topPriority",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -152,6 +210,8 @@ func (o *ListReviewItems200Response) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "total")
 		delete(additionalProperties, "items")
+		delete(additionalProperties, "counts")
+		delete(additionalProperties, "topPriority")
 		o.AdditionalProperties = additionalProperties
 	}
 

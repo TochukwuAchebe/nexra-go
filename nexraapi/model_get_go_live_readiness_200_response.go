@@ -20,14 +20,14 @@ var _ MappedNullable = &GetGoLiveReadiness200Response{}
 
 // GetGoLiveReadiness200Response struct for GetGoLiveReadiness200Response
 type GetGoLiveReadiness200Response struct {
-	FlowId               string                 `json:"flowId"`
-	VersionId            string                 `json:"versionId"`
-	Published            bool                   `json:"published"`
-	CanGoLive            bool                   `json:"canGoLive"`
-	Blockers             []interface{}          `json:"blockers"`
-	Approval             map[string]interface{} `json:"approval"`
-	Request              map[string]interface{} `json:"request"`
-	Live                 map[string]interface{} `json:"live"`
+	FlowId               string                  `json:"flowId"`
+	VersionId            string                  `json:"versionId"`
+	Published            bool                    `json:"published"`
+	CanGoLive            bool                    `json:"canGoLive"`
+	Blockers             []interface{}           `json:"blockers"`
+	Approval             map[string]*interface{} `json:"approval"`
+	Request              map[string]*interface{} `json:"request"`
+	Live                 map[string]*interface{} `json:"live"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _GetGoLiveReadiness200Response GetGoLiveReadiness200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetGoLiveReadiness200Response(flowId string, versionId string, published bool, canGoLive bool, blockers []interface{}, approval map[string]interface{}, request map[string]interface{}, live map[string]interface{}) *GetGoLiveReadiness200Response {
+func NewGetGoLiveReadiness200Response(flowId string, versionId string, published bool, canGoLive bool, blockers []interface{}, approval map[string]*interface{}, request map[string]*interface{}, live map[string]*interface{}) *GetGoLiveReadiness200Response {
 	this := GetGoLiveReadiness200Response{}
 	this.FlowId = flowId
 	this.VersionId = versionId
@@ -179,9 +179,9 @@ func (o *GetGoLiveReadiness200Response) SetBlockers(v []interface{}) {
 }
 
 // GetApproval returns the Approval field value
-func (o *GetGoLiveReadiness200Response) GetApproval() map[string]interface{} {
+func (o *GetGoLiveReadiness200Response) GetApproval() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -190,23 +190,23 @@ func (o *GetGoLiveReadiness200Response) GetApproval() map[string]interface{} {
 
 // GetApprovalOk returns a tuple with the Approval field value
 // and a boolean to check if the value has been set.
-func (o *GetGoLiveReadiness200Response) GetApprovalOk() (map[string]interface{}, bool) {
+func (o *GetGoLiveReadiness200Response) GetApprovalOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Approval, true
 }
 
 // SetApproval sets field value
-func (o *GetGoLiveReadiness200Response) SetApproval(v map[string]interface{}) {
+func (o *GetGoLiveReadiness200Response) SetApproval(v map[string]*interface{}) {
 	o.Approval = v
 }
 
 // GetRequest returns the Request field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *GetGoLiveReadiness200Response) GetRequest() map[string]interface{} {
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *GetGoLiveReadiness200Response) GetRequest() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -216,23 +216,23 @@ func (o *GetGoLiveReadiness200Response) GetRequest() map[string]interface{} {
 // GetRequestOk returns a tuple with the Request field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetGoLiveReadiness200Response) GetRequestOk() (map[string]interface{}, bool) {
+func (o *GetGoLiveReadiness200Response) GetRequestOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Request) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Request, true
 }
 
 // SetRequest sets field value
-func (o *GetGoLiveReadiness200Response) SetRequest(v map[string]interface{}) {
+func (o *GetGoLiveReadiness200Response) SetRequest(v map[string]*interface{}) {
 	o.Request = v
 }
 
 // GetLive returns the Live field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *GetGoLiveReadiness200Response) GetLive() map[string]interface{} {
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *GetGoLiveReadiness200Response) GetLive() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -242,15 +242,15 @@ func (o *GetGoLiveReadiness200Response) GetLive() map[string]interface{} {
 // GetLiveOk returns a tuple with the Live field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetGoLiveReadiness200Response) GetLiveOk() (map[string]interface{}, bool) {
+func (o *GetGoLiveReadiness200Response) GetLiveOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Live) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Live, true
 }
 
 // SetLive sets field value
-func (o *GetGoLiveReadiness200Response) SetLive(v map[string]interface{}) {
+func (o *GetGoLiveReadiness200Response) SetLive(v map[string]*interface{}) {
 	o.Live = v
 }
 

@@ -23,14 +23,14 @@ import (
 type ApprovalsAPIService service
 
 type ApiCancelApprovalRequest struct {
-	ctx                         context.Context
-	ApiService                  *ApprovalsAPIService
-	approvalId                  string
-	requestEndUserAccessRequest *RequestEndUserAccessRequest
+	ctx                     context.Context
+	ApiService              *ApprovalsAPIService
+	approvalId              string
+	switchFlowToTestRequest *SwitchFlowToTestRequest
 }
 
-func (r ApiCancelApprovalRequest) RequestEndUserAccessRequest(requestEndUserAccessRequest RequestEndUserAccessRequest) ApiCancelApprovalRequest {
-	r.requestEndUserAccessRequest = &requestEndUserAccessRequest
+func (r ApiCancelApprovalRequest) SwitchFlowToTestRequest(switchFlowToTestRequest SwitchFlowToTestRequest) ApiCancelApprovalRequest {
+	r.switchFlowToTestRequest = &switchFlowToTestRequest
 	return r
 }
 
@@ -42,7 +42,7 @@ func (r ApiCancelApprovalRequest) Execute() (*Approval, *http.Response, error) {
 CancelApproval Cancel your own request
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param approvalId
+	@param approvalId The approval id.
 	@return ApiCancelApprovalRequest
 */
 func (a *ApprovalsAPIService) CancelApproval(ctx context.Context, approvalId string) ApiCancelApprovalRequest {
@@ -94,7 +94,7 @@ func (a *ApprovalsAPIService) CancelApprovalExecute(r ApiCancelApprovalRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestEndUserAccessRequest
+	localVarPostBody = r.switchFlowToTestRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -233,7 +233,7 @@ DecideApproval Approve or reject a request
 You cannot approve your own request.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param approvalId
+	@param approvalId The approval id.
 	@return ApiDecideApprovalRequest
 */
 func (a *ApprovalsAPIService) DecideApproval(ctx context.Context, approvalId string) ApiDecideApprovalRequest {
@@ -427,7 +427,7 @@ DecideGovernedApproval Decide a governed write approval
 `reviewedDigest` must equal the approval's `binding.digest`, so you decide exactly what you reviewed. A mismatch answers 409 `approval_digest_mismatch`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param approvalId
+	@param approvalId The approval id.
 	@return ApiDecideGovernedApprovalRequest
 */
 func (a *ApprovalsAPIService) DecideGovernedApproval(ctx context.Context, approvalId string) ApiDecideGovernedApprovalRequest {
@@ -615,7 +615,7 @@ GetGovernedApproval Get a governed write approval
 What would be written, why it was held, and the `binding.digest` to send back with your decision.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param approvalId
+	@param approvalId The approval id.
 	@return ApiGetGovernedApprovalRequest
 */
 func (a *ApprovalsAPIService) GetGovernedApproval(ctx context.Context, approvalId string) ApiGetGovernedApprovalRequest {
@@ -788,6 +788,7 @@ type ApiListApprovalsRequest struct {
 	status     *string
 }
 
+// For example &#x60;pending&#x60;, &#x60;approved&#x60; or &#x60;rejected&#x60;.
 func (r ApiListApprovalsRequest) Status(status string) ApiListApprovalsRequest {
 	r.status = &status
 	return r
@@ -980,26 +981,31 @@ type ApiListGovernedApprovalsRequest struct {
 	cursor       *string
 }
 
+// For example &#x60;pending&#x60;.
 func (r ApiListGovernedApprovalsRequest) Status(status string) ApiListGovernedApprovalsRequest {
 	r.status = &status
 	return r
 }
 
+// Only this connection.
 func (r ApiListGovernedApprovalsRequest) ConnectionId(connectionId string) ApiListGovernedApprovalsRequest {
 	r.connectionId = &connectionId
 	return r
 }
 
+// &#x60;R0&#x60; to &#x60;R4&#x60;.
 func (r ApiListGovernedApprovalsRequest) RiskTier(riskTier string) ApiListGovernedApprovalsRequest {
 	r.riskTier = &riskTier
 	return r
 }
 
+// Text to look for.
 func (r ApiListGovernedApprovalsRequest) Q(q string) ApiListGovernedApprovalsRequest {
 	r.q = &q
 	return r
 }
 
+// &#x60;nextCursor&#x60; from the previous page.
 func (r ApiListGovernedApprovalsRequest) Cursor(cursor string) ApiListGovernedApprovalsRequest {
 	r.cursor = &cursor
 	return r
@@ -1210,7 +1216,7 @@ RequestGovernedApprovalAgain Ask again after an approval expired
 When a governed write's approval expired before anyone decided, this retries the flow record so a new approval opens and the approvers are told again. Answers 409 when the approval has not expired or nothing waits on it any more.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param approvalId
+	@param approvalId The approval id.
 	@return ApiRequestGovernedApprovalAgainRequest
 */
 func (a *ApprovalsAPIService) RequestGovernedApprovalAgain(ctx context.Context, approvalId string) ApiRequestGovernedApprovalAgainRequest {

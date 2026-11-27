@@ -20,13 +20,13 @@ var _ MappedNullable = &ResearchSourcePolicy{}
 
 // ResearchSourcePolicy struct for ResearchSourcePolicy
 type ResearchSourcePolicy struct {
-	Version              int32                    `json:"version"`
-	AllowedPublicSources []string                 `json:"allowedPublicSources"`
-	AllowedConnectionIds []string                 `json:"allowedConnectionIds"`
-	MaxReadsPerRun       int32                    `json:"maxReadsPerRun"`
-	RetentionDays        int32                    `json:"retentionDays"`
-	PublicSources        []map[string]interface{} `json:"publicSources"`
-	Connections          []map[string]interface{} `json:"connections"`
+	Version              int32                     `json:"version"`
+	AllowedPublicSources []string                  `json:"allowedPublicSources"`
+	AllowedConnectionIds []string                  `json:"allowedConnectionIds"`
+	MaxReadsPerRun       int32                     `json:"maxReadsPerRun"`
+	RetentionDays        int32                     `json:"retentionDays"`
+	PublicSources        []map[string]*interface{} `json:"publicSources"`
+	Connections          []map[string]*interface{} `json:"connections"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,7 +36,7 @@ type _ResearchSourcePolicy ResearchSourcePolicy
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResearchSourcePolicy(version int32, allowedPublicSources []string, allowedConnectionIds []string, maxReadsPerRun int32, retentionDays int32, publicSources []map[string]interface{}, connections []map[string]interface{}) *ResearchSourcePolicy {
+func NewResearchSourcePolicy(version int32, allowedPublicSources []string, allowedConnectionIds []string, maxReadsPerRun int32, retentionDays int32, publicSources []map[string]*interface{}, connections []map[string]*interface{}) *ResearchSourcePolicy {
 	this := ResearchSourcePolicy{}
 	this.Version = version
 	this.AllowedPublicSources = allowedPublicSources
@@ -177,9 +177,9 @@ func (o *ResearchSourcePolicy) SetRetentionDays(v int32) {
 }
 
 // GetPublicSources returns the PublicSources field value
-func (o *ResearchSourcePolicy) GetPublicSources() []map[string]interface{} {
+func (o *ResearchSourcePolicy) GetPublicSources() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -188,7 +188,7 @@ func (o *ResearchSourcePolicy) GetPublicSources() []map[string]interface{} {
 
 // GetPublicSourcesOk returns a tuple with the PublicSources field value
 // and a boolean to check if the value has been set.
-func (o *ResearchSourcePolicy) GetPublicSourcesOk() ([]map[string]interface{}, bool) {
+func (o *ResearchSourcePolicy) GetPublicSourcesOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -196,14 +196,14 @@ func (o *ResearchSourcePolicy) GetPublicSourcesOk() ([]map[string]interface{}, b
 }
 
 // SetPublicSources sets field value
-func (o *ResearchSourcePolicy) SetPublicSources(v []map[string]interface{}) {
+func (o *ResearchSourcePolicy) SetPublicSources(v []map[string]*interface{}) {
 	o.PublicSources = v
 }
 
 // GetConnections returns the Connections field value
-func (o *ResearchSourcePolicy) GetConnections() []map[string]interface{} {
+func (o *ResearchSourcePolicy) GetConnections() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -212,7 +212,7 @@ func (o *ResearchSourcePolicy) GetConnections() []map[string]interface{} {
 
 // GetConnectionsOk returns a tuple with the Connections field value
 // and a boolean to check if the value has been set.
-func (o *ResearchSourcePolicy) GetConnectionsOk() ([]map[string]interface{}, bool) {
+func (o *ResearchSourcePolicy) GetConnectionsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -220,7 +220,7 @@ func (o *ResearchSourcePolicy) GetConnectionsOk() ([]map[string]interface{}, boo
 }
 
 // SetConnections sets field value
-func (o *ResearchSourcePolicy) SetConnections(v []map[string]interface{}) {
+func (o *ResearchSourcePolicy) SetConnections(v []map[string]*interface{}) {
 	o.Connections = v
 }
 

@@ -20,8 +20,11 @@ var _ MappedNullable = &UndoReconciliationMatch201Response{}
 
 // UndoReconciliationMatch201Response struct for UndoReconciliationMatch201Response
 type UndoReconciliationMatch201Response struct {
-	MatchId              string `json:"matchId"`
-	Status               string `json:"status"`
+	MatchId              string                                                 `json:"matchId"`
+	Status               string                                                 `json:"status"`
+	ReopenedItems        []UndoReconciliationMatch201ResponseReopenedItemsInner `json:"reopenedItems"`
+	HistoryEventIds      []string                                               `json:"historyEventIds"`
+	Replayed             bool                                                   `json:"replayed"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,10 +34,13 @@ type _UndoReconciliationMatch201Response UndoReconciliationMatch201Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUndoReconciliationMatch201Response(matchId string, status string) *UndoReconciliationMatch201Response {
+func NewUndoReconciliationMatch201Response(matchId string, status string, reopenedItems []UndoReconciliationMatch201ResponseReopenedItemsInner, historyEventIds []string, replayed bool) *UndoReconciliationMatch201Response {
 	this := UndoReconciliationMatch201Response{}
 	this.MatchId = matchId
 	this.Status = status
+	this.ReopenedItems = reopenedItems
+	this.HistoryEventIds = historyEventIds
+	this.Replayed = replayed
 	return &this
 }
 
@@ -94,6 +100,78 @@ func (o *UndoReconciliationMatch201Response) SetStatus(v string) {
 	o.Status = v
 }
 
+// GetReopenedItems returns the ReopenedItems field value
+func (o *UndoReconciliationMatch201Response) GetReopenedItems() []UndoReconciliationMatch201ResponseReopenedItemsInner {
+	if o == nil {
+		var ret []UndoReconciliationMatch201ResponseReopenedItemsInner
+		return ret
+	}
+
+	return o.ReopenedItems
+}
+
+// GetReopenedItemsOk returns a tuple with the ReopenedItems field value
+// and a boolean to check if the value has been set.
+func (o *UndoReconciliationMatch201Response) GetReopenedItemsOk() ([]UndoReconciliationMatch201ResponseReopenedItemsInner, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ReopenedItems, true
+}
+
+// SetReopenedItems sets field value
+func (o *UndoReconciliationMatch201Response) SetReopenedItems(v []UndoReconciliationMatch201ResponseReopenedItemsInner) {
+	o.ReopenedItems = v
+}
+
+// GetHistoryEventIds returns the HistoryEventIds field value
+func (o *UndoReconciliationMatch201Response) GetHistoryEventIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.HistoryEventIds
+}
+
+// GetHistoryEventIdsOk returns a tuple with the HistoryEventIds field value
+// and a boolean to check if the value has been set.
+func (o *UndoReconciliationMatch201Response) GetHistoryEventIdsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.HistoryEventIds, true
+}
+
+// SetHistoryEventIds sets field value
+func (o *UndoReconciliationMatch201Response) SetHistoryEventIds(v []string) {
+	o.HistoryEventIds = v
+}
+
+// GetReplayed returns the Replayed field value
+func (o *UndoReconciliationMatch201Response) GetReplayed() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Replayed
+}
+
+// GetReplayedOk returns a tuple with the Replayed field value
+// and a boolean to check if the value has been set.
+func (o *UndoReconciliationMatch201Response) GetReplayedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Replayed, true
+}
+
+// SetReplayed sets field value
+func (o *UndoReconciliationMatch201Response) SetReplayed(v bool) {
+	o.Replayed = v
+}
+
 func (o UndoReconciliationMatch201Response) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -106,6 +184,9 @@ func (o UndoReconciliationMatch201Response) ToMap() (map[string]interface{}, err
 	toSerialize := map[string]interface{}{}
 	toSerialize["matchId"] = o.MatchId
 	toSerialize["status"] = o.Status
+	toSerialize["reopenedItems"] = o.ReopenedItems
+	toSerialize["historyEventIds"] = o.HistoryEventIds
+	toSerialize["replayed"] = o.Replayed
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -121,6 +202,9 @@ func (o *UndoReconciliationMatch201Response) UnmarshalJSON(data []byte) (err err
 	requiredProperties := []string{
 		"matchId",
 		"status",
+		"reopenedItems",
+		"historyEventIds",
+		"replayed",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -152,6 +236,9 @@ func (o *UndoReconciliationMatch201Response) UnmarshalJSON(data []byte) (err err
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "matchId")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "reopenedItems")
+		delete(additionalProperties, "historyEventIds")
+		delete(additionalProperties, "replayed")
 		o.AdditionalProperties = additionalProperties
 	}
 

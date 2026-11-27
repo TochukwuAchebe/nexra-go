@@ -14,36 +14,36 @@ import (
 	"encoding/json"
 )
 
-// checks if the RequestEndUserAccessRequest type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &RequestEndUserAccessRequest{}
+// checks if the SwitchFlowToTestRequest type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &SwitchFlowToTestRequest{}
 
-// RequestEndUserAccessRequest struct for RequestEndUserAccessRequest
-type RequestEndUserAccessRequest struct {
+// SwitchFlowToTestRequest struct for SwitchFlowToTestRequest
+type SwitchFlowToTestRequest struct {
 	Reason               *string `json:"reason,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _RequestEndUserAccessRequest RequestEndUserAccessRequest
+type _SwitchFlowToTestRequest SwitchFlowToTestRequest
 
-// NewRequestEndUserAccessRequest instantiates a new RequestEndUserAccessRequest object
+// NewSwitchFlowToTestRequest instantiates a new SwitchFlowToTestRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRequestEndUserAccessRequest() *RequestEndUserAccessRequest {
-	this := RequestEndUserAccessRequest{}
+func NewSwitchFlowToTestRequest() *SwitchFlowToTestRequest {
+	this := SwitchFlowToTestRequest{}
 	return &this
 }
 
-// NewRequestEndUserAccessRequestWithDefaults instantiates a new RequestEndUserAccessRequest object
+// NewSwitchFlowToTestRequestWithDefaults instantiates a new SwitchFlowToTestRequest object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewRequestEndUserAccessRequestWithDefaults() *RequestEndUserAccessRequest {
-	this := RequestEndUserAccessRequest{}
+func NewSwitchFlowToTestRequestWithDefaults() *SwitchFlowToTestRequest {
+	this := SwitchFlowToTestRequest{}
 	return &this
 }
 
 // GetReason returns the Reason field value if set, zero value otherwise.
-func (o *RequestEndUserAccessRequest) GetReason() string {
+func (o *SwitchFlowToTestRequest) GetReason() string {
 	if o == nil || IsNil(o.Reason) {
 		var ret string
 		return ret
@@ -53,7 +53,7 @@ func (o *RequestEndUserAccessRequest) GetReason() string {
 
 // GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RequestEndUserAccessRequest) GetReasonOk() (*string, bool) {
+func (o *SwitchFlowToTestRequest) GetReasonOk() (*string, bool) {
 	if o == nil || IsNil(o.Reason) {
 		return nil, false
 	}
@@ -61,7 +61,7 @@ func (o *RequestEndUserAccessRequest) GetReasonOk() (*string, bool) {
 }
 
 // HasReason returns a boolean if a field has been set.
-func (o *RequestEndUserAccessRequest) HasReason() bool {
+func (o *SwitchFlowToTestRequest) HasReason() bool {
 	if o != nil && !IsNil(o.Reason) {
 		return true
 	}
@@ -70,11 +70,11 @@ func (o *RequestEndUserAccessRequest) HasReason() bool {
 }
 
 // SetReason gets a reference to the given string and assigns it to the Reason field.
-func (o *RequestEndUserAccessRequest) SetReason(v string) {
+func (o *SwitchFlowToTestRequest) SetReason(v string) {
 	o.Reason = &v
 }
 
-func (o RequestEndUserAccessRequest) MarshalJSON() ([]byte, error) {
+func (o SwitchFlowToTestRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -82,7 +82,7 @@ func (o RequestEndUserAccessRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o RequestEndUserAccessRequest) ToMap() (map[string]interface{}, error) {
+func (o SwitchFlowToTestRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Reason) {
 		toSerialize["reason"] = o.Reason
@@ -95,16 +95,16 @@ func (o RequestEndUserAccessRequest) ToMap() (map[string]interface{}, error) {
 	return toSerialize, nil
 }
 
-func (o *RequestEndUserAccessRequest) UnmarshalJSON(data []byte) (err error) {
-	varRequestEndUserAccessRequest := _RequestEndUserAccessRequest{}
+func (o *SwitchFlowToTestRequest) UnmarshalJSON(data []byte) (err error) {
+	varSwitchFlowToTestRequest := _SwitchFlowToTestRequest{}
 
-	err = json.Unmarshal(data, &varRequestEndUserAccessRequest)
+	err = json.Unmarshal(data, &varSwitchFlowToTestRequest)
 
 	if err != nil {
 		return err
 	}
 
-	*o = RequestEndUserAccessRequest(varRequestEndUserAccessRequest)
+	*o = SwitchFlowToTestRequest(varSwitchFlowToTestRequest)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -116,38 +116,38 @@ func (o *RequestEndUserAccessRequest) UnmarshalJSON(data []byte) (err error) {
 	return err
 }
 
-type NullableRequestEndUserAccessRequest struct {
-	value *RequestEndUserAccessRequest
+type NullableSwitchFlowToTestRequest struct {
+	value *SwitchFlowToTestRequest
 	isSet bool
 }
 
-func (v NullableRequestEndUserAccessRequest) Get() *RequestEndUserAccessRequest {
+func (v NullableSwitchFlowToTestRequest) Get() *SwitchFlowToTestRequest {
 	return v.value
 }
 
-func (v *NullableRequestEndUserAccessRequest) Set(val *RequestEndUserAccessRequest) {
+func (v *NullableSwitchFlowToTestRequest) Set(val *SwitchFlowToTestRequest) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableRequestEndUserAccessRequest) IsSet() bool {
+func (v NullableSwitchFlowToTestRequest) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableRequestEndUserAccessRequest) Unset() {
+func (v *NullableSwitchFlowToTestRequest) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableRequestEndUserAccessRequest(val *RequestEndUserAccessRequest) *NullableRequestEndUserAccessRequest {
-	return &NullableRequestEndUserAccessRequest{value: val, isSet: true}
+func NewNullableSwitchFlowToTestRequest(val *SwitchFlowToTestRequest) *NullableSwitchFlowToTestRequest {
+	return &NullableSwitchFlowToTestRequest{value: val, isSet: true}
 }
 
-func (v NullableRequestEndUserAccessRequest) MarshalJSON() ([]byte, error) {
+func (v NullableSwitchFlowToTestRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableRequestEndUserAccessRequest) UnmarshalJSON(src []byte) error {
+func (v *NullableSwitchFlowToTestRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

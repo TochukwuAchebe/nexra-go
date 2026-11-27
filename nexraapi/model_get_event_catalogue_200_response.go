@@ -20,8 +20,8 @@ var _ MappedNullable = &GetEventCatalogue200Response{}
 
 // GetEventCatalogue200Response struct for GetEventCatalogue200Response
 type GetEventCatalogue200Response struct {
-	Version              string                   `json:"version"`
-	Groups               []map[string]interface{} `json:"groups"`
+	Version              string                    `json:"version"`
+	Groups               []map[string]*interface{} `json:"groups"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetEventCatalogue200Response GetEventCatalogue200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetEventCatalogue200Response(version string, groups []map[string]interface{}) *GetEventCatalogue200Response {
+func NewGetEventCatalogue200Response(version string, groups []map[string]*interface{}) *GetEventCatalogue200Response {
 	this := GetEventCatalogue200Response{}
 	this.Version = version
 	this.Groups = groups
@@ -71,9 +71,9 @@ func (o *GetEventCatalogue200Response) SetVersion(v string) {
 }
 
 // GetGroups returns the Groups field value
-func (o *GetEventCatalogue200Response) GetGroups() []map[string]interface{} {
+func (o *GetEventCatalogue200Response) GetGroups() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetEventCatalogue200Response) GetGroups() []map[string]interface{} {
 
 // GetGroupsOk returns a tuple with the Groups field value
 // and a boolean to check if the value has been set.
-func (o *GetEventCatalogue200Response) GetGroupsOk() ([]map[string]interface{}, bool) {
+func (o *GetEventCatalogue200Response) GetGroupsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetEventCatalogue200Response) GetGroupsOk() ([]map[string]interface{}, 
 }
 
 // SetGroups sets field value
-func (o *GetEventCatalogue200Response) SetGroups(v []map[string]interface{}) {
+func (o *GetEventCatalogue200Response) SetGroups(v []map[string]*interface{}) {
 	o.Groups = v
 }
 

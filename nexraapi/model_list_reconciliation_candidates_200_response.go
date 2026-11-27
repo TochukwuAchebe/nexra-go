@@ -20,8 +20,8 @@ var _ MappedNullable = &ListReconciliationCandidates200Response{}
 
 // ListReconciliationCandidates200Response struct for ListReconciliationCandidates200Response
 type ListReconciliationCandidates200Response struct {
-	Side                 string                   `json:"side"`
-	Records              []map[string]interface{} `json:"records"`
+	Side                 string                    `json:"side"`
+	Records              []map[string]*interface{} `json:"records"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _ListReconciliationCandidates200Response ListReconciliationCandidates200Res
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListReconciliationCandidates200Response(side string, records []map[string]interface{}) *ListReconciliationCandidates200Response {
+func NewListReconciliationCandidates200Response(side string, records []map[string]*interface{}) *ListReconciliationCandidates200Response {
 	this := ListReconciliationCandidates200Response{}
 	this.Side = side
 	this.Records = records
@@ -71,9 +71,9 @@ func (o *ListReconciliationCandidates200Response) SetSide(v string) {
 }
 
 // GetRecords returns the Records field value
-func (o *ListReconciliationCandidates200Response) GetRecords() []map[string]interface{} {
+func (o *ListReconciliationCandidates200Response) GetRecords() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *ListReconciliationCandidates200Response) GetRecords() []map[string]inte
 
 // GetRecordsOk returns a tuple with the Records field value
 // and a boolean to check if the value has been set.
-func (o *ListReconciliationCandidates200Response) GetRecordsOk() ([]map[string]interface{}, bool) {
+func (o *ListReconciliationCandidates200Response) GetRecordsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *ListReconciliationCandidates200Response) GetRecordsOk() ([]map[string]i
 }
 
 // SetRecords sets field value
-func (o *ListReconciliationCandidates200Response) SetRecords(v []map[string]interface{}) {
+func (o *ListReconciliationCandidates200Response) SetRecords(v []map[string]*interface{}) {
 	o.Records = v
 }
 

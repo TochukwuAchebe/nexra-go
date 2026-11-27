@@ -20,8 +20,8 @@ var _ MappedNullable = &ListResearch200Response{}
 
 // ListResearch200Response struct for ListResearch200Response
 type ListResearch200Response struct {
-	Items                []map[string]interface{} `json:"items"`
-	NextCursor           NullableString           `json:"nextCursor"`
+	Items                []map[string]*interface{} `json:"items"`
+	NextCursor           NullableString            `json:"nextCursor"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _ListResearch200Response ListResearch200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListResearch200Response(items []map[string]interface{}, nextCursor NullableString) *ListResearch200Response {
+func NewListResearch200Response(items []map[string]*interface{}, nextCursor NullableString) *ListResearch200Response {
 	this := ListResearch200Response{}
 	this.Items = items
 	this.NextCursor = nextCursor
@@ -47,9 +47,9 @@ func NewListResearch200ResponseWithDefaults() *ListResearch200Response {
 }
 
 // GetItems returns the Items field value
-func (o *ListResearch200Response) GetItems() []map[string]interface{} {
+func (o *ListResearch200Response) GetItems() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -58,7 +58,7 @@ func (o *ListResearch200Response) GetItems() []map[string]interface{} {
 
 // GetItemsOk returns a tuple with the Items field value
 // and a boolean to check if the value has been set.
-func (o *ListResearch200Response) GetItemsOk() ([]map[string]interface{}, bool) {
+func (o *ListResearch200Response) GetItemsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -66,7 +66,7 @@ func (o *ListResearch200Response) GetItemsOk() ([]map[string]interface{}, bool) 
 }
 
 // SetItems sets field value
-func (o *ListResearch200Response) SetItems(v []map[string]interface{}) {
+func (o *ListResearch200Response) SetItems(v []map[string]*interface{}) {
 	o.Items = v
 }
 

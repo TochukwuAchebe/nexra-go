@@ -20,8 +20,8 @@ var _ MappedNullable = &ListPensionReturns200Response{}
 
 // ListPensionReturns200Response struct for ListPensionReturns200Response
 type ListPensionReturns200Response struct {
-	Returns              []map[string]interface{} `json:"returns"`
-	Upcoming             int32                    `json:"upcoming"`
+	Returns              []map[string]*interface{} `json:"returns"`
+	Upcoming             int32                     `json:"upcoming"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _ListPensionReturns200Response ListPensionReturns200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListPensionReturns200Response(returns []map[string]interface{}, upcoming int32) *ListPensionReturns200Response {
+func NewListPensionReturns200Response(returns []map[string]*interface{}, upcoming int32) *ListPensionReturns200Response {
 	this := ListPensionReturns200Response{}
 	this.Returns = returns
 	this.Upcoming = upcoming
@@ -47,9 +47,9 @@ func NewListPensionReturns200ResponseWithDefaults() *ListPensionReturns200Respon
 }
 
 // GetReturns returns the Returns field value
-func (o *ListPensionReturns200Response) GetReturns() []map[string]interface{} {
+func (o *ListPensionReturns200Response) GetReturns() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -58,7 +58,7 @@ func (o *ListPensionReturns200Response) GetReturns() []map[string]interface{} {
 
 // GetReturnsOk returns a tuple with the Returns field value
 // and a boolean to check if the value has been set.
-func (o *ListPensionReturns200Response) GetReturnsOk() ([]map[string]interface{}, bool) {
+func (o *ListPensionReturns200Response) GetReturnsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -66,7 +66,7 @@ func (o *ListPensionReturns200Response) GetReturnsOk() ([]map[string]interface{}
 }
 
 // SetReturns sets field value
-func (o *ListPensionReturns200Response) SetReturns(v []map[string]interface{}) {
+func (o *ListPensionReturns200Response) SetReturns(v []map[string]*interface{}) {
 	o.Returns = v
 }
 

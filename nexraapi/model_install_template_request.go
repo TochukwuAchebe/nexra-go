@@ -25,8 +25,10 @@ type InstallTemplateRequest struct {
 	// For templates with choices: choice key to option.
 	Choices map[string]string `json:"choices,omitempty"`
 	// Connector key to the connection id to use.
-	Connections          map[string]string `json:"connections,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Connections map[string]string `json:"connections,omitempty"`
+	// Also save the template's approval rules on the supplied connections. Defaults to false; when false they are returned as suggestions.
+	ApplyApprovalPolicies *bool `json:"applyApprovalPolicies,omitempty"`
+	AdditionalProperties  map[string]interface{}
 }
 
 type _InstallTemplateRequest InstallTemplateRequest
@@ -169,6 +171,38 @@ func (o *InstallTemplateRequest) SetConnections(v map[string]string) {
 	o.Connections = v
 }
 
+// GetApplyApprovalPolicies returns the ApplyApprovalPolicies field value if set, zero value otherwise.
+func (o *InstallTemplateRequest) GetApplyApprovalPolicies() bool {
+	if o == nil || IsNil(o.ApplyApprovalPolicies) {
+		var ret bool
+		return ret
+	}
+	return *o.ApplyApprovalPolicies
+}
+
+// GetApplyApprovalPoliciesOk returns a tuple with the ApplyApprovalPolicies field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InstallTemplateRequest) GetApplyApprovalPoliciesOk() (*bool, bool) {
+	if o == nil || IsNil(o.ApplyApprovalPolicies) {
+		return nil, false
+	}
+	return o.ApplyApprovalPolicies, true
+}
+
+// HasApplyApprovalPolicies returns a boolean if a field has been set.
+func (o *InstallTemplateRequest) HasApplyApprovalPolicies() bool {
+	if o != nil && !IsNil(o.ApplyApprovalPolicies) {
+		return true
+	}
+
+	return false
+}
+
+// SetApplyApprovalPolicies gets a reference to the given bool and assigns it to the ApplyApprovalPolicies field.
+func (o *InstallTemplateRequest) SetApplyApprovalPolicies(v bool) {
+	o.ApplyApprovalPolicies = &v
+}
+
 func (o InstallTemplateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -188,6 +222,9 @@ func (o InstallTemplateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Connections) {
 		toSerialize["connections"] = o.Connections
+	}
+	if !IsNil(o.ApplyApprovalPolicies) {
+		toSerialize["applyApprovalPolicies"] = o.ApplyApprovalPolicies
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -236,6 +273,7 @@ func (o *InstallTemplateRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "choices")
 		delete(additionalProperties, "connections")
+		delete(additionalProperties, "applyApprovalPolicies")
 		o.AdditionalProperties = additionalProperties
 	}
 

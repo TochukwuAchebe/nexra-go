@@ -24,7 +24,7 @@ type FailedRecord struct {
 	Id                string `json:"id"`
 	ExecutionRecordId string `json:"executionRecordId"`
 	FlowId            string `json:"flowId"`
-	// `open`, `retry_scheduled`, `retry_failed`, `resolved` or `ignored`.
+	// `open`, `retry_scheduled`, `retry_failed`, `auto_retry` (Nexra is retrying it on its own after a temporary error), `resolved` or `ignored`. Only `open` and `retry_failed` need a person.
 	Status     string `json:"status"`
 	RetryCount int32  `json:"retryCount"`
 	// ISO 8601 date and time.
@@ -32,9 +32,19 @@ type FailedRecord struct {
 	// ISO 8601 date and time.
 	LastRetryAt NullableTime `json:"lastRetryAt"`
 	// ISO 8601 date and time.
-	ResolvedAt           NullableTime   `json:"resolvedAt"`
-	ResolutionNote       NullableString `json:"resolutionNote"`
-	AdditionalProperties map[string]interface{}
+	ResolvedAt     NullableTime   `json:"resolvedAt"`
+	ResolutionNote NullableString `json:"resolutionNote"`
+	// Automatic retries: `retrying`, `needs_person`, `supervised` (the flow is Supervised), `off` or `exhausted`.
+	AutoRetryState       NullableString `json:"autoRetryState,omitempty"`
+	AutoRetryAttempts    *int32         `json:"autoRetryAttempts,omitempty"`
+	AutoRetryMaxAttempts NullableInt32  `json:"autoRetryMaxAttempts,omitempty"`
+	// ISO 8601 date and time.
+	AutoRetryNextAt NullableTime `json:"autoRetryNextAt,omitempty"`
+	// How it was resolved: `auto_retry` or `later_run` (resolved automatically), `retry` (a person's retry) or `person`.
+	ResolutionKind NullableString `json:"resolutionKind,omitempty"`
+	// The run whose success resolved it.
+	ResolvedByExecutionId NullableString `json:"resolvedByExecutionId,omitempty"`
+	AdditionalProperties  map[string]interface{}
 }
 
 type _FailedRecord FailedRecord
@@ -287,6 +297,253 @@ func (o *FailedRecord) SetResolutionNote(v string) {
 	o.ResolutionNote.Set(&v)
 }
 
+// GetAutoRetryState returns the AutoRetryState field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FailedRecord) GetAutoRetryState() string {
+	if o == nil || IsNil(o.AutoRetryState.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AutoRetryState.Get()
+}
+
+// GetAutoRetryStateOk returns a tuple with the AutoRetryState field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FailedRecord) GetAutoRetryStateOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AutoRetryState.Get(), o.AutoRetryState.IsSet()
+}
+
+// HasAutoRetryState returns a boolean if a field has been set.
+func (o *FailedRecord) HasAutoRetryState() bool {
+	if o != nil && o.AutoRetryState.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoRetryState gets a reference to the given NullableString and assigns it to the AutoRetryState field.
+func (o *FailedRecord) SetAutoRetryState(v string) {
+	o.AutoRetryState.Set(&v)
+}
+
+// SetAutoRetryStateNil sets the value for AutoRetryState to be an explicit nil
+func (o *FailedRecord) SetAutoRetryStateNil() {
+	o.AutoRetryState.Set(nil)
+}
+
+// UnsetAutoRetryState ensures that no value is present for AutoRetryState, not even an explicit nil
+func (o *FailedRecord) UnsetAutoRetryState() {
+	o.AutoRetryState.Unset()
+}
+
+// GetAutoRetryAttempts returns the AutoRetryAttempts field value if set, zero value otherwise.
+func (o *FailedRecord) GetAutoRetryAttempts() int32 {
+	if o == nil || IsNil(o.AutoRetryAttempts) {
+		var ret int32
+		return ret
+	}
+	return *o.AutoRetryAttempts
+}
+
+// GetAutoRetryAttemptsOk returns a tuple with the AutoRetryAttempts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FailedRecord) GetAutoRetryAttemptsOk() (*int32, bool) {
+	if o == nil || IsNil(o.AutoRetryAttempts) {
+		return nil, false
+	}
+	return o.AutoRetryAttempts, true
+}
+
+// HasAutoRetryAttempts returns a boolean if a field has been set.
+func (o *FailedRecord) HasAutoRetryAttempts() bool {
+	if o != nil && !IsNil(o.AutoRetryAttempts) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoRetryAttempts gets a reference to the given int32 and assigns it to the AutoRetryAttempts field.
+func (o *FailedRecord) SetAutoRetryAttempts(v int32) {
+	o.AutoRetryAttempts = &v
+}
+
+// GetAutoRetryMaxAttempts returns the AutoRetryMaxAttempts field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FailedRecord) GetAutoRetryMaxAttempts() int32 {
+	if o == nil || IsNil(o.AutoRetryMaxAttempts.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.AutoRetryMaxAttempts.Get()
+}
+
+// GetAutoRetryMaxAttemptsOk returns a tuple with the AutoRetryMaxAttempts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FailedRecord) GetAutoRetryMaxAttemptsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AutoRetryMaxAttempts.Get(), o.AutoRetryMaxAttempts.IsSet()
+}
+
+// HasAutoRetryMaxAttempts returns a boolean if a field has been set.
+func (o *FailedRecord) HasAutoRetryMaxAttempts() bool {
+	if o != nil && o.AutoRetryMaxAttempts.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoRetryMaxAttempts gets a reference to the given NullableInt32 and assigns it to the AutoRetryMaxAttempts field.
+func (o *FailedRecord) SetAutoRetryMaxAttempts(v int32) {
+	o.AutoRetryMaxAttempts.Set(&v)
+}
+
+// SetAutoRetryMaxAttemptsNil sets the value for AutoRetryMaxAttempts to be an explicit nil
+func (o *FailedRecord) SetAutoRetryMaxAttemptsNil() {
+	o.AutoRetryMaxAttempts.Set(nil)
+}
+
+// UnsetAutoRetryMaxAttempts ensures that no value is present for AutoRetryMaxAttempts, not even an explicit nil
+func (o *FailedRecord) UnsetAutoRetryMaxAttempts() {
+	o.AutoRetryMaxAttempts.Unset()
+}
+
+// GetAutoRetryNextAt returns the AutoRetryNextAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FailedRecord) GetAutoRetryNextAt() time.Time {
+	if o == nil || IsNil(o.AutoRetryNextAt.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.AutoRetryNextAt.Get()
+}
+
+// GetAutoRetryNextAtOk returns a tuple with the AutoRetryNextAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FailedRecord) GetAutoRetryNextAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AutoRetryNextAt.Get(), o.AutoRetryNextAt.IsSet()
+}
+
+// HasAutoRetryNextAt returns a boolean if a field has been set.
+func (o *FailedRecord) HasAutoRetryNextAt() bool {
+	if o != nil && o.AutoRetryNextAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoRetryNextAt gets a reference to the given NullableTime and assigns it to the AutoRetryNextAt field.
+func (o *FailedRecord) SetAutoRetryNextAt(v time.Time) {
+	o.AutoRetryNextAt.Set(&v)
+}
+
+// SetAutoRetryNextAtNil sets the value for AutoRetryNextAt to be an explicit nil
+func (o *FailedRecord) SetAutoRetryNextAtNil() {
+	o.AutoRetryNextAt.Set(nil)
+}
+
+// UnsetAutoRetryNextAt ensures that no value is present for AutoRetryNextAt, not even an explicit nil
+func (o *FailedRecord) UnsetAutoRetryNextAt() {
+	o.AutoRetryNextAt.Unset()
+}
+
+// GetResolutionKind returns the ResolutionKind field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FailedRecord) GetResolutionKind() string {
+	if o == nil || IsNil(o.ResolutionKind.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ResolutionKind.Get()
+}
+
+// GetResolutionKindOk returns a tuple with the ResolutionKind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FailedRecord) GetResolutionKindOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ResolutionKind.Get(), o.ResolutionKind.IsSet()
+}
+
+// HasResolutionKind returns a boolean if a field has been set.
+func (o *FailedRecord) HasResolutionKind() bool {
+	if o != nil && o.ResolutionKind.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetResolutionKind gets a reference to the given NullableString and assigns it to the ResolutionKind field.
+func (o *FailedRecord) SetResolutionKind(v string) {
+	o.ResolutionKind.Set(&v)
+}
+
+// SetResolutionKindNil sets the value for ResolutionKind to be an explicit nil
+func (o *FailedRecord) SetResolutionKindNil() {
+	o.ResolutionKind.Set(nil)
+}
+
+// UnsetResolutionKind ensures that no value is present for ResolutionKind, not even an explicit nil
+func (o *FailedRecord) UnsetResolutionKind() {
+	o.ResolutionKind.Unset()
+}
+
+// GetResolvedByExecutionId returns the ResolvedByExecutionId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FailedRecord) GetResolvedByExecutionId() string {
+	if o == nil || IsNil(o.ResolvedByExecutionId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ResolvedByExecutionId.Get()
+}
+
+// GetResolvedByExecutionIdOk returns a tuple with the ResolvedByExecutionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FailedRecord) GetResolvedByExecutionIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ResolvedByExecutionId.Get(), o.ResolvedByExecutionId.IsSet()
+}
+
+// HasResolvedByExecutionId returns a boolean if a field has been set.
+func (o *FailedRecord) HasResolvedByExecutionId() bool {
+	if o != nil && o.ResolvedByExecutionId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetResolvedByExecutionId gets a reference to the given NullableString and assigns it to the ResolvedByExecutionId field.
+func (o *FailedRecord) SetResolvedByExecutionId(v string) {
+	o.ResolvedByExecutionId.Set(&v)
+}
+
+// SetResolvedByExecutionIdNil sets the value for ResolvedByExecutionId to be an explicit nil
+func (o *FailedRecord) SetResolvedByExecutionIdNil() {
+	o.ResolvedByExecutionId.Set(nil)
+}
+
+// UnsetResolvedByExecutionId ensures that no value is present for ResolvedByExecutionId, not even an explicit nil
+func (o *FailedRecord) UnsetResolvedByExecutionId() {
+	o.ResolvedByExecutionId.Unset()
+}
+
 func (o FailedRecord) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -306,6 +563,24 @@ func (o FailedRecord) ToMap() (map[string]interface{}, error) {
 	toSerialize["lastRetryAt"] = o.LastRetryAt.Get()
 	toSerialize["resolvedAt"] = o.ResolvedAt.Get()
 	toSerialize["resolutionNote"] = o.ResolutionNote.Get()
+	if o.AutoRetryState.IsSet() {
+		toSerialize["autoRetryState"] = o.AutoRetryState.Get()
+	}
+	if !IsNil(o.AutoRetryAttempts) {
+		toSerialize["autoRetryAttempts"] = o.AutoRetryAttempts
+	}
+	if o.AutoRetryMaxAttempts.IsSet() {
+		toSerialize["autoRetryMaxAttempts"] = o.AutoRetryMaxAttempts.Get()
+	}
+	if o.AutoRetryNextAt.IsSet() {
+		toSerialize["autoRetryNextAt"] = o.AutoRetryNextAt.Get()
+	}
+	if o.ResolutionKind.IsSet() {
+		toSerialize["resolutionKind"] = o.ResolutionKind.Get()
+	}
+	if o.ResolvedByExecutionId.IsSet() {
+		toSerialize["resolvedByExecutionId"] = o.ResolvedByExecutionId.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -366,6 +641,12 @@ func (o *FailedRecord) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "lastRetryAt")
 		delete(additionalProperties, "resolvedAt")
 		delete(additionalProperties, "resolutionNote")
+		delete(additionalProperties, "autoRetryState")
+		delete(additionalProperties, "autoRetryAttempts")
+		delete(additionalProperties, "autoRetryMaxAttempts")
+		delete(additionalProperties, "autoRetryNextAt")
+		delete(additionalProperties, "resolutionKind")
+		delete(additionalProperties, "resolvedByExecutionId")
 		o.AdditionalProperties = additionalProperties
 	}
 

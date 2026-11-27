@@ -21,41 +21,43 @@ var _ MappedNullable = &ExecutionDetail{}
 
 // ExecutionDetail struct for ExecutionDetail
 type ExecutionDetail struct {
-	Id               string `json:"id"`
-	IntegrationId    string `json:"integrationId"`
-	FlowId           string `json:"flowId"`
-	FlowVersionId    string `json:"flowVersionId"`
-	TriggerType      string `json:"triggerType"`
-	TriggerReference string `json:"triggerReference"`
+	Id               string         `json:"id"`
+	IntegrationId    string         `json:"integrationId"`
+	FlowId           string         `json:"flowId"`
+	FlowVersionId    string         `json:"flowVersionId"`
+	TriggerType      string         `json:"triggerType"`
+	TriggerReference NullableString `json:"triggerReference"`
 	// For example `queued`, `running`, `succeeded`, `partially_succeeded`, `failed` or `cancelled`.
 	Status         string `json:"status"`
 	CorrelationId  string `json:"correlationId"`
 	IdempotencyKey string `json:"idempotencyKey"`
 	// ISO 8601 date and time.
-	StartedAt time.Time `json:"startedAt"`
+	StartedAt NullableTime `json:"startedAt"`
 	// ISO 8601 date and time.
-	CompletedAt      time.Time `json:"completedAt"`
-	DurationMs       int32     `json:"durationMs"`
-	RecordsReceived  int32     `json:"recordsReceived"`
-	RecordsProcessed int32     `json:"recordsProcessed"`
-	RecordsSucceeded int32     `json:"recordsSucceeded"`
-	RecordsFailed    int32     `json:"recordsFailed"`
-	RecordsSkipped   int32     `json:"recordsSkipped"`
-	RetryCount       int32     `json:"retryCount"`
+	CompletedAt      NullableTime  `json:"completedAt"`
+	DurationMs       NullableInt32 `json:"durationMs"`
+	RecordsReceived  int32         `json:"recordsReceived"`
+	RecordsProcessed int32         `json:"recordsProcessed"`
+	RecordsSucceeded int32         `json:"recordsSucceeded"`
+	RecordsFailed    int32         `json:"recordsFailed"`
+	RecordsSkipped   int32         `json:"recordsSkipped"`
+	RetryCount       int32         `json:"retryCount"`
 	// ISO 8601 date and time.
-	DeadlineAt time.Time `json:"deadlineAt"`
+	DeadlineAt NullableTime `json:"deadlineAt"`
 	// The end user (your customer) this run acted for, when it was started for one.
-	EndUserId *string `json:"endUserId,omitempty"`
+	EndUserId NullableString `json:"endUserId,omitempty"`
 	// ISO 8601 date and time.
 	CreatedAt time.Time `json:"createdAt"`
 	// ISO 8601 date and time.
 	UpdatedAt time.Time `json:"updatedAt"`
 	// True when this answer is the run first started with the same idempotency key.
-	Replayed             *bool                          `json:"replayed,omitempty"`
-	Steps                []map[string]interface{}       `json:"steps"`
-	Errors               []map[string]interface{}       `json:"errors"`
-	Processing           ExecutionDetailAllOfProcessing `json:"processing"`
-	Recovery             map[string]interface{}         `json:"recovery"`
+	Replayed             *bool                         `json:"replayed,omitempty"`
+	SelfClearing         NullableExecutionSelfClearing `json:"selfClearing,omitempty"`
+	Usage                NullableExecutionUsage        `json:"usage,omitempty"`
+	Steps                []map[string]*interface{}     `json:"steps"`
+	Errors               []map[string]*interface{}     `json:"errors"`
+	Processing           ExecutionDetailProcessing     `json:"processing"`
+	Recovery             map[string]*interface{}       `json:"recovery"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -65,7 +67,7 @@ type _ExecutionDetail ExecutionDetail
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewExecutionDetail(id string, integrationId string, flowId string, flowVersionId string, triggerType string, triggerReference string, status string, correlationId string, idempotencyKey string, startedAt time.Time, completedAt time.Time, durationMs int32, recordsReceived int32, recordsProcessed int32, recordsSucceeded int32, recordsFailed int32, recordsSkipped int32, retryCount int32, deadlineAt time.Time, createdAt time.Time, updatedAt time.Time, steps []map[string]interface{}, errors []map[string]interface{}, processing ExecutionDetailAllOfProcessing, recovery map[string]interface{}) *ExecutionDetail {
+func NewExecutionDetail(id string, integrationId string, flowId string, flowVersionId string, triggerType string, triggerReference NullableString, status string, correlationId string, idempotencyKey string, startedAt NullableTime, completedAt NullableTime, durationMs NullableInt32, recordsReceived int32, recordsProcessed int32, recordsSucceeded int32, recordsFailed int32, recordsSkipped int32, retryCount int32, deadlineAt NullableTime, createdAt time.Time, updatedAt time.Time, steps []map[string]*interface{}, errors []map[string]*interface{}, processing ExecutionDetailProcessing, recovery map[string]*interface{}) *ExecutionDetail {
 	this := ExecutionDetail{}
 	this.Id = id
 	this.IntegrationId = integrationId
@@ -224,27 +226,29 @@ func (o *ExecutionDetail) SetTriggerType(v string) {
 }
 
 // GetTriggerReference returns the TriggerReference field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ExecutionDetail) GetTriggerReference() string {
-	if o == nil {
+	if o == nil || o.TriggerReference.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.TriggerReference
+	return *o.TriggerReference.Get()
 }
 
 // GetTriggerReferenceOk returns a tuple with the TriggerReference field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ExecutionDetail) GetTriggerReferenceOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.TriggerReference, true
+	return o.TriggerReference.Get(), o.TriggerReference.IsSet()
 }
 
 // SetTriggerReference sets field value
 func (o *ExecutionDetail) SetTriggerReference(v string) {
-	o.TriggerReference = v
+	o.TriggerReference.Set(&v)
 }
 
 // GetStatus returns the Status field value
@@ -320,75 +324,81 @@ func (o *ExecutionDetail) SetIdempotencyKey(v string) {
 }
 
 // GetStartedAt returns the StartedAt field value
+// If the value is explicit nil, the zero value for time.Time will be returned
 func (o *ExecutionDetail) GetStartedAt() time.Time {
-	if o == nil {
+	if o == nil || o.StartedAt.Get() == nil {
 		var ret time.Time
 		return ret
 	}
 
-	return o.StartedAt
+	return *o.StartedAt.Get()
 }
 
 // GetStartedAtOk returns a tuple with the StartedAt field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ExecutionDetail) GetStartedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.StartedAt, true
+	return o.StartedAt.Get(), o.StartedAt.IsSet()
 }
 
 // SetStartedAt sets field value
 func (o *ExecutionDetail) SetStartedAt(v time.Time) {
-	o.StartedAt = v
+	o.StartedAt.Set(&v)
 }
 
 // GetCompletedAt returns the CompletedAt field value
+// If the value is explicit nil, the zero value for time.Time will be returned
 func (o *ExecutionDetail) GetCompletedAt() time.Time {
-	if o == nil {
+	if o == nil || o.CompletedAt.Get() == nil {
 		var ret time.Time
 		return ret
 	}
 
-	return o.CompletedAt
+	return *o.CompletedAt.Get()
 }
 
 // GetCompletedAtOk returns a tuple with the CompletedAt field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ExecutionDetail) GetCompletedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.CompletedAt, true
+	return o.CompletedAt.Get(), o.CompletedAt.IsSet()
 }
 
 // SetCompletedAt sets field value
 func (o *ExecutionDetail) SetCompletedAt(v time.Time) {
-	o.CompletedAt = v
+	o.CompletedAt.Set(&v)
 }
 
 // GetDurationMs returns the DurationMs field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *ExecutionDetail) GetDurationMs() int32 {
-	if o == nil {
+	if o == nil || o.DurationMs.Get() == nil {
 		var ret int32
 		return ret
 	}
 
-	return o.DurationMs
+	return *o.DurationMs.Get()
 }
 
 // GetDurationMsOk returns a tuple with the DurationMs field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ExecutionDetail) GetDurationMsOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DurationMs, true
+	return o.DurationMs.Get(), o.DurationMs.IsSet()
 }
 
 // SetDurationMs sets field value
 func (o *ExecutionDetail) SetDurationMs(v int32) {
-	o.DurationMs = v
+	o.DurationMs.Set(&v)
 }
 
 // GetRecordsReceived returns the RecordsReceived field value
@@ -536,59 +546,72 @@ func (o *ExecutionDetail) SetRetryCount(v int32) {
 }
 
 // GetDeadlineAt returns the DeadlineAt field value
+// If the value is explicit nil, the zero value for time.Time will be returned
 func (o *ExecutionDetail) GetDeadlineAt() time.Time {
-	if o == nil {
+	if o == nil || o.DeadlineAt.Get() == nil {
 		var ret time.Time
 		return ret
 	}
 
-	return o.DeadlineAt
+	return *o.DeadlineAt.Get()
 }
 
 // GetDeadlineAtOk returns a tuple with the DeadlineAt field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ExecutionDetail) GetDeadlineAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DeadlineAt, true
+	return o.DeadlineAt.Get(), o.DeadlineAt.IsSet()
 }
 
 // SetDeadlineAt sets field value
 func (o *ExecutionDetail) SetDeadlineAt(v time.Time) {
-	o.DeadlineAt = v
+	o.DeadlineAt.Set(&v)
 }
 
-// GetEndUserId returns the EndUserId field value if set, zero value otherwise.
+// GetEndUserId returns the EndUserId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ExecutionDetail) GetEndUserId() string {
-	if o == nil || IsNil(o.EndUserId) {
+	if o == nil || IsNil(o.EndUserId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.EndUserId
+	return *o.EndUserId.Get()
 }
 
 // GetEndUserIdOk returns a tuple with the EndUserId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ExecutionDetail) GetEndUserIdOk() (*string, bool) {
-	if o == nil || IsNil(o.EndUserId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.EndUserId, true
+	return o.EndUserId.Get(), o.EndUserId.IsSet()
 }
 
 // HasEndUserId returns a boolean if a field has been set.
 func (o *ExecutionDetail) HasEndUserId() bool {
-	if o != nil && !IsNil(o.EndUserId) {
+	if o != nil && o.EndUserId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEndUserId gets a reference to the given string and assigns it to the EndUserId field.
+// SetEndUserId gets a reference to the given NullableString and assigns it to the EndUserId field.
 func (o *ExecutionDetail) SetEndUserId(v string) {
-	o.EndUserId = &v
+	o.EndUserId.Set(&v)
+}
+
+// SetEndUserIdNil sets the value for EndUserId to be an explicit nil
+func (o *ExecutionDetail) SetEndUserIdNil() {
+	o.EndUserId.Set(nil)
+}
+
+// UnsetEndUserId ensures that no value is present for EndUserId, not even an explicit nil
+func (o *ExecutionDetail) UnsetEndUserId() {
+	o.EndUserId.Unset()
 }
 
 // GetCreatedAt returns the CreatedAt field value
@@ -671,10 +694,96 @@ func (o *ExecutionDetail) SetReplayed(v bool) {
 	o.Replayed = &v
 }
 
-// GetSteps returns the Steps field value
-func (o *ExecutionDetail) GetSteps() []map[string]interface{} {
+// GetSelfClearing returns the SelfClearing field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ExecutionDetail) GetSelfClearing() ExecutionSelfClearing {
+	if o == nil || IsNil(o.SelfClearing.Get()) {
+		var ret ExecutionSelfClearing
+		return ret
+	}
+	return *o.SelfClearing.Get()
+}
+
+// GetSelfClearingOk returns a tuple with the SelfClearing field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ExecutionDetail) GetSelfClearingOk() (*ExecutionSelfClearing, bool) {
 	if o == nil {
-		var ret []map[string]interface{}
+		return nil, false
+	}
+	return o.SelfClearing.Get(), o.SelfClearing.IsSet()
+}
+
+// HasSelfClearing returns a boolean if a field has been set.
+func (o *ExecutionDetail) HasSelfClearing() bool {
+	if o != nil && o.SelfClearing.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSelfClearing gets a reference to the given NullableExecutionSelfClearing and assigns it to the SelfClearing field.
+func (o *ExecutionDetail) SetSelfClearing(v ExecutionSelfClearing) {
+	o.SelfClearing.Set(&v)
+}
+
+// SetSelfClearingNil sets the value for SelfClearing to be an explicit nil
+func (o *ExecutionDetail) SetSelfClearingNil() {
+	o.SelfClearing.Set(nil)
+}
+
+// UnsetSelfClearing ensures that no value is present for SelfClearing, not even an explicit nil
+func (o *ExecutionDetail) UnsetSelfClearing() {
+	o.SelfClearing.Unset()
+}
+
+// GetUsage returns the Usage field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ExecutionDetail) GetUsage() ExecutionUsage {
+	if o == nil || IsNil(o.Usage.Get()) {
+		var ret ExecutionUsage
+		return ret
+	}
+	return *o.Usage.Get()
+}
+
+// GetUsageOk returns a tuple with the Usage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ExecutionDetail) GetUsageOk() (*ExecutionUsage, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Usage.Get(), o.Usage.IsSet()
+}
+
+// HasUsage returns a boolean if a field has been set.
+func (o *ExecutionDetail) HasUsage() bool {
+	if o != nil && o.Usage.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUsage gets a reference to the given NullableExecutionUsage and assigns it to the Usage field.
+func (o *ExecutionDetail) SetUsage(v ExecutionUsage) {
+	o.Usage.Set(&v)
+}
+
+// SetUsageNil sets the value for Usage to be an explicit nil
+func (o *ExecutionDetail) SetUsageNil() {
+	o.Usage.Set(nil)
+}
+
+// UnsetUsage ensures that no value is present for Usage, not even an explicit nil
+func (o *ExecutionDetail) UnsetUsage() {
+	o.Usage.Unset()
+}
+
+// GetSteps returns the Steps field value
+func (o *ExecutionDetail) GetSteps() []map[string]*interface{} {
+	if o == nil {
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -683,7 +792,7 @@ func (o *ExecutionDetail) GetSteps() []map[string]interface{} {
 
 // GetStepsOk returns a tuple with the Steps field value
 // and a boolean to check if the value has been set.
-func (o *ExecutionDetail) GetStepsOk() ([]map[string]interface{}, bool) {
+func (o *ExecutionDetail) GetStepsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -691,14 +800,14 @@ func (o *ExecutionDetail) GetStepsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetSteps sets field value
-func (o *ExecutionDetail) SetSteps(v []map[string]interface{}) {
+func (o *ExecutionDetail) SetSteps(v []map[string]*interface{}) {
 	o.Steps = v
 }
 
 // GetErrors returns the Errors field value
-func (o *ExecutionDetail) GetErrors() []map[string]interface{} {
+func (o *ExecutionDetail) GetErrors() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -707,7 +816,7 @@ func (o *ExecutionDetail) GetErrors() []map[string]interface{} {
 
 // GetErrorsOk returns a tuple with the Errors field value
 // and a boolean to check if the value has been set.
-func (o *ExecutionDetail) GetErrorsOk() ([]map[string]interface{}, bool) {
+func (o *ExecutionDetail) GetErrorsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -715,14 +824,14 @@ func (o *ExecutionDetail) GetErrorsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetErrors sets field value
-func (o *ExecutionDetail) SetErrors(v []map[string]interface{}) {
+func (o *ExecutionDetail) SetErrors(v []map[string]*interface{}) {
 	o.Errors = v
 }
 
 // GetProcessing returns the Processing field value
-func (o *ExecutionDetail) GetProcessing() ExecutionDetailAllOfProcessing {
+func (o *ExecutionDetail) GetProcessing() ExecutionDetailProcessing {
 	if o == nil {
-		var ret ExecutionDetailAllOfProcessing
+		var ret ExecutionDetailProcessing
 		return ret
 	}
 
@@ -731,7 +840,7 @@ func (o *ExecutionDetail) GetProcessing() ExecutionDetailAllOfProcessing {
 
 // GetProcessingOk returns a tuple with the Processing field value
 // and a boolean to check if the value has been set.
-func (o *ExecutionDetail) GetProcessingOk() (*ExecutionDetailAllOfProcessing, bool) {
+func (o *ExecutionDetail) GetProcessingOk() (*ExecutionDetailProcessing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -739,14 +848,14 @@ func (o *ExecutionDetail) GetProcessingOk() (*ExecutionDetailAllOfProcessing, bo
 }
 
 // SetProcessing sets field value
-func (o *ExecutionDetail) SetProcessing(v ExecutionDetailAllOfProcessing) {
+func (o *ExecutionDetail) SetProcessing(v ExecutionDetailProcessing) {
 	o.Processing = v
 }
 
 // GetRecovery returns the Recovery field value
-func (o *ExecutionDetail) GetRecovery() map[string]interface{} {
+func (o *ExecutionDetail) GetRecovery() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -755,15 +864,15 @@ func (o *ExecutionDetail) GetRecovery() map[string]interface{} {
 
 // GetRecoveryOk returns a tuple with the Recovery field value
 // and a boolean to check if the value has been set.
-func (o *ExecutionDetail) GetRecoveryOk() (map[string]interface{}, bool) {
+func (o *ExecutionDetail) GetRecoveryOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Recovery, true
 }
 
 // SetRecovery sets field value
-func (o *ExecutionDetail) SetRecovery(v map[string]interface{}) {
+func (o *ExecutionDetail) SetRecovery(v map[string]*interface{}) {
 	o.Recovery = v
 }
 
@@ -782,27 +891,33 @@ func (o ExecutionDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize["flowId"] = o.FlowId
 	toSerialize["flowVersionId"] = o.FlowVersionId
 	toSerialize["triggerType"] = o.TriggerType
-	toSerialize["triggerReference"] = o.TriggerReference
+	toSerialize["triggerReference"] = o.TriggerReference.Get()
 	toSerialize["status"] = o.Status
 	toSerialize["correlationId"] = o.CorrelationId
 	toSerialize["idempotencyKey"] = o.IdempotencyKey
-	toSerialize["startedAt"] = o.StartedAt
-	toSerialize["completedAt"] = o.CompletedAt
-	toSerialize["durationMs"] = o.DurationMs
+	toSerialize["startedAt"] = o.StartedAt.Get()
+	toSerialize["completedAt"] = o.CompletedAt.Get()
+	toSerialize["durationMs"] = o.DurationMs.Get()
 	toSerialize["recordsReceived"] = o.RecordsReceived
 	toSerialize["recordsProcessed"] = o.RecordsProcessed
 	toSerialize["recordsSucceeded"] = o.RecordsSucceeded
 	toSerialize["recordsFailed"] = o.RecordsFailed
 	toSerialize["recordsSkipped"] = o.RecordsSkipped
 	toSerialize["retryCount"] = o.RetryCount
-	toSerialize["deadlineAt"] = o.DeadlineAt
-	if !IsNil(o.EndUserId) {
-		toSerialize["endUserId"] = o.EndUserId
+	toSerialize["deadlineAt"] = o.DeadlineAt.Get()
+	if o.EndUserId.IsSet() {
+		toSerialize["endUserId"] = o.EndUserId.Get()
 	}
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
 	if !IsNil(o.Replayed) {
 		toSerialize["replayed"] = o.Replayed
+	}
+	if o.SelfClearing.IsSet() {
+		toSerialize["selfClearing"] = o.SelfClearing.Get()
+	}
+	if o.Usage.IsSet() {
+		toSerialize["usage"] = o.Usage.Get()
 	}
 	toSerialize["steps"] = o.Steps
 	toSerialize["errors"] = o.Errors
@@ -898,6 +1013,8 @@ func (o *ExecutionDetail) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "updatedAt")
 		delete(additionalProperties, "replayed")
+		delete(additionalProperties, "selfClearing")
+		delete(additionalProperties, "usage")
 		delete(additionalProperties, "steps")
 		delete(additionalProperties, "errors")
 		delete(additionalProperties, "processing")

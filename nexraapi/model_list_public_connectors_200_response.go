@@ -20,8 +20,8 @@ var _ MappedNullable = &ListPublicConnectors200Response{}
 
 // ListPublicConnectors200Response struct for ListPublicConnectors200Response
 type ListPublicConnectors200Response struct {
-	Coverage             map[string]interface{} `json:"coverage"`
-	Connectors           []PublicConnector      `json:"connectors"`
+	Coverage             map[string]*interface{} `json:"coverage"`
+	Connectors           []PublicConnector       `json:"connectors"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _ListPublicConnectors200Response ListPublicConnectors200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListPublicConnectors200Response(coverage map[string]interface{}, connectors []PublicConnector) *ListPublicConnectors200Response {
+func NewListPublicConnectors200Response(coverage map[string]*interface{}, connectors []PublicConnector) *ListPublicConnectors200Response {
 	this := ListPublicConnectors200Response{}
 	this.Coverage = coverage
 	this.Connectors = connectors
@@ -47,9 +47,9 @@ func NewListPublicConnectors200ResponseWithDefaults() *ListPublicConnectors200Re
 }
 
 // GetCoverage returns the Coverage field value
-func (o *ListPublicConnectors200Response) GetCoverage() map[string]interface{} {
+func (o *ListPublicConnectors200Response) GetCoverage() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -58,15 +58,15 @@ func (o *ListPublicConnectors200Response) GetCoverage() map[string]interface{} {
 
 // GetCoverageOk returns a tuple with the Coverage field value
 // and a boolean to check if the value has been set.
-func (o *ListPublicConnectors200Response) GetCoverageOk() (map[string]interface{}, bool) {
+func (o *ListPublicConnectors200Response) GetCoverageOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Coverage, true
 }
 
 // SetCoverage sets field value
-func (o *ListPublicConnectors200Response) SetCoverage(v map[string]interface{}) {
+func (o *ListPublicConnectors200Response) SetCoverage(v map[string]*interface{}) {
 	o.Coverage = v
 }
 

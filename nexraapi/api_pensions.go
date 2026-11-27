@@ -411,7 +411,7 @@ CreateEmployerStatement Make an employer statement of discrepancies
 Puts every open exception for one employer on a statement that waits for a second person's approval before anything sends it. Members appear by the last four characters of their RSA PIN.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param reconciliationId
+	@param reconciliationId A contribution reconciliation's id.
 	@return ApiCreateEmployerStatementRequest
 */
 func (a *PensionsAPIService) CreateEmployerStatement(ctx context.Context, reconciliationId string) ApiCreateEmployerStatementRequest {
@@ -605,7 +605,7 @@ DecidePensionCase Approve a case pack or send it back
 A different member from the one who opened it decides. Approval opens the next obligation: payment, the Commission's approval, or the registration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param caseId
+	@param caseId The case id.
 	@return ApiDecidePensionCaseRequest
 */
 func (a *PensionsAPIService) DecidePensionCase(ctx context.Context, caseId string) ApiDecidePensionCaseRequest {
@@ -793,7 +793,7 @@ ExportSealedPensionCase Export a sealed case
 The evidence, each document's SHA-256, who opened, reviewed and decided the case with timestamps, and the IP address and device where captured, anchored to the governed evidence ledger and sealed with the SHA-256 of the body as canonical JSON.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param caseId
+	@param caseId The case id.
 	@return ApiExportSealedPensionCaseRequest
 */
 func (a *PensionsAPIService) ExportSealedPensionCase(ctx context.Context, caseId string) ApiExportSealedPensionCaseRequest {
@@ -974,7 +974,7 @@ func (r ApiGetPensionCaseRequest) Execute() (*PensionCase, *http.Response, error
 GetPensionCase Get a pension case
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param caseId
+	@param caseId The case id.
 	@return ApiGetPensionCaseRequest
 */
 func (a *PensionsAPIService) GetPensionCase(ctx context.Context, caseId string) ApiGetPensionCaseRequest {
@@ -1155,7 +1155,7 @@ func (r ApiListContributionEmployersRequest) Execute() (*ListContributionEmploye
 ListContributionEmployers List employers with open contribution exceptions
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param reconciliationId
+	@param reconciliationId A contribution reconciliation's id.
 	@return ApiListContributionEmployersRequest
 */
 func (a *PensionsAPIService) ListContributionEmployers(ctx context.Context, reconciliationId string) ApiListContributionEmployersRequest {
@@ -1330,16 +1330,19 @@ type ApiListPensionCasesRequest struct {
 	evidenceMatrixId *string
 }
 
+// onboarding, retirement, withdrawal_25 or death_benefit.
 func (r ApiListPensionCasesRequest) Kind(kind string) ApiListPensionCasesRequest {
 	r.kind = &kind
 	return r
 }
 
+// in_review, approved or returned.
 func (r ApiListPensionCasesRequest) Status(status string) ApiListPensionCasesRequest {
 	r.status = &status
 	return r
 }
 
+// Only the case behind this evidence matrix.
 func (r ApiListPensionCasesRequest) EvidenceMatrixId(evidenceMatrixId string) ApiListPensionCasesRequest {
 	r.evidenceMatrixId = &evidenceMatrixId
 	return r
@@ -2096,7 +2099,7 @@ RecordRegulatorApproval Record the Commission's approval
 For death benefit claims: after a person submits the claim and the Commission approves it, record its reference to start the payment clock.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param caseId
+	@param caseId The case id.
 	@return ApiRecordRegulatorApprovalRequest
 */
 func (a *PensionsAPIService) RecordRegulatorApproval(ctx context.Context, caseId string) ApiRecordRegulatorApprovalRequest {

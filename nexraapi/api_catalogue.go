@@ -27,7 +27,7 @@ type ApiGetConnectorCoverageRequest struct {
 	ApiService *CatalogueAPIService
 }
 
-func (r ApiGetConnectorCoverageRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiGetConnectorCoverageRequest) Execute() (map[string]*interface{}, *http.Response, error) {
 	return r.ApiService.GetConnectorCoverageExecute(r)
 }
 
@@ -46,13 +46,13 @@ func (a *CatalogueAPIService) GetConnectorCoverage(ctx context.Context) ApiGetCo
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *CatalogueAPIService) GetConnectorCoverageExecute(r ApiGetConnectorCoverageRequest) (map[string]interface{}, *http.Response, error) {
+//	@return map[string]*interface{}
+func (a *CatalogueAPIService) GetConnectorCoverageExecute(r ApiGetConnectorCoverageRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CatalogueAPIService.GetConnectorCoverage")
@@ -298,7 +298,7 @@ func (r ApiGetPublicConnectorRequest) Execute() (*PublicConnector, *http.Respons
 GetPublicConnector Get a connector
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectorKey
+	@param connectorKey The connector key.
 	@return ApiGetPublicConnectorRequest
 */
 func (a *CatalogueAPIService) GetPublicConnector(ctx context.Context, connectorKey string) ApiGetPublicConnectorRequest {

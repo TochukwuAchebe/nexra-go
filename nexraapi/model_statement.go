@@ -28,6 +28,9 @@ type Statement struct {
 	PeriodStart  string `json:"periodStart"`
 	PeriodEnd    string `json:"periodEnd"`
 	Status       string `json:"status"`
+	// The volume unit, or the currency of a contribution statement.
+	Unit   string          `json:"unit"`
+	Totals StatementTotals `json:"totals"`
 	// The statement as a printable HTML page.
 	Html   string                               `json:"html"`
 	Review NullableObligationFilingFilingReview `json:"review"`
@@ -42,7 +45,7 @@ type _Statement Statement
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStatement(id string, title string, template string, customerName string, periodStart string, periodEnd string, status string, html string, review NullableObligationFilingFilingReview, createdAt time.Time) *Statement {
+func NewStatement(id string, title string, template string, customerName string, periodStart string, periodEnd string, status string, unit string, totals StatementTotals, html string, review NullableObligationFilingFilingReview, createdAt time.Time) *Statement {
 	this := Statement{}
 	this.Id = id
 	this.Title = title
@@ -51,6 +54,8 @@ func NewStatement(id string, title string, template string, customerName string,
 	this.PeriodStart = periodStart
 	this.PeriodEnd = periodEnd
 	this.Status = status
+	this.Unit = unit
+	this.Totals = totals
 	this.Html = html
 	this.Review = review
 	this.CreatedAt = createdAt
@@ -233,6 +238,54 @@ func (o *Statement) SetStatus(v string) {
 	o.Status = v
 }
 
+// GetUnit returns the Unit field value
+func (o *Statement) GetUnit() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Unit
+}
+
+// GetUnitOk returns a tuple with the Unit field value
+// and a boolean to check if the value has been set.
+func (o *Statement) GetUnitOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Unit, true
+}
+
+// SetUnit sets field value
+func (o *Statement) SetUnit(v string) {
+	o.Unit = v
+}
+
+// GetTotals returns the Totals field value
+func (o *Statement) GetTotals() StatementTotals {
+	if o == nil {
+		var ret StatementTotals
+		return ret
+	}
+
+	return o.Totals
+}
+
+// GetTotalsOk returns a tuple with the Totals field value
+// and a boolean to check if the value has been set.
+func (o *Statement) GetTotalsOk() (*StatementTotals, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Totals, true
+}
+
+// SetTotals sets field value
+func (o *Statement) SetTotals(v StatementTotals) {
+	o.Totals = v
+}
+
 // GetHtml returns the Html field value
 func (o *Statement) GetHtml() string {
 	if o == nil {
@@ -324,6 +377,8 @@ func (o Statement) ToMap() (map[string]interface{}, error) {
 	toSerialize["periodStart"] = o.PeriodStart
 	toSerialize["periodEnd"] = o.PeriodEnd
 	toSerialize["status"] = o.Status
+	toSerialize["unit"] = o.Unit
+	toSerialize["totals"] = o.Totals
 	toSerialize["html"] = o.Html
 	toSerialize["review"] = o.Review.Get()
 	toSerialize["createdAt"] = o.CreatedAt
@@ -347,6 +402,8 @@ func (o *Statement) UnmarshalJSON(data []byte) (err error) {
 		"periodStart",
 		"periodEnd",
 		"status",
+		"unit",
+		"totals",
 		"html",
 		"review",
 		"createdAt",
@@ -386,6 +443,8 @@ func (o *Statement) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "periodStart")
 		delete(additionalProperties, "periodEnd")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "unit")
+		delete(additionalProperties, "totals")
 		delete(additionalProperties, "html")
 		delete(additionalProperties, "review")
 		delete(additionalProperties, "createdAt")

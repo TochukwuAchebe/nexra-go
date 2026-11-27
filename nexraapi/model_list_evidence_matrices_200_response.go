@@ -20,7 +20,7 @@ var _ MappedNullable = &ListEvidenceMatrices200Response{}
 
 // ListEvidenceMatrices200Response struct for ListEvidenceMatrices200Response
 type ListEvidenceMatrices200Response struct {
-	Matrices             []map[string]interface{} `json:"matrices"`
+	Matrices             []map[string]*interface{} `json:"matrices"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -30,7 +30,7 @@ type _ListEvidenceMatrices200Response ListEvidenceMatrices200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListEvidenceMatrices200Response(matrices []map[string]interface{}) *ListEvidenceMatrices200Response {
+func NewListEvidenceMatrices200Response(matrices []map[string]*interface{}) *ListEvidenceMatrices200Response {
 	this := ListEvidenceMatrices200Response{}
 	this.Matrices = matrices
 	return &this
@@ -45,9 +45,9 @@ func NewListEvidenceMatrices200ResponseWithDefaults() *ListEvidenceMatrices200Re
 }
 
 // GetMatrices returns the Matrices field value
-func (o *ListEvidenceMatrices200Response) GetMatrices() []map[string]interface{} {
+func (o *ListEvidenceMatrices200Response) GetMatrices() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -56,7 +56,7 @@ func (o *ListEvidenceMatrices200Response) GetMatrices() []map[string]interface{}
 
 // GetMatricesOk returns a tuple with the Matrices field value
 // and a boolean to check if the value has been set.
-func (o *ListEvidenceMatrices200Response) GetMatricesOk() ([]map[string]interface{}, bool) {
+func (o *ListEvidenceMatrices200Response) GetMatricesOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -64,7 +64,7 @@ func (o *ListEvidenceMatrices200Response) GetMatricesOk() ([]map[string]interfac
 }
 
 // SetMatrices sets field value
-func (o *ListEvidenceMatrices200Response) SetMatrices(v []map[string]interface{}) {
+func (o *ListEvidenceMatrices200Response) SetMatrices(v []map[string]*interface{}) {
 	o.Matrices = v
 }
 

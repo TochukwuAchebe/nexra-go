@@ -20,10 +20,17 @@ var _ MappedNullable = &MatchReviewItemRequest{}
 
 // MatchReviewItemRequest struct for MatchReviewItemRequest
 type MatchReviewItemRequest struct {
-	SourceExternalIds    []string `json:"sourceExternalIds"`
-	TargetExternalIds    []string `json:"targetExternalIds"`
-	Note                 *string  `json:"note,omitempty"`
-	AdditionalProperties map[string]interface{}
+	// Why, in a few words. Kept in the item's history.
+	Reason string `json:"reason"`
+	// `preset` when the reason is one of the item's `reasonPresets`, word for word; `custom` for your own words.
+	ReasonSource string `json:"reasonSource"`
+	// The item `version` you were looking at. A different current version is refused with 409 `reconciliation_item_changed`.
+	ExpectedVersion int32 `json:"expectedVersion"`
+	// Required (true) when the records are for different customers or suppliers, or some do not say which: otherwise refused with 409 `reconciliation_customer_mismatch` (with `customers`).
+	AcknowledgeCustomerMismatch *bool    `json:"acknowledgeCustomerMismatch,omitempty"`
+	SourceExternalIds           []string `json:"sourceExternalIds"`
+	TargetExternalIds           []string `json:"targetExternalIds"`
+	AdditionalProperties        map[string]interface{}
 }
 
 type _MatchReviewItemRequest MatchReviewItemRequest
@@ -32,8 +39,11 @@ type _MatchReviewItemRequest MatchReviewItemRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMatchReviewItemRequest(sourceExternalIds []string, targetExternalIds []string) *MatchReviewItemRequest {
+func NewMatchReviewItemRequest(reason string, reasonSource string, expectedVersion int32, sourceExternalIds []string, targetExternalIds []string) *MatchReviewItemRequest {
 	this := MatchReviewItemRequest{}
+	this.Reason = reason
+	this.ReasonSource = reasonSource
+	this.ExpectedVersion = expectedVersion
 	this.SourceExternalIds = sourceExternalIds
 	this.TargetExternalIds = targetExternalIds
 	return &this
@@ -45,6 +55,110 @@ func NewMatchReviewItemRequest(sourceExternalIds []string, targetExternalIds []s
 func NewMatchReviewItemRequestWithDefaults() *MatchReviewItemRequest {
 	this := MatchReviewItemRequest{}
 	return &this
+}
+
+// GetReason returns the Reason field value
+func (o *MatchReviewItemRequest) GetReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value
+// and a boolean to check if the value has been set.
+func (o *MatchReviewItemRequest) GetReasonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Reason, true
+}
+
+// SetReason sets field value
+func (o *MatchReviewItemRequest) SetReason(v string) {
+	o.Reason = v
+}
+
+// GetReasonSource returns the ReasonSource field value
+func (o *MatchReviewItemRequest) GetReasonSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ReasonSource
+}
+
+// GetReasonSourceOk returns a tuple with the ReasonSource field value
+// and a boolean to check if the value has been set.
+func (o *MatchReviewItemRequest) GetReasonSourceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ReasonSource, true
+}
+
+// SetReasonSource sets field value
+func (o *MatchReviewItemRequest) SetReasonSource(v string) {
+	o.ReasonSource = v
+}
+
+// GetExpectedVersion returns the ExpectedVersion field value
+func (o *MatchReviewItemRequest) GetExpectedVersion() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.ExpectedVersion
+}
+
+// GetExpectedVersionOk returns a tuple with the ExpectedVersion field value
+// and a boolean to check if the value has been set.
+func (o *MatchReviewItemRequest) GetExpectedVersionOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ExpectedVersion, true
+}
+
+// SetExpectedVersion sets field value
+func (o *MatchReviewItemRequest) SetExpectedVersion(v int32) {
+	o.ExpectedVersion = v
+}
+
+// GetAcknowledgeCustomerMismatch returns the AcknowledgeCustomerMismatch field value if set, zero value otherwise.
+func (o *MatchReviewItemRequest) GetAcknowledgeCustomerMismatch() bool {
+	if o == nil || IsNil(o.AcknowledgeCustomerMismatch) {
+		var ret bool
+		return ret
+	}
+	return *o.AcknowledgeCustomerMismatch
+}
+
+// GetAcknowledgeCustomerMismatchOk returns a tuple with the AcknowledgeCustomerMismatch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MatchReviewItemRequest) GetAcknowledgeCustomerMismatchOk() (*bool, bool) {
+	if o == nil || IsNil(o.AcknowledgeCustomerMismatch) {
+		return nil, false
+	}
+	return o.AcknowledgeCustomerMismatch, true
+}
+
+// HasAcknowledgeCustomerMismatch returns a boolean if a field has been set.
+func (o *MatchReviewItemRequest) HasAcknowledgeCustomerMismatch() bool {
+	if o != nil && !IsNil(o.AcknowledgeCustomerMismatch) {
+		return true
+	}
+
+	return false
+}
+
+// SetAcknowledgeCustomerMismatch gets a reference to the given bool and assigns it to the AcknowledgeCustomerMismatch field.
+func (o *MatchReviewItemRequest) SetAcknowledgeCustomerMismatch(v bool) {
+	o.AcknowledgeCustomerMismatch = &v
 }
 
 // GetSourceExternalIds returns the SourceExternalIds field value
@@ -95,38 +209,6 @@ func (o *MatchReviewItemRequest) SetTargetExternalIds(v []string) {
 	o.TargetExternalIds = v
 }
 
-// GetNote returns the Note field value if set, zero value otherwise.
-func (o *MatchReviewItemRequest) GetNote() string {
-	if o == nil || IsNil(o.Note) {
-		var ret string
-		return ret
-	}
-	return *o.Note
-}
-
-// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *MatchReviewItemRequest) GetNoteOk() (*string, bool) {
-	if o == nil || IsNil(o.Note) {
-		return nil, false
-	}
-	return o.Note, true
-}
-
-// HasNote returns a boolean if a field has been set.
-func (o *MatchReviewItemRequest) HasNote() bool {
-	if o != nil && !IsNil(o.Note) {
-		return true
-	}
-
-	return false
-}
-
-// SetNote gets a reference to the given string and assigns it to the Note field.
-func (o *MatchReviewItemRequest) SetNote(v string) {
-	o.Note = &v
-}
-
 func (o MatchReviewItemRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -137,11 +219,14 @@ func (o MatchReviewItemRequest) MarshalJSON() ([]byte, error) {
 
 func (o MatchReviewItemRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["reason"] = o.Reason
+	toSerialize["reasonSource"] = o.ReasonSource
+	toSerialize["expectedVersion"] = o.ExpectedVersion
+	if !IsNil(o.AcknowledgeCustomerMismatch) {
+		toSerialize["acknowledgeCustomerMismatch"] = o.AcknowledgeCustomerMismatch
+	}
 	toSerialize["sourceExternalIds"] = o.SourceExternalIds
 	toSerialize["targetExternalIds"] = o.TargetExternalIds
-	if !IsNil(o.Note) {
-		toSerialize["note"] = o.Note
-	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -155,6 +240,9 @@ func (o *MatchReviewItemRequest) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"reason",
+		"reasonSource",
+		"expectedVersion",
 		"sourceExternalIds",
 		"targetExternalIds",
 	}
@@ -186,9 +274,12 @@ func (o *MatchReviewItemRequest) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "reasonSource")
+		delete(additionalProperties, "expectedVersion")
+		delete(additionalProperties, "acknowledgeCustomerMismatch")
 		delete(additionalProperties, "sourceExternalIds")
 		delete(additionalProperties, "targetExternalIds")
-		delete(additionalProperties, "note")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -29,21 +29,21 @@ type TriggerWithSecret struct {
 	// `sandbox` is Test mode; `production` is live.
 	Environment string `json:"environment"`
 	// Where senders post events: `/api/connect/triggers/{publicId}`.
-	Url         string `json:"url"`
-	SecretLast4 string `json:"secretLast4"`
+	Url         string         `json:"url"`
+	SecretLast4 NullableString `json:"secretLast4"`
 	// ISO 8601 date and time.
-	SecretRotatedAt time.Time `json:"secretRotatedAt"`
+	SecretRotatedAt NullableTime `json:"secretRotatedAt"`
 	// ISO 8601 date and time.
-	PreviousSecretValidUntil  time.Time `json:"previousSecretValidUntil"`
-	MaxBodyBytes              int32     `json:"maxBodyBytes"`
-	MaxDeliveriesPerMinute    int32     `json:"maxDeliveriesPerMinute"`
-	TimestampToleranceSeconds int32     `json:"timestampToleranceSeconds"`
-	InputRetentionDays        int32     `json:"inputRetentionDays"`
-	Verification              string    `json:"verification"`
+	PreviousSecretValidUntil  NullableTime `json:"previousSecretValidUntil"`
+	MaxBodyBytes              int32        `json:"maxBodyBytes"`
+	MaxDeliveriesPerMinute    int32        `json:"maxDeliveriesPerMinute"`
+	TimestampToleranceSeconds int32        `json:"timestampToleranceSeconds"`
+	InputRetentionDays        int32        `json:"inputRetentionDays"`
+	Verification              string       `json:"verification"`
 	// ISO 8601 date and time.
-	LastDeliveryAt time.Time `json:"lastDeliveryAt"`
+	LastDeliveryAt NullableTime `json:"lastDeliveryAt"`
 	// ISO 8601 date and time.
-	DisabledAt time.Time `json:"disabledAt"`
+	DisabledAt NullableTime `json:"disabledAt"`
 	// ISO 8601 date and time.
 	CreatedAt time.Time `json:"createdAt"`
 	// The signing secret (`nxwhsec_...`). Shown once, only when Nexra made it. Store it safely.
@@ -58,7 +58,7 @@ type _TriggerWithSecret TriggerWithSecret
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTriggerWithSecret(triggerId string, flowId string, kind string, name string, status string, environment string, url string, secretLast4 string, secretRotatedAt time.Time, previousSecretValidUntil time.Time, maxBodyBytes int32, maxDeliveriesPerMinute int32, timestampToleranceSeconds int32, inputRetentionDays int32, verification string, lastDeliveryAt time.Time, disabledAt time.Time, createdAt time.Time, secretShownOnce bool) *TriggerWithSecret {
+func NewTriggerWithSecret(triggerId string, flowId string, kind string, name string, status string, environment string, url string, secretLast4 NullableString, secretRotatedAt NullableTime, previousSecretValidUntil NullableTime, maxBodyBytes int32, maxDeliveriesPerMinute int32, timestampToleranceSeconds int32, inputRetentionDays int32, verification string, lastDeliveryAt NullableTime, disabledAt NullableTime, createdAt time.Time, secretShownOnce bool) *TriggerWithSecret {
 	this := TriggerWithSecret{}
 	this.TriggerId = triggerId
 	this.FlowId = flowId
@@ -259,75 +259,81 @@ func (o *TriggerWithSecret) SetUrl(v string) {
 }
 
 // GetSecretLast4 returns the SecretLast4 field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *TriggerWithSecret) GetSecretLast4() string {
-	if o == nil {
+	if o == nil || o.SecretLast4.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.SecretLast4
+	return *o.SecretLast4.Get()
 }
 
 // GetSecretLast4Ok returns a tuple with the SecretLast4 field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *TriggerWithSecret) GetSecretLast4Ok() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.SecretLast4, true
+	return o.SecretLast4.Get(), o.SecretLast4.IsSet()
 }
 
 // SetSecretLast4 sets field value
 func (o *TriggerWithSecret) SetSecretLast4(v string) {
-	o.SecretLast4 = v
+	o.SecretLast4.Set(&v)
 }
 
 // GetSecretRotatedAt returns the SecretRotatedAt field value
+// If the value is explicit nil, the zero value for time.Time will be returned
 func (o *TriggerWithSecret) GetSecretRotatedAt() time.Time {
-	if o == nil {
+	if o == nil || o.SecretRotatedAt.Get() == nil {
 		var ret time.Time
 		return ret
 	}
 
-	return o.SecretRotatedAt
+	return *o.SecretRotatedAt.Get()
 }
 
 // GetSecretRotatedAtOk returns a tuple with the SecretRotatedAt field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *TriggerWithSecret) GetSecretRotatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.SecretRotatedAt, true
+	return o.SecretRotatedAt.Get(), o.SecretRotatedAt.IsSet()
 }
 
 // SetSecretRotatedAt sets field value
 func (o *TriggerWithSecret) SetSecretRotatedAt(v time.Time) {
-	o.SecretRotatedAt = v
+	o.SecretRotatedAt.Set(&v)
 }
 
 // GetPreviousSecretValidUntil returns the PreviousSecretValidUntil field value
+// If the value is explicit nil, the zero value for time.Time will be returned
 func (o *TriggerWithSecret) GetPreviousSecretValidUntil() time.Time {
-	if o == nil {
+	if o == nil || o.PreviousSecretValidUntil.Get() == nil {
 		var ret time.Time
 		return ret
 	}
 
-	return o.PreviousSecretValidUntil
+	return *o.PreviousSecretValidUntil.Get()
 }
 
 // GetPreviousSecretValidUntilOk returns a tuple with the PreviousSecretValidUntil field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *TriggerWithSecret) GetPreviousSecretValidUntilOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.PreviousSecretValidUntil, true
+	return o.PreviousSecretValidUntil.Get(), o.PreviousSecretValidUntil.IsSet()
 }
 
 // SetPreviousSecretValidUntil sets field value
 func (o *TriggerWithSecret) SetPreviousSecretValidUntil(v time.Time) {
-	o.PreviousSecretValidUntil = v
+	o.PreviousSecretValidUntil.Set(&v)
 }
 
 // GetMaxBodyBytes returns the MaxBodyBytes field value
@@ -451,51 +457,55 @@ func (o *TriggerWithSecret) SetVerification(v string) {
 }
 
 // GetLastDeliveryAt returns the LastDeliveryAt field value
+// If the value is explicit nil, the zero value for time.Time will be returned
 func (o *TriggerWithSecret) GetLastDeliveryAt() time.Time {
-	if o == nil {
+	if o == nil || o.LastDeliveryAt.Get() == nil {
 		var ret time.Time
 		return ret
 	}
 
-	return o.LastDeliveryAt
+	return *o.LastDeliveryAt.Get()
 }
 
 // GetLastDeliveryAtOk returns a tuple with the LastDeliveryAt field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *TriggerWithSecret) GetLastDeliveryAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.LastDeliveryAt, true
+	return o.LastDeliveryAt.Get(), o.LastDeliveryAt.IsSet()
 }
 
 // SetLastDeliveryAt sets field value
 func (o *TriggerWithSecret) SetLastDeliveryAt(v time.Time) {
-	o.LastDeliveryAt = v
+	o.LastDeliveryAt.Set(&v)
 }
 
 // GetDisabledAt returns the DisabledAt field value
+// If the value is explicit nil, the zero value for time.Time will be returned
 func (o *TriggerWithSecret) GetDisabledAt() time.Time {
-	if o == nil {
+	if o == nil || o.DisabledAt.Get() == nil {
 		var ret time.Time
 		return ret
 	}
 
-	return o.DisabledAt
+	return *o.DisabledAt.Get()
 }
 
 // GetDisabledAtOk returns a tuple with the DisabledAt field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *TriggerWithSecret) GetDisabledAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DisabledAt, true
+	return o.DisabledAt.Get(), o.DisabledAt.IsSet()
 }
 
 // SetDisabledAt sets field value
 func (o *TriggerWithSecret) SetDisabledAt(v time.Time) {
-	o.DisabledAt = v
+	o.DisabledAt.Set(&v)
 }
 
 // GetCreatedAt returns the CreatedAt field value
@@ -595,16 +605,16 @@ func (o TriggerWithSecret) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	toSerialize["environment"] = o.Environment
 	toSerialize["url"] = o.Url
-	toSerialize["secretLast4"] = o.SecretLast4
-	toSerialize["secretRotatedAt"] = o.SecretRotatedAt
-	toSerialize["previousSecretValidUntil"] = o.PreviousSecretValidUntil
+	toSerialize["secretLast4"] = o.SecretLast4.Get()
+	toSerialize["secretRotatedAt"] = o.SecretRotatedAt.Get()
+	toSerialize["previousSecretValidUntil"] = o.PreviousSecretValidUntil.Get()
 	toSerialize["maxBodyBytes"] = o.MaxBodyBytes
 	toSerialize["maxDeliveriesPerMinute"] = o.MaxDeliveriesPerMinute
 	toSerialize["timestampToleranceSeconds"] = o.TimestampToleranceSeconds
 	toSerialize["inputRetentionDays"] = o.InputRetentionDays
 	toSerialize["verification"] = o.Verification
-	toSerialize["lastDeliveryAt"] = o.LastDeliveryAt
-	toSerialize["disabledAt"] = o.DisabledAt
+	toSerialize["lastDeliveryAt"] = o.LastDeliveryAt.Get()
+	toSerialize["disabledAt"] = o.DisabledAt.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	if !IsNil(o.Secret) {
 		toSerialize["secret"] = o.Secret

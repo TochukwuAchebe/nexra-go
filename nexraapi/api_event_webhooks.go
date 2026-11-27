@@ -228,7 +228,7 @@ DisableEventEndpoint Turn an event endpoint off
 Queued deliveries to it are cancelled.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param endpointId
+	@param endpointId The endpoint id.
 	@return ApiDisableEventEndpointRequest
 */
 func (a *EventWebhooksAPIService) DisableEventEndpoint(ctx context.Context, endpointId string) ApiDisableEventEndpointRequest {
@@ -581,6 +581,7 @@ type ApiListEventDeliveriesRequest struct {
 	status     *string
 }
 
+// Only deliveries with this status, for example &#x60;failed&#x60;.
 func (r ApiListEventDeliveriesRequest) Status(status string) ApiListEventDeliveriesRequest {
 	r.status = &status
 	return r
@@ -596,7 +597,7 @@ ListEventDeliveries List an endpoint's deliveries
 The newest 100 deliveries with every attempt.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param endpointId
+	@param endpointId The endpoint id.
 	@return ApiListEventDeliveriesRequest
 */
 func (a *EventWebhooksAPIService) ListEventDeliveries(ctx context.Context, endpointId string) ApiListEventDeliveriesRequest {
@@ -960,8 +961,8 @@ ResendEventDelivery Send a delivery again
 Same event id, with a fresh set of attempts.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param endpointId
-	@param deliveryId
+	@param endpointId The endpoint id.
+	@param deliveryId The delivery id.
 	@return ApiResendEventDeliveryRequest
 */
 func (a *EventWebhooksAPIService) ResendEventDelivery(ctx context.Context, endpointId string, deliveryId string) ApiResendEventDeliveryRequest {
@@ -1146,7 +1147,7 @@ RotateEventEndpointSecret Rotate an endpoint's signing secret
 Returns the new secret once. The old secret stops working at once.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param endpointId
+	@param endpointId The endpoint id.
 	@return ApiRotateEventEndpointSecretRequest
 */
 func (a *EventWebhooksAPIService) RotateEventEndpointSecret(ctx context.Context, endpointId string) ApiRotateEventEndpointSecretRequest {
@@ -1329,7 +1330,7 @@ SendTestEvent Send a test event
 Sends `sandbox.test` to the endpoint.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param endpointId
+	@param endpointId The endpoint id.
 	@return ApiSendTestEventRequest
 */
 func (a *EventWebhooksAPIService) SendTestEvent(ctx context.Context, endpointId string) ApiSendTestEventRequest {
@@ -1516,7 +1517,7 @@ func (r ApiUpdateEventEndpointRequest) Execute() (*WebhookEndpoint, *http.Respon
 UpdateEventEndpoint Change an event endpoint
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param endpointId
+	@param endpointId The endpoint id.
 	@return ApiUpdateEventEndpointRequest
 */
 func (a *EventWebhooksAPIService) UpdateEventEndpoint(ctx context.Context, endpointId string) ApiUpdateEventEndpointRequest {

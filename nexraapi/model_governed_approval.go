@@ -27,7 +27,7 @@ type GovernedApproval struct {
 	RequestedAt time.Time `json:"requestedAt"`
 	// ISO 8601 date and time.
 	ExpiresAt            NullableTime            `json:"expiresAt"`
-	Action               map[string]interface{}  `json:"action"`
+	Action               map[string]*interface{} `json:"action"`
 	Binding              GovernedApprovalBinding `json:"binding"`
 	CanDecide            bool                    `json:"canDecide"`
 	AdditionalProperties map[string]interface{}
@@ -39,7 +39,7 @@ type _GovernedApproval GovernedApproval
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGovernedApproval(id string, status string, requestedAt time.Time, expiresAt NullableTime, action map[string]interface{}, binding GovernedApprovalBinding, canDecide bool) *GovernedApproval {
+func NewGovernedApproval(id string, status string, requestedAt time.Time, expiresAt NullableTime, action map[string]*interface{}, binding GovernedApprovalBinding, canDecide bool) *GovernedApproval {
 	this := GovernedApproval{}
 	this.Id = id
 	this.Status = status
@@ -158,9 +158,9 @@ func (o *GovernedApproval) SetExpiresAt(v time.Time) {
 }
 
 // GetAction returns the Action field value
-func (o *GovernedApproval) GetAction() map[string]interface{} {
+func (o *GovernedApproval) GetAction() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -169,15 +169,15 @@ func (o *GovernedApproval) GetAction() map[string]interface{} {
 
 // GetActionOk returns a tuple with the Action field value
 // and a boolean to check if the value has been set.
-func (o *GovernedApproval) GetActionOk() (map[string]interface{}, bool) {
+func (o *GovernedApproval) GetActionOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Action, true
 }
 
 // SetAction sets field value
-func (o *GovernedApproval) SetAction(v map[string]interface{}) {
+func (o *GovernedApproval) SetAction(v map[string]*interface{}) {
 	o.Action = v
 }
 

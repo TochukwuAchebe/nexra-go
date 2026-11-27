@@ -20,9 +20,9 @@ var _ MappedNullable = &ValidateFlow201Response{}
 
 // ValidateFlow201Response struct for ValidateFlow201Response
 type ValidateFlow201Response struct {
-	Valid                bool                     `json:"valid"`
-	Checksum             NullableString           `json:"checksum"`
-	Issues               []map[string]interface{} `json:"issues"`
+	Valid                bool                      `json:"valid"`
+	Checksum             NullableString            `json:"checksum"`
+	Issues               []map[string]*interface{} `json:"issues"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _ValidateFlow201Response ValidateFlow201Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewValidateFlow201Response(valid bool, checksum NullableString, issues []map[string]interface{}) *ValidateFlow201Response {
+func NewValidateFlow201Response(valid bool, checksum NullableString, issues []map[string]*interface{}) *ValidateFlow201Response {
 	this := ValidateFlow201Response{}
 	this.Valid = valid
 	this.Checksum = checksum
@@ -99,9 +99,9 @@ func (o *ValidateFlow201Response) SetChecksum(v string) {
 }
 
 // GetIssues returns the Issues field value
-func (o *ValidateFlow201Response) GetIssues() []map[string]interface{} {
+func (o *ValidateFlow201Response) GetIssues() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -110,7 +110,7 @@ func (o *ValidateFlow201Response) GetIssues() []map[string]interface{} {
 
 // GetIssuesOk returns a tuple with the Issues field value
 // and a boolean to check if the value has been set.
-func (o *ValidateFlow201Response) GetIssuesOk() ([]map[string]interface{}, bool) {
+func (o *ValidateFlow201Response) GetIssuesOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -118,7 +118,7 @@ func (o *ValidateFlow201Response) GetIssuesOk() ([]map[string]interface{}, bool)
 }
 
 // SetIssues sets field value
-func (o *ValidateFlow201Response) SetIssues(v []map[string]interface{}) {
+func (o *ValidateFlow201Response) SetIssues(v []map[string]*interface{}) {
 	o.Issues = v
 }
 

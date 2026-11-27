@@ -20,7 +20,7 @@ var _ MappedNullable = &ListResearchSources200Response{}
 
 // ListResearchSources200Response struct for ListResearchSources200Response
 type ListResearchSources200Response struct {
-	Sources              []map[string]interface{} `json:"sources"`
+	Sources              []map[string]*interface{} `json:"sources"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -30,7 +30,7 @@ type _ListResearchSources200Response ListResearchSources200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListResearchSources200Response(sources []map[string]interface{}) *ListResearchSources200Response {
+func NewListResearchSources200Response(sources []map[string]*interface{}) *ListResearchSources200Response {
 	this := ListResearchSources200Response{}
 	this.Sources = sources
 	return &this
@@ -45,9 +45,9 @@ func NewListResearchSources200ResponseWithDefaults() *ListResearchSources200Resp
 }
 
 // GetSources returns the Sources field value
-func (o *ListResearchSources200Response) GetSources() []map[string]interface{} {
+func (o *ListResearchSources200Response) GetSources() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -56,7 +56,7 @@ func (o *ListResearchSources200Response) GetSources() []map[string]interface{} {
 
 // GetSourcesOk returns a tuple with the Sources field value
 // and a boolean to check if the value has been set.
-func (o *ListResearchSources200Response) GetSourcesOk() ([]map[string]interface{}, bool) {
+func (o *ListResearchSources200Response) GetSourcesOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -64,7 +64,7 @@ func (o *ListResearchSources200Response) GetSourcesOk() ([]map[string]interface{
 }
 
 // SetSources sets field value
-func (o *ListResearchSources200Response) SetSources(v []map[string]interface{}) {
+func (o *ListResearchSources200Response) SetSources(v []map[string]*interface{}) {
 	o.Sources = v
 }
 

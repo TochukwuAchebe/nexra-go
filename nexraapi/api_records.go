@@ -232,7 +232,7 @@ CompleteObligation Mark an obligation done
 Completes the current due date. A repeating obligation moves on to its next due date and stays open. A return or filing can't be completed here: a person marks it filed with proof (`markObligationFiled`).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param obligationId
+	@param obligationId The obligation id.
 	@return ApiCompleteObligationRequest
 */
 func (a *RecordsAPIService) CompleteObligation(ctx context.Context, obligationId string) ApiCompleteObligationRequest {
@@ -412,7 +412,7 @@ func (r ApiCreateEvidenceMatrixRequest) CreateEvidenceMatrixRequest(createEviden
 	return r
 }
 
-func (r ApiCreateEvidenceMatrixRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiCreateEvidenceMatrixRequest) Execute() (map[string]*interface{}, *http.Response, error) {
 	return r.ApiService.CreateEvidenceMatrixExecute(r)
 }
 
@@ -433,13 +433,13 @@ func (a *RecordsAPIService) CreateEvidenceMatrix(ctx context.Context) ApiCreateE
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *RecordsAPIService) CreateEvidenceMatrixExecute(r ApiCreateEvidenceMatrixRequest) (map[string]interface{}, *http.Response, error) {
+//	@return map[string]*interface{}
+func (a *RecordsAPIService) CreateEvidenceMatrixExecute(r ApiCreateEvidenceMatrixRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RecordsAPIService.CreateEvidenceMatrix")
@@ -792,7 +792,7 @@ func (r ApiCreateStatementRequest) CreateStatementRequest(createStatementRequest
 	return r
 }
 
-func (r ApiCreateStatementRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiCreateStatementRequest) Execute() (map[string]*interface{}, *http.Response, error) {
 	return r.ApiService.CreateStatementExecute(r)
 }
 
@@ -813,13 +813,13 @@ func (a *RecordsAPIService) CreateStatement(ctx context.Context) ApiCreateStatem
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *RecordsAPIService) CreateStatementExecute(r ApiCreateStatementRequest) (map[string]interface{}, *http.Response, error) {
+//	@return map[string]*interface{}
+func (a *RecordsAPIService) CreateStatementExecute(r ApiCreateStatementRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RecordsAPIService.CreateStatement")
@@ -993,7 +993,7 @@ DecideEvidenceMatrix Review an evidence matrix
 Mark it reviewed (`approved`) or send it back (`rejected`, with a reason). The person who sent it for review can't decide it.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param matrixId
+	@param matrixId The matrix id.
 	@return ApiDecideEvidenceMatrixRequest
 */
 func (a *RecordsAPIService) DecideEvidenceMatrix(ctx context.Context, matrixId string) ApiDecideEvidenceMatrixRequest {
@@ -1187,7 +1187,7 @@ DecideObligationFiling Approve a return for filing or send it back
 A different member with approval rights decides. Sending it back needs a reason. The file is locked once approved.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param obligationId
+	@param obligationId The obligation id.
 	@return ApiDecideObligationFilingRequest
 */
 func (a *RecordsAPIService) DecideObligationFiling(ctx context.Context, obligationId string) ApiDecideObligationFilingRequest {
@@ -1381,7 +1381,7 @@ DecideStatement Approve a statement
 Approve it, or send it back with a reason. The person who sent it for approval can't decide it.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param statementId
+	@param statementId The statement id.
 	@return ApiDecideStatementRequest
 */
 func (a *RecordsAPIService) DecideStatement(ctx context.Context, statementId string) ApiDecideStatementRequest {
@@ -1567,7 +1567,7 @@ func (r ApiGetEvidenceMatrixRequest) Execute() (*EvidenceMatrix, *http.Response,
 GetEvidenceMatrix Get an evidence matrix
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param matrixId
+	@param matrixId The matrix id.
 	@return ApiGetEvidenceMatrixRequest
 */
 func (a *RecordsAPIService) GetEvidenceMatrix(ctx context.Context, matrixId string) ApiGetEvidenceMatrixRequest {
@@ -1748,7 +1748,7 @@ func (r ApiGetObligationRequest) Execute() (*Obligation, *http.Response, error) 
 GetObligation Get an obligation
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param obligationId
+	@param obligationId The obligation id.
 	@return ApiGetObligationRequest
 */
 func (a *RecordsAPIService) GetObligation(ctx context.Context, obligationId string) ApiGetObligationRequest {
@@ -1931,7 +1931,7 @@ GetObligationFiling Get a return's file, checks and proof
 The prepared file, the checks (calculated by Nexra, no AI), the approval and the proof of filing. Nexra prepares and reminds; a person files with the regulator.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param obligationId
+	@param obligationId The obligation id.
 	@return ApiGetObligationFilingRequest
 */
 func (a *RecordsAPIService) GetObligationFiling(ctx context.Context, obligationId string) ApiGetObligationFilingRequest {
@@ -2112,7 +2112,7 @@ func (r ApiGetStatementRequest) Execute() (*Statement, *http.Response, error) {
 GetStatement Get a statement
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param statementId
+	@param statementId The statement id.
 	@return ApiGetStatementRequest
 */
 func (a *RecordsAPIService) GetStatement(ctx context.Context, statementId string) ApiGetStatementRequest {
@@ -2287,16 +2287,19 @@ type ApiListAssetCustomersRequest struct {
 	limit      *int32
 }
 
+// Only this asset or segment (exact, any case).
 func (r ApiListAssetCustomersRequest) Asset(asset string) ApiListAssetCustomersRequest {
 	r.asset = &asset
 	return r
 }
 
+// Search assets, customers and CRM ids.
 func (r ApiListAssetCustomersRequest) Q(q string) ApiListAssetCustomersRequest {
 	r.q = &q
 	return r
 }
 
+// How many to return: 1 to 1,000, default 200.
 func (r ApiListAssetCustomersRequest) Limit(limit int32) ApiListAssetCustomersRequest {
 	r.limit = &limit
 	return r
@@ -2670,6 +2673,7 @@ type ApiListEvidenceMatricesRequest struct {
 	status     *string
 }
 
+// &#x60;pending_review&#x60;, &#x60;reviewed&#x60; or &#x60;returned&#x60;.
 func (r ApiListEvidenceMatricesRequest) Status(status string) ApiListEvidenceMatricesRequest {
 	r.status = &status
 	return r
@@ -3043,36 +3047,43 @@ type ApiListObligationsRequest struct {
 	limit       *int32
 }
 
+// &#x60;open&#x60;, &#x60;due_soon&#x60;, &#x60;overdue&#x60;, &#x60;done&#x60;, &#x60;waived&#x60; or &#x60;active&#x60; (anything not done or waived).
 func (r ApiListObligationsRequest) Status(status string) ApiListObligationsRequest {
 	r.status = &status
 	return r
 }
 
+// Search the reference, counterparty, obligation and clause.
 func (r ApiListObligationsRequest) Q(q string) ApiListObligationsRequest {
 	r.q = &q
 	return r
 }
 
+// Only this contract or agreement.
 func (r ApiListObligationsRequest) Reference(reference string) ApiListObligationsRequest {
 	r.reference = &reference
 	return r
 }
 
+// Only obligations this member owns.
 func (r ApiListObligationsRequest) OwnerUserId(ownerUserId string) ApiListObligationsRequest {
 	r.ownerUserId = &ownerUserId
 	return r
 }
 
+// &#x60;returns&#x60; for returns and filings, or &#x60;obligation&#x60;, &#x60;return&#x60; or &#x60;filing&#x60;.
 func (r ApiListObligationsRequest) Kind(kind string) ApiListObligationsRequest {
 	r.kind = &kind
 	return r
 }
 
+// Only this regulator (exact, any case).
 func (r ApiListObligationsRequest) Regulator(regulator string) ApiListObligationsRequest {
 	r.regulator = &regulator
 	return r
 }
 
+// How many to return: 1 to 500, default 200.
 func (r ApiListObligationsRequest) Limit(limit int32) ApiListObligationsRequest {
 	r.limit = &limit
 	return r
@@ -3279,6 +3290,7 @@ type ApiListStatementsRequest struct {
 	status     *string
 }
 
+// &#x60;pending_approval&#x60;, &#x60;approved&#x60; or &#x60;rejected&#x60;.
 func (r ApiListStatementsRequest) Status(status string) ApiListStatementsRequest {
 	r.status = &status
 	return r
@@ -3481,7 +3493,7 @@ MarkObligationFiled Mark a return as filed
 Records that a person filed the approved return with the regulator. Proof is required: the acknowledgement file (uploaded to `/obligations/:obligationId/files`), the filing reference, the date filed and who filed. For a repeating return the next period's obligation is created.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param obligationId
+	@param obligationId The obligation id.
 	@return ApiMarkObligationFiledRequest
 */
 func (a *RecordsAPIService) MarkObligationFiled(ctx context.Context, obligationId string) ApiMarkObligationFiledRequest {
@@ -3675,7 +3687,7 @@ PrepareObligationFiling Prepare a return's file
 Generate the file from figures (`source: generated`, xlsx or csv), use a statement (`statementId`) or a draft uploaded to `/obligations/:obligationId/files` (`fileId`). The checks are calculated straight away. A file waiting for approval or approved can't be replaced.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param obligationId
+	@param obligationId The obligation id.
 	@return ApiPrepareObligationFilingRequest
 */
 func (a *RecordsAPIService) PrepareObligationFiling(ctx context.Context, obligationId string) ApiPrepareObligationFilingRequest {
@@ -3861,7 +3873,7 @@ func (r ApiRemoveAssetCustomerRequest) Execute() (*RemoveAssetCustomer200Respons
 RemoveAssetCustomer Remove a customer from an asset
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param assetCustomerId
+	@param assetCustomerId The asset customer id.
 	@return ApiRemoveAssetCustomerRequest
 */
 func (a *RecordsAPIService) RemoveAssetCustomer(ctx context.Context, assetCustomerId string) ApiRemoveAssetCustomerRequest {
@@ -4042,7 +4054,7 @@ func (r ApiRequestEvidenceMatrixReviewRequest) Execute() (*EvidenceMatrix, *http
 RequestEvidenceMatrixReview Send an evidence matrix for review
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param matrixId
+	@param matrixId The matrix id.
 	@return ApiRequestEvidenceMatrixReviewRequest
 */
 func (a *RecordsAPIService) RequestEvidenceMatrixReview(ctx context.Context, matrixId string) ApiRequestEvidenceMatrixReviewRequest {
@@ -4223,7 +4235,7 @@ func (r ApiRequestStatementApprovalRequest) Execute() (*Statement, *http.Respons
 RequestStatementApproval Send a statement for approval
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param statementId
+	@param statementId The statement id.
 	@return ApiRequestStatementApprovalRequest
 */
 func (a *RecordsAPIService) RequestStatementApproval(ctx context.Context, statementId string) ApiRequestStatementApprovalRequest {
@@ -4412,7 +4424,7 @@ SaveObligationFilingNotes Add notes on flagged figures
 Notes by figure key, for example on a large movement. The checks are calculated again.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param obligationId
+	@param obligationId The obligation id.
 	@return ApiSaveObligationFilingNotesRequest
 */
 func (a *RecordsAPIService) SaveObligationFilingNotes(ctx context.Context, obligationId string) ApiSaveObligationFilingNotesRequest {
@@ -4600,7 +4612,7 @@ SendObligationFilingForApproval Send a return's file for approval
 Opens a review task in the workspace approvals. Only the person who prepared the file sends it, and they can't approve it. Every check must pass first.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param obligationId
+	@param obligationId The obligation id.
 	@return ApiSendObligationFilingForApprovalRequest
 */
 func (a *RecordsAPIService) SendObligationFilingForApproval(ctx context.Context, obligationId string) ApiSendObligationFilingForApprovalRequest {
@@ -4789,7 +4801,7 @@ UpdateObligation Change an obligation
 Send only the fields to change. To waive it, send `status: waived` with `waivedReason`; to reopen it, `status: open`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param obligationId
+	@param obligationId The obligation id.
 	@return ApiUpdateObligationRequest
 */
 func (a *RecordsAPIService) UpdateObligation(ctx context.Context, obligationId string) ApiUpdateObligationRequest {

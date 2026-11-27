@@ -22,8 +22,8 @@ var _ MappedNullable = &ObligationFilingFiling{}
 // ObligationFilingFiling struct for ObligationFilingFiling
 type ObligationFilingFiling struct {
 	Stage      string                                   `json:"stage"`
-	File       map[string]interface{}                   `json:"file"`
-	Figures    map[string]interface{}                   `json:"figures"`
+	File       map[string]*interface{}                  `json:"file"`
+	Figures    map[string]*interface{}                  `json:"figures"`
 	Checks     NullableObligationFilingFilingChecks     `json:"checks"`
 	Notes      map[string]string                        `json:"notes"`
 	PreparedBy NullableObligationFilingFilingPreparedBy `json:"preparedBy"`
@@ -34,8 +34,8 @@ type ObligationFilingFiling struct {
 	// ISO 8601 date and time.
 	DecidedAt            NullableTime              `json:"decidedAt"`
 	DecisionNote         NullableString            `json:"decisionNote"`
-	Proof                map[string]interface{}    `json:"proof"`
-	Next                 map[string]interface{}    `json:"next"`
+	Proof                map[string]*interface{}   `json:"proof"`
+	Next                 map[string]*interface{}   `json:"next"`
 	Can                  ObligationFilingFilingCan `json:"can"`
 	AdditionalProperties map[string]interface{}
 }
@@ -46,7 +46,7 @@ type _ObligationFilingFiling ObligationFilingFiling
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewObligationFilingFiling(stage string, file map[string]interface{}, figures map[string]interface{}, checks NullableObligationFilingFilingChecks, notes map[string]string, preparedBy NullableObligationFilingFilingPreparedBy, preparedAt NullableTime, review NullableObligationFilingFilingReview, decidedBy NullableObligationFilingFilingPreparedBy, decidedAt NullableTime, decisionNote NullableString, proof map[string]interface{}, next map[string]interface{}, can ObligationFilingFilingCan) *ObligationFilingFiling {
+func NewObligationFilingFiling(stage string, file map[string]*interface{}, figures map[string]*interface{}, checks NullableObligationFilingFilingChecks, notes map[string]string, preparedBy NullableObligationFilingFilingPreparedBy, preparedAt NullableTime, review NullableObligationFilingFilingReview, decidedBy NullableObligationFilingFilingPreparedBy, decidedAt NullableTime, decisionNote NullableString, proof map[string]*interface{}, next map[string]*interface{}, can ObligationFilingFilingCan) *ObligationFilingFiling {
 	this := ObligationFilingFiling{}
 	this.Stage = stage
 	this.File = file
@@ -98,10 +98,10 @@ func (o *ObligationFilingFiling) SetStage(v string) {
 }
 
 // GetFile returns the File field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *ObligationFilingFiling) GetFile() map[string]interface{} {
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *ObligationFilingFiling) GetFile() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -111,23 +111,23 @@ func (o *ObligationFilingFiling) GetFile() map[string]interface{} {
 // GetFileOk returns a tuple with the File field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ObligationFilingFiling) GetFileOk() (map[string]interface{}, bool) {
+func (o *ObligationFilingFiling) GetFileOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.File) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.File, true
 }
 
 // SetFile sets field value
-func (o *ObligationFilingFiling) SetFile(v map[string]interface{}) {
+func (o *ObligationFilingFiling) SetFile(v map[string]*interface{}) {
 	o.File = v
 }
 
 // GetFigures returns the Figures field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *ObligationFilingFiling) GetFigures() map[string]interface{} {
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *ObligationFilingFiling) GetFigures() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -137,15 +137,15 @@ func (o *ObligationFilingFiling) GetFigures() map[string]interface{} {
 // GetFiguresOk returns a tuple with the Figures field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ObligationFilingFiling) GetFiguresOk() (map[string]interface{}, bool) {
+func (o *ObligationFilingFiling) GetFiguresOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Figures) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Figures, true
 }
 
 // SetFigures sets field value
-func (o *ObligationFilingFiling) SetFigures(v map[string]interface{}) {
+func (o *ObligationFilingFiling) SetFigures(v map[string]*interface{}) {
 	o.Figures = v
 }
 
@@ -356,10 +356,10 @@ func (o *ObligationFilingFiling) SetDecisionNote(v string) {
 }
 
 // GetProof returns the Proof field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *ObligationFilingFiling) GetProof() map[string]interface{} {
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *ObligationFilingFiling) GetProof() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -369,23 +369,23 @@ func (o *ObligationFilingFiling) GetProof() map[string]interface{} {
 // GetProofOk returns a tuple with the Proof field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ObligationFilingFiling) GetProofOk() (map[string]interface{}, bool) {
+func (o *ObligationFilingFiling) GetProofOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Proof) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Proof, true
 }
 
 // SetProof sets field value
-func (o *ObligationFilingFiling) SetProof(v map[string]interface{}) {
+func (o *ObligationFilingFiling) SetProof(v map[string]*interface{}) {
 	o.Proof = v
 }
 
 // GetNext returns the Next field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *ObligationFilingFiling) GetNext() map[string]interface{} {
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *ObligationFilingFiling) GetNext() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -395,15 +395,15 @@ func (o *ObligationFilingFiling) GetNext() map[string]interface{} {
 // GetNextOk returns a tuple with the Next field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ObligationFilingFiling) GetNextOk() (map[string]interface{}, bool) {
+func (o *ObligationFilingFiling) GetNextOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Next) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Next, true
 }
 
 // SetNext sets field value
-func (o *ObligationFilingFiling) SetNext(v map[string]interface{}) {
+func (o *ObligationFilingFiling) SetNext(v map[string]*interface{}) {
 	o.Next = v
 }
 

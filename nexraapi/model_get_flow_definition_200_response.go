@@ -20,14 +20,14 @@ var _ MappedNullable = &GetFlowDefinition200Response{}
 
 // GetFlowDefinition200Response struct for GetFlowDefinition200Response
 type GetFlowDefinition200Response struct {
-	FlowId               string                   `json:"flowId"`
-	VersionId            string                   `json:"versionId"`
-	Status               string                   `json:"status"`
-	Editable             bool                     `json:"editable"`
-	BuiltWith            string                   `json:"builtWith"`
-	Definition           map[string]interface{}   `json:"definition"`
-	ValidationStatus     NullableString           `json:"validationStatus"`
-	Issues               []map[string]interface{} `json:"issues"`
+	FlowId               string                    `json:"flowId"`
+	VersionId            string                    `json:"versionId"`
+	Status               string                    `json:"status"`
+	Editable             bool                      `json:"editable"`
+	BuiltWith            string                    `json:"builtWith"`
+	Definition           map[string]*interface{}   `json:"definition"`
+	ValidationStatus     NullableString            `json:"validationStatus"`
+	Issues               []map[string]*interface{} `json:"issues"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _GetFlowDefinition200Response GetFlowDefinition200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetFlowDefinition200Response(flowId string, versionId string, status string, editable bool, builtWith string, definition map[string]interface{}, validationStatus NullableString, issues []map[string]interface{}) *GetFlowDefinition200Response {
+func NewGetFlowDefinition200Response(flowId string, versionId string, status string, editable bool, builtWith string, definition map[string]*interface{}, validationStatus NullableString, issues []map[string]*interface{}) *GetFlowDefinition200Response {
 	this := GetFlowDefinition200Response{}
 	this.FlowId = flowId
 	this.VersionId = versionId
@@ -179,10 +179,10 @@ func (o *GetFlowDefinition200Response) SetBuiltWith(v string) {
 }
 
 // GetDefinition returns the Definition field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *GetFlowDefinition200Response) GetDefinition() map[string]interface{} {
+// If the value is explicit nil, the zero value for map[string]*interface{} will be returned
+func (o *GetFlowDefinition200Response) GetDefinition() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -192,15 +192,15 @@ func (o *GetFlowDefinition200Response) GetDefinition() map[string]interface{} {
 // GetDefinitionOk returns a tuple with the Definition field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetFlowDefinition200Response) GetDefinitionOk() (map[string]interface{}, bool) {
+func (o *GetFlowDefinition200Response) GetDefinitionOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Definition) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Definition, true
 }
 
 // SetDefinition sets field value
-func (o *GetFlowDefinition200Response) SetDefinition(v map[string]interface{}) {
+func (o *GetFlowDefinition200Response) SetDefinition(v map[string]*interface{}) {
 	o.Definition = v
 }
 
@@ -231,9 +231,9 @@ func (o *GetFlowDefinition200Response) SetValidationStatus(v string) {
 }
 
 // GetIssues returns the Issues field value
-func (o *GetFlowDefinition200Response) GetIssues() []map[string]interface{} {
+func (o *GetFlowDefinition200Response) GetIssues() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -242,7 +242,7 @@ func (o *GetFlowDefinition200Response) GetIssues() []map[string]interface{} {
 
 // GetIssuesOk returns a tuple with the Issues field value
 // and a boolean to check if the value has been set.
-func (o *GetFlowDefinition200Response) GetIssuesOk() ([]map[string]interface{}, bool) {
+func (o *GetFlowDefinition200Response) GetIssuesOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -250,7 +250,7 @@ func (o *GetFlowDefinition200Response) GetIssuesOk() ([]map[string]interface{}, 
 }
 
 // SetIssues sets field value
-func (o *GetFlowDefinition200Response) SetIssues(v []map[string]interface{}) {
+func (o *GetFlowDefinition200Response) SetIssues(v []map[string]*interface{}) {
 	o.Issues = v
 }
 

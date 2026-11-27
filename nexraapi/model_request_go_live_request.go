@@ -19,7 +19,9 @@ var _ MappedNullable = &RequestGoLiveRequest{}
 
 // RequestGoLiveRequest struct for RequestGoLiveRequest
 type RequestGoLiveRequest struct {
-	EnvironmentId        *string `json:"environmentId,omitempty"`
+	EnvironmentId *string `json:"environmentId,omitempty"`
+	// How the flow runs once Live. Applied when the go-live is activated.
+	RunMode              *string `json:"runMode,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -74,6 +76,38 @@ func (o *RequestGoLiveRequest) SetEnvironmentId(v string) {
 	o.EnvironmentId = &v
 }
 
+// GetRunMode returns the RunMode field value if set, zero value otherwise.
+func (o *RequestGoLiveRequest) GetRunMode() string {
+	if o == nil || IsNil(o.RunMode) {
+		var ret string
+		return ret
+	}
+	return *o.RunMode
+}
+
+// GetRunModeOk returns a tuple with the RunMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RequestGoLiveRequest) GetRunModeOk() (*string, bool) {
+	if o == nil || IsNil(o.RunMode) {
+		return nil, false
+	}
+	return o.RunMode, true
+}
+
+// HasRunMode returns a boolean if a field has been set.
+func (o *RequestGoLiveRequest) HasRunMode() bool {
+	if o != nil && !IsNil(o.RunMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetRunMode gets a reference to the given string and assigns it to the RunMode field.
+func (o *RequestGoLiveRequest) SetRunMode(v string) {
+	o.RunMode = &v
+}
+
 func (o RequestGoLiveRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -86,6 +120,9 @@ func (o RequestGoLiveRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.EnvironmentId) {
 		toSerialize["environmentId"] = o.EnvironmentId
+	}
+	if !IsNil(o.RunMode) {
+		toSerialize["runMode"] = o.RunMode
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -110,6 +147,7 @@ func (o *RequestGoLiveRequest) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "environmentId")
+		delete(additionalProperties, "runMode")
 		o.AdditionalProperties = additionalProperties
 	}
 

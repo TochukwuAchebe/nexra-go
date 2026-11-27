@@ -36,7 +36,7 @@ func (r ApiGetTemplateRequest) Execute() (*Template, *http.Response, error) {
 GetTemplate Get a template
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param templateKey
+	@param templateKey The template key.
 	@return ApiGetTemplateRequest
 */
 func (a *TemplatesAPIService) GetTemplate(ctx context.Context, templateKey string) ApiGetTemplateRequest {
@@ -225,7 +225,7 @@ InstallTemplate Install a template
 Creates an integration and its flows from the template.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param templateKey
+	@param templateKey The template key.
 	@return ApiInstallTemplateRequest
 */
 func (a *TemplatesAPIService) InstallTemplate(ctx context.Context, templateKey string) ApiInstallTemplateRequest {

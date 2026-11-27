@@ -30,7 +30,7 @@ type PensionCase struct {
 	NextStep             string                      `json:"nextStep"`
 	EvidenceMatrixId     string                      `json:"evidenceMatrixId"`
 	Documents            []PensionCaseDocumentsInner `json:"documents"`
-	Obligations          []map[string]interface{}    `json:"obligations"`
+	Obligations          []map[string]*interface{}   `json:"obligations"`
 	SealedAt             NullableString              `json:"sealedAt"`
 	SealHash             NullableString              `json:"sealHash"`
 	AdditionalProperties map[string]interface{}
@@ -42,7 +42,7 @@ type _PensionCase PensionCase
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPensionCase(id string, kind string, reference string, member NullableString, status string, nextStep string, evidenceMatrixId string, documents []PensionCaseDocumentsInner, obligations []map[string]interface{}, sealedAt NullableString, sealHash NullableString) *PensionCase {
+func NewPensionCase(id string, kind string, reference string, member NullableString, status string, nextStep string, evidenceMatrixId string, documents []PensionCaseDocumentsInner, obligations []map[string]*interface{}, sealedAt NullableString, sealHash NullableString) *PensionCase {
 	this := PensionCase{}
 	this.Id = id
 	this.Kind = kind
@@ -261,9 +261,9 @@ func (o *PensionCase) SetDocuments(v []PensionCaseDocumentsInner) {
 }
 
 // GetObligations returns the Obligations field value
-func (o *PensionCase) GetObligations() []map[string]interface{} {
+func (o *PensionCase) GetObligations() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -272,7 +272,7 @@ func (o *PensionCase) GetObligations() []map[string]interface{} {
 
 // GetObligationsOk returns a tuple with the Obligations field value
 // and a boolean to check if the value has been set.
-func (o *PensionCase) GetObligationsOk() ([]map[string]interface{}, bool) {
+func (o *PensionCase) GetObligationsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -280,7 +280,7 @@ func (o *PensionCase) GetObligationsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetObligations sets field value
-func (o *PensionCase) SetObligations(v []map[string]interface{}) {
+func (o *PensionCase) SetObligations(v []map[string]*interface{}) {
 	o.Obligations = v
 }
 

@@ -20,8 +20,8 @@ var _ MappedNullable = &RequestEndUserAccess201Response{}
 
 // RequestEndUserAccess201Response struct for RequestEndUserAccess201Response
 type RequestEndUserAccess201Response struct {
-	Request              DataSubjectRequest     `json:"request"`
-	Export               map[string]interface{} `json:"export"`
+	Request              DataSubjectRequest      `json:"request"`
+	Export               map[string]*interface{} `json:"export"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _RequestEndUserAccess201Response RequestEndUserAccess201Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRequestEndUserAccess201Response(request DataSubjectRequest, export map[string]interface{}) *RequestEndUserAccess201Response {
+func NewRequestEndUserAccess201Response(request DataSubjectRequest, export map[string]*interface{}) *RequestEndUserAccess201Response {
 	this := RequestEndUserAccess201Response{}
 	this.Request = request
 	this.Export = export
@@ -71,9 +71,9 @@ func (o *RequestEndUserAccess201Response) SetRequest(v DataSubjectRequest) {
 }
 
 // GetExport returns the Export field value
-func (o *RequestEndUserAccess201Response) GetExport() map[string]interface{} {
+func (o *RequestEndUserAccess201Response) GetExport() map[string]*interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 
@@ -82,15 +82,15 @@ func (o *RequestEndUserAccess201Response) GetExport() map[string]interface{} {
 
 // GetExportOk returns a tuple with the Export field value
 // and a boolean to check if the value has been set.
-func (o *RequestEndUserAccess201Response) GetExportOk() (map[string]interface{}, bool) {
+func (o *RequestEndUserAccess201Response) GetExportOk() (map[string]*interface{}, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Export, true
 }
 
 // SetExport sets field value
-func (o *RequestEndUserAccess201Response) SetExport(v map[string]interface{}) {
+func (o *RequestEndUserAccess201Response) SetExport(v map[string]*interface{}) {
 	o.Export = v
 }
 

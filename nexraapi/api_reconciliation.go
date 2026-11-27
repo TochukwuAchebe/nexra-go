@@ -27,10 +27,17 @@ type ApiAcceptReviewSuggestionRequest struct {
 	ApiService                    *ReconciliationAPIService
 	itemId                        string
 	acceptReviewSuggestionRequest *AcceptReviewSuggestionRequest
+	idempotencyKey                *string
 }
 
 func (r ApiAcceptReviewSuggestionRequest) AcceptReviewSuggestionRequest(acceptReviewSuggestionRequest AcceptReviewSuggestionRequest) ApiAcceptReviewSuggestionRequest {
 	r.acceptReviewSuggestionRequest = &acceptReviewSuggestionRequest
+	return r
+}
+
+// Optional, 8 to 200 letters, digits, dots, dashes, underscores or colons. Sending the same key again returns the first decision (with &#x60;replayed: true&#x60;) instead of deciding twice; the same key for a different decision is refused with 409 &#x60;idempotency_key_reused&#x60;.
+func (r ApiAcceptReviewSuggestionRequest) IdempotencyKey(idempotencyKey string) ApiAcceptReviewSuggestionRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -42,7 +49,7 @@ func (r ApiAcceptReviewSuggestionRequest) Execute() (*AcceptReviewSuggestion201R
 AcceptReviewSuggestion Accept the suggested match
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param itemId
+	@param itemId The item id.
 	@return ApiAcceptReviewSuggestionRequest
 */
 func (a *ReconciliationAPIService) AcceptReviewSuggestion(ctx context.Context, itemId string) ApiAcceptReviewSuggestionRequest {
@@ -75,6 +82,9 @@ func (a *ReconciliationAPIService) AcceptReviewSuggestionExecute(r ApiAcceptRevi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.acceptReviewSuggestionRequest == nil {
+		return localVarReturnValue, nil, reportError("acceptReviewSuggestionRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}
@@ -92,6 +102,9 @@ func (a *ReconciliationAPIService) AcceptReviewSuggestionExecute(r ApiAcceptRevi
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.acceptReviewSuggestionRequest
@@ -404,6 +417,7 @@ type ApiExplainReviewItemRequest struct {
 	ApiService               *ReconciliationAPIService
 	itemId                   string
 	explainReviewItemRequest *ExplainReviewItemRequest
+	idempotencyKey           *string
 }
 
 func (r ApiExplainReviewItemRequest) ExplainReviewItemRequest(explainReviewItemRequest ExplainReviewItemRequest) ApiExplainReviewItemRequest {
@@ -411,7 +425,13 @@ func (r ApiExplainReviewItemRequest) ExplainReviewItemRequest(explainReviewItemR
 	return r
 }
 
-func (r ApiExplainReviewItemRequest) Execute() (*ExplainReviewItem201Response, *http.Response, error) {
+// Optional, 8 to 200 letters, digits, dots, dashes, underscores or colons. Sending the same key again returns the first decision (with &#x60;replayed: true&#x60;) instead of deciding twice; the same key for a different decision is refused with 409 &#x60;idempotency_key_reused&#x60;.
+func (r ApiExplainReviewItemRequest) IdempotencyKey(idempotencyKey string) ApiExplainReviewItemRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiExplainReviewItemRequest) Execute() (*AcceptReviewSuggestion201Response, *http.Response, error) {
 	return r.ApiService.ExplainReviewItemExecute(r)
 }
 
@@ -419,7 +439,7 @@ func (r ApiExplainReviewItemRequest) Execute() (*ExplainReviewItem201Response, *
 ExplainReviewItem Mark an item explained
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param itemId
+	@param itemId The item id.
 	@return ApiExplainReviewItemRequest
 */
 func (a *ReconciliationAPIService) ExplainReviewItem(ctx context.Context, itemId string) ApiExplainReviewItemRequest {
@@ -432,13 +452,13 @@ func (a *ReconciliationAPIService) ExplainReviewItem(ctx context.Context, itemId
 
 // Execute executes the request
 //
-//	@return ExplainReviewItem201Response
-func (a *ReconciliationAPIService) ExplainReviewItemExecute(r ApiExplainReviewItemRequest) (*ExplainReviewItem201Response, *http.Response, error) {
+//	@return AcceptReviewSuggestion201Response
+func (a *ReconciliationAPIService) ExplainReviewItemExecute(r ApiExplainReviewItemRequest) (*AcceptReviewSuggestion201Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *ExplainReviewItem201Response
+		localVarReturnValue *AcceptReviewSuggestion201Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReconciliationAPIService.ExplainReviewItem")
@@ -472,6 +492,9 @@ func (a *ReconciliationAPIService) ExplainReviewItemExecute(r ApiExplainReviewIt
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.explainReviewItemRequest
@@ -605,7 +628,7 @@ func (r ApiGetReconciliationRequest) Execute() (*GetReconciliation200Response, *
 GetReconciliation Get a reconciliation
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id
+	@param id The reconciliation id.
 	@return ApiGetReconciliationRequest
 */
 func (a *ReconciliationAPIService) GetReconciliation(ctx context.Context, id string) ApiGetReconciliationRequest {
@@ -778,6 +801,7 @@ type ApiGetReconciliationOptionsRequest struct {
 	environment *string
 }
 
+// &#x60;sandbox&#x60; is Test mode; &#x60;production&#x60; is live.
 func (r ApiGetReconciliationOptionsRequest) Environment(environment string) ApiGetReconciliationOptionsRequest {
 	r.environment = &environment
 	return r
@@ -967,16 +991,19 @@ type ApiGetReconciliationRunRequest struct {
 	offset     *int32
 }
 
+// Only lines with this status.
 func (r ApiGetReconciliationRunRequest) Status(status string) ApiGetReconciliationRunRequest {
 	r.status = &status
 	return r
 }
 
+// How many to return, up to 500. Default 100.
 func (r ApiGetReconciliationRunRequest) Limit(limit int32) ApiGetReconciliationRunRequest {
 	r.limit = &limit
 	return r
 }
 
+// How many to skip.
 func (r ApiGetReconciliationRunRequest) Offset(offset int32) ApiGetReconciliationRunRequest {
 	r.offset = &offset
 	return r
@@ -990,7 +1017,7 @@ func (r ApiGetReconciliationRunRequest) Execute() (*GetReconciliationRun200Respo
 GetReconciliationRun Get a reconciliation run
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param runId
+	@param runId The run id.
 	@return ApiGetReconciliationRunRequest
 */
 func (a *ReconciliationAPIService) GetReconciliationRun(ctx context.Context, runId string) ApiGetReconciliationRunRequest {
@@ -1180,7 +1207,7 @@ func (r ApiGetReviewItemRequest) Execute() (*GetReviewItem200Response, *http.Res
 GetReviewItem Get an item to review
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param itemId
+	@param itemId The item id.
 	@return ApiGetReviewItemRequest
 */
 func (a *ReconciliationAPIService) GetReviewItem(ctx context.Context, itemId string) ApiGetReviewItemRequest {
@@ -1347,6 +1374,189 @@ func (a *ReconciliationAPIService) GetReviewItemExecute(r ApiGetReviewItemReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGetReviewItemHistoryRequest struct {
+	ctx        context.Context
+	ApiService *ReconciliationAPIService
+	itemId     string
+}
+
+func (r ApiGetReviewItemHistoryRequest) Execute() (*GetReviewItemHistory200Response, *http.Response, error) {
+	return r.ApiService.GetReviewItemHistoryExecute(r)
+}
+
+/*
+GetReviewItemHistory Get an item's decision history
+
+Every decision and adjustment step on the item, oldest first: who (a person, an approved Nexra Agent proposal, a run, or Nexra's adjustment worker as `system`), why and where the reason came from, and what changed. `chain` reports whether the item's hash chain still verifies. Needs read access only. Callers without `connect.reconciliation.review` get `detail: "redacted"`: actor names only (never an email address) and reasons with personal details removed; reviewers get `detail: "full"`.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param itemId The item id.
+	@return ApiGetReviewItemHistoryRequest
+*/
+func (a *ReconciliationAPIService) GetReviewItemHistory(ctx context.Context, itemId string) ApiGetReviewItemHistoryRequest {
+	return ApiGetReviewItemHistoryRequest{
+		ApiService: a,
+		ctx:        ctx,
+		itemId:     itemId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return GetReviewItemHistory200Response
+func (a *ReconciliationAPIService) GetReviewItemHistoryExecute(r ApiGetReviewItemHistoryRequest) (*GetReviewItemHistory200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetReviewItemHistory200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReconciliationAPIService.GetReviewItemHistory")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/console/connect/reconciliation-review/{itemId}/history"
+	localVarPath = strings.Replace(localVarPath, "{"+"itemId"+"}", url.PathEscape(parameterValueToString(r.itemId, "itemId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["workspaceId"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-Workspace-Id"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiListReconciliationCandidatesRequest struct {
 	ctx        context.Context
 	ApiService *ReconciliationAPIService
@@ -1361,11 +1571,13 @@ func (r ApiListReconciliationCandidatesRequest) Side(side string) ApiListReconci
 	return r
 }
 
+// Text to look for, up to 100 characters.
 func (r ApiListReconciliationCandidatesRequest) Search(search string) ApiListReconciliationCandidatesRequest {
 	r.search = &search
 	return r
 }
 
+// Up to 200. Default 50.
 func (r ApiListReconciliationCandidatesRequest) Limit(limit int32) ApiListReconciliationCandidatesRequest {
 	r.limit = &limit
 	return r
@@ -1379,7 +1591,7 @@ func (r ApiListReconciliationCandidatesRequest) Execute() (*ListReconciliationCa
 ListReconciliationCandidates Search records to match by hand
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id
+	@param id The reconciliation id.
 	@return ApiListReconciliationCandidatesRequest
 */
 func (a *ReconciliationAPIService) ListReconciliationCandidates(ctx context.Context, id string) ApiListReconciliationCandidatesRequest {
@@ -1569,7 +1781,7 @@ func (r ApiListReconciliationRunsRequest) Execute() (*ListReconciliationRuns200R
 ListReconciliationRuns List a reconciliation's runs
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id
+	@param id The reconciliation id.
 	@return ApiListReconciliationRunsRequest
 */
 func (a *ReconciliationAPIService) ListReconciliationRuns(ctx context.Context, id string) ApiListReconciliationRunsRequest {
@@ -1919,6 +2131,7 @@ type ApiListReconciliationsRequest struct {
 	environment *string
 }
 
+// &#x60;sandbox&#x60; is Test mode; &#x60;production&#x60; is live.
 func (r ApiListReconciliationsRequest) Environment(environment string) ApiListReconciliationsRequest {
 	r.environment = &environment
 	return r
@@ -2099,6 +2312,209 @@ func (a *ReconciliationAPIService) ListReconciliationsExecute(r ApiListReconcili
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiListReviewItemCandidatesRequest struct {
+	ctx        context.Context
+	ApiService *ReconciliationAPIService
+	itemId     string
+	search     *string
+	limit      *int32
+}
+
+// Text to look for, up to 100 characters.
+func (r ApiListReviewItemCandidatesRequest) Search(search string) ApiListReviewItemCandidatesRequest {
+	r.search = &search
+	return r
+}
+
+// Up to 100. Default 20.
+func (r ApiListReviewItemCandidatesRequest) Limit(limit int32) ApiListReviewItemCandidatesRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiListReviewItemCandidatesRequest) Execute() (*ListReviewItemCandidates200Response, *http.Response, error) {
+	return r.ApiService.ListReviewItemCandidatesExecute(r)
+}
+
+/*
+ListReviewItemCandidates Score records that could settle an item
+
+Records on the other side that are not in an active match, scored 0 to 100 (amount 45, shared reference 25, date 20, same customer 10; a different customer takes 15 off) with the reasons. Needs read access only.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param itemId The item id.
+	@return ApiListReviewItemCandidatesRequest
+*/
+func (a *ReconciliationAPIService) ListReviewItemCandidates(ctx context.Context, itemId string) ApiListReviewItemCandidatesRequest {
+	return ApiListReviewItemCandidatesRequest{
+		ApiService: a,
+		ctx:        ctx,
+		itemId:     itemId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ListReviewItemCandidates200Response
+func (a *ReconciliationAPIService) ListReviewItemCandidatesExecute(r ApiListReviewItemCandidatesRequest) (*ListReviewItemCandidates200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListReviewItemCandidates200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReconciliationAPIService.ListReviewItemCandidates")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/console/connect/reconciliation-review/{itemId}/candidates"
+	localVarPath = strings.Replace(localVarPath, "{"+"itemId"+"}", url.PathEscape(parameterValueToString(r.itemId, "itemId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["workspaceId"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-Workspace-Id"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiListReviewItemsRequest struct {
 	ctx              context.Context
 	ApiService       *ReconciliationAPIService
@@ -2109,26 +2525,31 @@ type ApiListReviewItemsRequest struct {
 	offset           *int32
 }
 
+// &#x60;open&#x60; (default), &#x60;pending&#x60;, &#x60;done&#x60; or &#x60;all&#x60;.
 func (r ApiListReviewItemsRequest) Status(status string) ApiListReviewItemsRequest {
 	r.status = &status
 	return r
 }
 
+// Only this reconciliation.
 func (r ApiListReviewItemsRequest) ReconciliationId(reconciliationId string) ApiListReviewItemsRequest {
 	r.reconciliationId = &reconciliationId
 	return r
 }
 
+// &#x60;sandbox&#x60; is Test mode; &#x60;production&#x60; is live.
 func (r ApiListReviewItemsRequest) Environment(environment string) ApiListReviewItemsRequest {
 	r.environment = &environment
 	return r
 }
 
+// How many to return, up to 200. Default 50.
 func (r ApiListReviewItemsRequest) Limit(limit int32) ApiListReviewItemsRequest {
 	r.limit = &limit
 	return r
 }
 
+// How many to skip.
 func (r ApiListReviewItemsRequest) Offset(offset int32) ApiListReviewItemsRequest {
 	r.offset = &offset
 	return r
@@ -2337,7 +2758,7 @@ LoadContributionSample Load the pension sample
 Test mode only: loads synthetic files (three made-up employers over the last two months, with every kind of exception) into a contribution reconciliation.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id
+	@param id The reconciliation id.
 	@return ApiLoadContributionSampleRequest
 */
 func (a *ReconciliationAPIService) LoadContributionSample(ctx context.Context, id string) ApiLoadContributionSampleRequest {
@@ -2509,10 +2930,17 @@ type ApiMatchReviewItemRequest struct {
 	ApiService             *ReconciliationAPIService
 	itemId                 string
 	matchReviewItemRequest *MatchReviewItemRequest
+	idempotencyKey         *string
 }
 
 func (r ApiMatchReviewItemRequest) MatchReviewItemRequest(matchReviewItemRequest MatchReviewItemRequest) ApiMatchReviewItemRequest {
 	r.matchReviewItemRequest = &matchReviewItemRequest
+	return r
+}
+
+// Optional, 8 to 200 letters, digits, dots, dashes, underscores or colons. Sending the same key again returns the first decision (with &#x60;replayed: true&#x60;) instead of deciding twice; the same key for a different decision is refused with 409 &#x60;idempotency_key_reused&#x60;.
+func (r ApiMatchReviewItemRequest) IdempotencyKey(idempotencyKey string) ApiMatchReviewItemRequest {
+	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
@@ -2524,7 +2952,7 @@ func (r ApiMatchReviewItemRequest) Execute() (*AcceptReviewSuggestion201Response
 MatchReviewItem Match records by hand
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param itemId
+	@param itemId The item id.
 	@return ApiMatchReviewItemRequest
 */
 func (a *ReconciliationAPIService) MatchReviewItem(ctx context.Context, itemId string) ApiMatchReviewItemRequest {
@@ -2577,6 +3005,9 @@ func (a *ReconciliationAPIService) MatchReviewItemExecute(r ApiMatchReviewItemRe
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.matchReviewItemRequest
@@ -2718,7 +3149,7 @@ ProposeReconciliationAdjustment Propose an adjustment
 Proposes a payment, fee or refund entry to fix a difference. It goes through approval before anything is written.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param itemId
+	@param itemId The item id.
 	@return ApiProposeReconciliationAdjustmentRequest
 */
 func (a *ReconciliationAPIService) ProposeReconciliationAdjustment(ctx context.Context, itemId string) ApiProposeReconciliationAdjustmentRequest {
@@ -2891,20 +3322,35 @@ func (a *ReconciliationAPIService) ProposeReconciliationAdjustmentExecute(r ApiP
 }
 
 type ApiReopenReviewItemRequest struct {
-	ctx        context.Context
-	ApiService *ReconciliationAPIService
-	itemId     string
+	ctx                     context.Context
+	ApiService              *ReconciliationAPIService
+	itemId                  string
+	reopenReviewItemRequest *ReopenReviewItemRequest
+	idempotencyKey          *string
 }
 
-func (r ApiReopenReviewItemRequest) Execute() (*ExplainReviewItem201Response, *http.Response, error) {
+func (r ApiReopenReviewItemRequest) ReopenReviewItemRequest(reopenReviewItemRequest ReopenReviewItemRequest) ApiReopenReviewItemRequest {
+	r.reopenReviewItemRequest = &reopenReviewItemRequest
+	return r
+}
+
+// Optional, 8 to 200 letters, digits, dots, dashes, underscores or colons. Sending the same key again returns the first decision (with &#x60;replayed: true&#x60;) instead of deciding twice; the same key for a different decision is refused with 409 &#x60;idempotency_key_reused&#x60;.
+func (r ApiReopenReviewItemRequest) IdempotencyKey(idempotencyKey string) ApiReopenReviewItemRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiReopenReviewItemRequest) Execute() (*AcceptReviewSuggestion201Response, *http.Response, error) {
 	return r.ApiService.ReopenReviewItemExecute(r)
 }
 
 /*
 ReopenReviewItem Reopen an item
 
+An item settled by a match has that match undone, which reopens every item it settled. Reopening someone else's decision (or an automatic match) needs an owner or admin: otherwise 403 `reconciliation_not_your_decision`. An item whose adjustment failed can be reopened by any reviewer: that is not reversing anyone's decision.
+
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param itemId
+	@param itemId The item id.
 	@return ApiReopenReviewItemRequest
 */
 func (a *ReconciliationAPIService) ReopenReviewItem(ctx context.Context, itemId string) ApiReopenReviewItemRequest {
@@ -2917,13 +3363,13 @@ func (a *ReconciliationAPIService) ReopenReviewItem(ctx context.Context, itemId 
 
 // Execute executes the request
 //
-//	@return ExplainReviewItem201Response
-func (a *ReconciliationAPIService) ReopenReviewItemExecute(r ApiReopenReviewItemRequest) (*ExplainReviewItem201Response, *http.Response, error) {
+//	@return AcceptReviewSuggestion201Response
+func (a *ReconciliationAPIService) ReopenReviewItemExecute(r ApiReopenReviewItemRequest) (*AcceptReviewSuggestion201Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *ExplainReviewItem201Response
+		localVarReturnValue *AcceptReviewSuggestion201Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReconciliationAPIService.ReopenReviewItem")
@@ -2937,9 +3383,12 @@ func (a *ReconciliationAPIService) ReopenReviewItemExecute(r ApiReopenReviewItem
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.reopenReviewItemRequest == nil {
+		return localVarReturnValue, nil, reportError("reopenReviewItemRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2955,6 +3404,11 @@ func (a *ReconciliationAPIService) ReopenReviewItemExecute(r ApiReopenReviewItem
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.reopenReviewItemRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -3085,7 +3539,7 @@ func (r ApiRunReconciliationRequest) Execute() (*RunReconciliation201Response, *
 RunReconciliation Run a reconciliation now
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id
+	@param id The reconciliation id.
 	@return ApiRunReconciliationRequest
 */
 func (a *ReconciliationAPIService) RunReconciliation(ctx context.Context, id string) ApiRunReconciliationRequest {
@@ -3253,9 +3707,22 @@ func (a *ReconciliationAPIService) RunReconciliationExecute(r ApiRunReconciliati
 }
 
 type ApiUndoReconciliationMatchRequest struct {
-	ctx        context.Context
-	ApiService *ReconciliationAPIService
-	matchId    string
+	ctx                            context.Context
+	ApiService                     *ReconciliationAPIService
+	matchId                        string
+	undoReconciliationMatchRequest *UndoReconciliationMatchRequest
+	idempotencyKey                 *string
+}
+
+func (r ApiUndoReconciliationMatchRequest) UndoReconciliationMatchRequest(undoReconciliationMatchRequest UndoReconciliationMatchRequest) ApiUndoReconciliationMatchRequest {
+	r.undoReconciliationMatchRequest = &undoReconciliationMatchRequest
+	return r
+}
+
+// Optional, 8 to 200 letters, digits, dots, dashes, underscores or colons. Sending the same key again returns the first decision (with &#x60;replayed: true&#x60;) instead of deciding twice; the same key for a different decision is refused with 409 &#x60;idempotency_key_reused&#x60;.
+func (r ApiUndoReconciliationMatchRequest) IdempotencyKey(idempotencyKey string) ApiUndoReconciliationMatchRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
 }
 
 func (r ApiUndoReconciliationMatchRequest) Execute() (*UndoReconciliationMatch201Response, *http.Response, error) {
@@ -3265,8 +3732,10 @@ func (r ApiUndoReconciliationMatchRequest) Execute() (*UndoReconciliationMatch20
 /*
 UndoReconciliationMatch Undo a match
 
+The records are free again and the match is kept as history; every item it settled is reopened with a reversal in its history, and Nexra will not make the same match automatically. Undoing someone else's match (or an automatic one) needs an owner or admin: otherwise 403 `reconciliation_not_your_decision`.
+
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param matchId
+	@param matchId The match id.
 	@return ApiUndoReconciliationMatchRequest
 */
 func (a *ReconciliationAPIService) UndoReconciliationMatch(ctx context.Context, matchId string) ApiUndoReconciliationMatchRequest {
@@ -3299,9 +3768,12 @@ func (a *ReconciliationAPIService) UndoReconciliationMatchExecute(r ApiUndoRecon
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.undoReconciliationMatchRequest == nil {
+		return localVarReturnValue, nil, reportError("undoReconciliationMatchRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3317,6 +3789,11 @@ func (a *ReconciliationAPIService) UndoReconciliationMatchExecute(r ApiUndoRecon
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.undoReconciliationMatchRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -3453,7 +3930,7 @@ func (r ApiUpdateReconciliationRequest) Execute() (*CreateReconciliation201Respo
 UpdateReconciliation Update a reconciliation
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id
+	@param id The reconciliation id.
 	@return ApiUpdateReconciliationRequest
 */
 func (a *ReconciliationAPIService) UpdateReconciliation(ctx context.Context, id string) ApiUpdateReconciliationRequest {
@@ -3647,7 +4124,7 @@ UploadReconciliationRecords Upload records as CSV
 For a side that is an upload, such as a bank statement. Send the CSV text as `content` in a JSON body. A contribution reconciliation takes `side` `schedule`, `payment`, `custodian` or `posting`, and Excel files base64-encoded with `format` `xlsx`; RSA PINs are kept only as a fingerprint and their last four characters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id
+	@param id The reconciliation id.
 	@return ApiUploadReconciliationRecordsRequest
 */
 func (a *ReconciliationAPIService) UploadReconciliationRecords(ctx context.Context, id string) ApiUploadReconciliationRecordsRequest {

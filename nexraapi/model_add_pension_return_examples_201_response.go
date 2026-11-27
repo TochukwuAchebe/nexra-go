@@ -20,8 +20,8 @@ var _ MappedNullable = &AddPensionReturnExamples201Response{}
 
 // AddPensionReturnExamples201Response struct for AddPensionReturnExamples201Response
 type AddPensionReturnExamples201Response struct {
-	Added                int32                    `json:"added"`
-	Returns              []map[string]interface{} `json:"returns"`
+	Added                int32                     `json:"added"`
+	Returns              []map[string]*interface{} `json:"returns"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _AddPensionReturnExamples201Response AddPensionReturnExamples201Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAddPensionReturnExamples201Response(added int32, returns []map[string]interface{}) *AddPensionReturnExamples201Response {
+func NewAddPensionReturnExamples201Response(added int32, returns []map[string]*interface{}) *AddPensionReturnExamples201Response {
 	this := AddPensionReturnExamples201Response{}
 	this.Added = added
 	this.Returns = returns
@@ -71,9 +71,9 @@ func (o *AddPensionReturnExamples201Response) SetAdded(v int32) {
 }
 
 // GetReturns returns the Returns field value
-func (o *AddPensionReturnExamples201Response) GetReturns() []map[string]interface{} {
+func (o *AddPensionReturnExamples201Response) GetReturns() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *AddPensionReturnExamples201Response) GetReturns() []map[string]interfac
 
 // GetReturnsOk returns a tuple with the Returns field value
 // and a boolean to check if the value has been set.
-func (o *AddPensionReturnExamples201Response) GetReturnsOk() ([]map[string]interface{}, bool) {
+func (o *AddPensionReturnExamples201Response) GetReturnsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *AddPensionReturnExamples201Response) GetReturnsOk() ([]map[string]inter
 }
 
 // SetReturns sets field value
-func (o *AddPensionReturnExamples201Response) SetReturns(v []map[string]interface{}) {
+func (o *AddPensionReturnExamples201Response) SetReturns(v []map[string]*interface{}) {
 	o.Returns = v
 }
 

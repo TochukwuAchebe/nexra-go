@@ -21,8 +21,8 @@ var _ MappedNullable = &GetMonitoringSummary200Response{}
 // GetMonitoringSummary200Response struct for GetMonitoringSummary200Response
 type GetMonitoringSummary200Response struct {
 	Window               GetMonitoringSummary200ResponseWindow `json:"window"`
-	Connections          []map[string]interface{}              `json:"connections"`
-	Executions           []map[string]interface{}              `json:"executions"`
+	Connections          []map[string]*interface{}             `json:"connections"`
+	Executions           []map[string]*interface{}             `json:"executions"`
 	OpenDeadLetters      int32                                 `json:"openDeadLetters"`
 	EnabledSchedules     int32                                 `json:"enabledSchedules"`
 	AdditionalProperties map[string]interface{}
@@ -34,7 +34,7 @@ type _GetMonitoringSummary200Response GetMonitoringSummary200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetMonitoringSummary200Response(window GetMonitoringSummary200ResponseWindow, connections []map[string]interface{}, executions []map[string]interface{}, openDeadLetters int32, enabledSchedules int32) *GetMonitoringSummary200Response {
+func NewGetMonitoringSummary200Response(window GetMonitoringSummary200ResponseWindow, connections []map[string]*interface{}, executions []map[string]*interface{}, openDeadLetters int32, enabledSchedules int32) *GetMonitoringSummary200Response {
 	this := GetMonitoringSummary200Response{}
 	this.Window = window
 	this.Connections = connections
@@ -77,9 +77,9 @@ func (o *GetMonitoringSummary200Response) SetWindow(v GetMonitoringSummary200Res
 }
 
 // GetConnections returns the Connections field value
-func (o *GetMonitoringSummary200Response) GetConnections() []map[string]interface{} {
+func (o *GetMonitoringSummary200Response) GetConnections() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -88,7 +88,7 @@ func (o *GetMonitoringSummary200Response) GetConnections() []map[string]interfac
 
 // GetConnectionsOk returns a tuple with the Connections field value
 // and a boolean to check if the value has been set.
-func (o *GetMonitoringSummary200Response) GetConnectionsOk() ([]map[string]interface{}, bool) {
+func (o *GetMonitoringSummary200Response) GetConnectionsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -96,14 +96,14 @@ func (o *GetMonitoringSummary200Response) GetConnectionsOk() ([]map[string]inter
 }
 
 // SetConnections sets field value
-func (o *GetMonitoringSummary200Response) SetConnections(v []map[string]interface{}) {
+func (o *GetMonitoringSummary200Response) SetConnections(v []map[string]*interface{}) {
 	o.Connections = v
 }
 
 // GetExecutions returns the Executions field value
-func (o *GetMonitoringSummary200Response) GetExecutions() []map[string]interface{} {
+func (o *GetMonitoringSummary200Response) GetExecutions() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -112,7 +112,7 @@ func (o *GetMonitoringSummary200Response) GetExecutions() []map[string]interface
 
 // GetExecutionsOk returns a tuple with the Executions field value
 // and a boolean to check if the value has been set.
-func (o *GetMonitoringSummary200Response) GetExecutionsOk() ([]map[string]interface{}, bool) {
+func (o *GetMonitoringSummary200Response) GetExecutionsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -120,7 +120,7 @@ func (o *GetMonitoringSummary200Response) GetExecutionsOk() ([]map[string]interf
 }
 
 // SetExecutions sets field value
-func (o *GetMonitoringSummary200Response) SetExecutions(v []map[string]interface{}) {
+func (o *GetMonitoringSummary200Response) SetExecutions(v []map[string]*interface{}) {
 	o.Executions = v
 }
 
